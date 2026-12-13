@@ -1,0 +1,208 @@
+\chapter{完全可观测条件下的强化学习干扰决策方法研究}
+\label{chap:baselines}
+
+\section{引言}
+
+第3章建立了采用任务目标对齐奖励的雷达干扰决策环境。本章在完全可观测条件下首先比较Q-learning、DQN、PPO和LSTM-PPO。四种算法具有一致的环境状态语义和信息边界，并采用相同的离散动作空间、资源约束和终止规则；其中Q-learning将相同状态信息离散化为表格状态，三种深度方法使用7维状态或状态序列，以分析不同类型强化学习方法在同一决策问题中的性能差异。在此基础上，以PPO为统一策略优化基线，将三级离散干扰强度扩展为连续强度，进一步比较离散PPO、扁平混合动作PPO（Flat Hybrid-PPO）和层次混合动作PPO（Hierarchical Hybrid-PPO），考察动作表示方式对资源使用、动作可执行性和任务性能的影响。
+
+\section{实验设置}
+
+\subsection{训练、验证与独立测试}
+
+为保证算法比较的一致性，所有单干扰机方法采用相同的训练随机条件。训练阶段使用固定训练样本序列，模型选择阶段使用与训练过程相互独立的200个验证回合。时间感知Q-learning最多训练25000个回合，每2500个回合进行一次验证；DQN、PPO和LSTM-PPO的最大训练预算均为150000个环境交互步，每5000步进行一次验证。候选模型按照“验证平均回报优先、验证成功率次优、若仍相同则优先选择较早训练阶段模型”的预定规则进行选择。
+
+完成模型选择后，使用与训练和验证过程相互独立的1000个测试回合进行最终评价。测试样本仅用于最终性能比较，不参与超参数确定、训练预算选择和模型选择。
+
+\begin{table}[htbp]
+\centering
+\caption{完全可观测条件下四种算法的实验设置}
+\label{tab:simplified_mdp_protocol}
+\small
+\begin{tabular}{lcccc}
+\toprule
+项目 & Q-learning & DQN & PPO & LSTM-PPO \\
+\midrule
+信息条件 & \multicolumn{4}{c}{完全可观测} \\
+策略输入 & 4元离散状态 & 7维状态 & 7维状态 & 7维状态序列 \\
+最大训练预算 & 25000回合 & 150000步 & 150000步 & 150000步 \\
+验证回合数 & 200 & 200 & 200 & 200 \\
+最终测试回合数 & 1000 & 1000 & 1000 & 1000 \\
+测试期间是否学习 & 否 & 否 & 否 & 否 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{算法配置与模型选择}
+
+时间感知Q-learning采用初始学习率$\alpha_0=0.10$并结合按状态--动作访问次数衰减的学习率机制，折扣因子$\gamma=0.99$，$\epsilon$由1.0经2000回合线性衰减至0.05，并采用
+\begin{equation}
+    s_t^Q=(m_t,\mathrm{threat\ bin},\mathrm{resource\ bin},\mathrm{time\ bin})
+\end{equation}
+作为表格状态。威胁和资源分别离散为5档，时间离散为8档，理论最大状态数为$4\times5\times5\times8=800$。
+
+DQN采用两层128单元ReLU网络；PPO采用Actor与Critic骨干解耦的两层128单元MLP网络并施加线性学习率衰减；LSTM-PPO在相同7维输入基础上采用Actor与Critic解耦的循环骨干结构。三种深度强化学习方法的折扣因子均为0.99。
+
+验证集上的模型选择结果见表\ref{tab:mdp_selected_checkpoints}。Q-learning在17500回合处入选；DQN、PPO和LSTM-PPO分别在125000、95000和150000个环境交互步处入选。
+
+\begin{table}[htbp]
+\centering
+\caption{完全可观测条件下基础算法的模型选择结果}
+\label{tab:mdp_selected_checkpoints}
+\begin{tabular}{lrrr}
+\toprule
+算法 & 选中训练位置 & 验证平均回报 & 验证成功率 \\
+\midrule
+Q-learning & 17500回合 & 0.634878 & 0.755 \\
+DQN & 125000步 & 0.757520 & 0.765 \\
+PPO & 95000步 & 0.669047 & 0.835 \\
+LSTM-PPO & 150000步 & 0.635877 & 0.750 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{基础算法的训练与验证过程}
+
+由于Q-learning以训练回合计量、而深度强化学习方法以环境交互步数计量，Q-learning的模型选择与验证结果由表\ref{tab:mdp_selected_checkpoints}直接给出。图\ref{fig:windows-cuda-mdp-deep-training}与图\ref{fig:windows-cuda-mdp-validation}分别给出DQN、PPO和LSTM-PPO在100回合移动平均下的训练回报及在固定验证集上的平均回报，其中最终模型依据验证集表现确定。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/windows_cuda_mdp_deep_training_return.pdf}
+    \caption{完全可观测条件下三种深度强化学习方法的训练回报曲线}
+    \label{fig:windows-cuda-mdp-deep-training}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/windows_cuda_mdp_validation.pdf}
+    \caption{完全可观测条件下三种深度强化学习方法的验证回报曲线}
+    \label{fig:windows-cuda-mdp-validation}
+\end{figure}
+
+训练曲线表明，三种深度方法均存在较明显的回合级随机波动，验证回报也并非随训练步数单调提高。因此，本文不将训练末端策略默认作为最终模型，而是按照独立验证集上的预定规则选择最终模型。
+
+\section{评价指标与统计方法}
+
+最终评价指标包括平均回报、成功率、达到最大步数比例、平均任务长度、资源消耗及动作回退次数。对于同一测试回合上的算法性能差值，基于1000组共享测试回合开展2000次配对自助法重采样，计算差值的95\%置信区间。
+
+\section{完全可观测条件下的基础算法测试结果}
+
+表\ref{tab:simplified_mdp_results}给出四种基础算法的最终测试结果。
+
+\begin{table}[htbp]
+\centering
+\caption{完全可观测条件下四种基础算法的最终测试结果}
+\label{tab:simplified_mdp_results}
+\begin{tabular}{lrrrrrr}
+\toprule
+算法 & 平均回报 & 成功率 & 最大步数比例 & 平均长度 & 资源消耗 & 回退次数 \\
+\midrule
+Q-learning & 0.633550 & 0.778 & 0.222 & 28.671 & 0.527819 & 15.619 \\
+DQN & \textbf{0.735577} & 0.799 & 0.201 & 30.489 & 0.567229 & 13.460 \\
+PPO & 0.707281 & \textbf{0.853} & \textbf{0.147} & \textbf{20.108} & \textbf{0.405256} & \textbf{11.394} \\
+LSTM-PPO & 0.586742 & 0.754 & 0.246 & 31.357 & 0.515672 & 18.251 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+从点估计结果看，DQN取得最高平均回报0.735577；PPO的平均回报为0.707281，与DQN较为接近，但在任务成功率（0.853）、平均任务长度（20.108步）、资源消耗（0.405256）与动作回退次数（11.394次）四项指标上均为最优。引入时间离散化与按访问次数衰减学习率后的Q-learning取得了0.633550的平均回报和0.778的成功率，高于LSTM-PPO的0.586742和0.754，但总体回报仍低于两个前馈深度策略。
+
+\section{关键算法差异分析}
+
+\subsection{DQN与PPO}
+
+DQN相对PPO的平均回报差为0.028297，其95\%置信区间为$[-0.019749,0.073573]$，区间包含0，因此当前1000个测试回合尚不足以支持二者在平均回报上存在明确差异。
+
+与此同时，DQN相对PPO的成功率差为$-0.054$（95\%置信区间$[-0.081,-0.027]$），平均任务长度增加10.381步（区间$[8.202,12.573]$），资源消耗增加0.161973（区间$[0.144711,0.180400]$），动作回退增加2.066次（区间$[0.182,3.861]$）。由此可见，二者的累计回报在统计上无显著差异，而PPO在任务成功率、完成速度、资源利用效率与动作可执行性方面均具有显著优势。
+
+\subsection{PPO与LSTM-PPO}
+
+PPO相对LSTM-PPO的平均回报差为0.120539，95\%置信区间为$[0.077666,0.163056]$；成功率差为0.099，区间为$[0.076,0.121]$；平均任务长度减少11.249步，区间为$[-13.246,-9.231]$；资源消耗降低0.110416，区间为$[-0.126905,-0.093861]$；动作回退减少6.857次，区间为$[-8.573,-5.139]$。各项置信区间均不包含0，表明在当前信息完备的完全可观测环境中，前馈PPO在所有主要性能指标上均明显优于引入循环状态的LSTM-PPO。
+
+\subsection{Q-learning基线}
+
+时间感知Q-learning相对DQN的平均回报差为$-0.102027$，95\%置信区间为$[-0.149724,-0.054399]$；成功率差为$-0.021$，区间为$[-0.048,0.009]$（包含0）；资源消耗反而比DQN低0.039410（区间$[-0.055275,-0.023074]$）。
+
+相对PPO，Q-learning的平均回报差为$-0.073730$（区间$[-0.107171,-0.039418]$），成功率差为$-0.075$（区间$[-0.094,-0.055]$），平均任务长度增加8.563步，资源消耗增加0.122563。此外，Q-learning相对LSTM-PPO的平均回报高0.046808（区间$[0.001984,0.091062]$）。结果表明，结合时间离散化与按访问次数学习率衰减的表格Q-learning在紧凑型MDP问题中能够形成具备一定竞争力的策略，但在连续状态表征充分的完全可观测条件下，总体回报仍低于前馈DQN与PPO。
+
+\section{完全可观测条件下的混合动作扩展}
+
+\subsection{混合动作建模}
+
+前述Q-learning、DQN、PPO和LSTM-PPO均采用第3章定义的10个离散动作，其中三类主动干扰样式分别设置低、中、高三级强度。为考察动作表示方式本身的影响，本节保持完全可观测状态、雷达状态转移规律、奖励函数和最终测试流程不变，仅将主动干扰强度扩展为连续变量$u_t\in[0,1]$。
+
+对于扁平混合动作PPO，动作表示为
+\begin{equation}
+    a_t=(j_t,u_t),
+\end{equation}
+其中$j_t$表示干扰样式。策略采用类别分布描述样式选择，并采用条件Beta分布描述连续干扰强度：
+\begin{equation}
+    \pi(a_t\mid s_t)=\pi_j(j_t\mid s_t)\pi_u(u_t\mid j_t,s_t).
+\end{equation}
+当选择不实施干扰时，不再生成连续强度；其余情况下，连续强度直接进入第3章定义的干扰效能和资源消耗模型，而不重新量化为离散等级。连续强度的成本尺度以$(u,s_u)=(0,0)$、$(0.35,0.6)$、$(0.65,1.0)$和$(1.0,1.4)$为锚点进行分段线性插值。若策略提出的连续强度在当前剩余资源下不可执行，则保持所选干扰样式不变，优先将强度下调至当前资源能够承担的最大值；仅当剩余资源无法支持正的可执行强度时，才退化为不实施干扰。因此，混合动作实验中的动作回退既可能表示连续强度被下调，也可能表示最终退化为不实施干扰。
+
+为进一步分离“是否实施干扰”和“采用何种干扰”，Hierarchical Hybrid-PPO采用
+\begin{equation}
+    s_t\rightarrow g_t\rightarrow j_t\rightarrow u_t,
+\end{equation}
+其中$g_t\in\{0,1\}$表示是否实施干扰；当$g_t=1$时，再选择主动干扰类型并生成与该类型对应的连续强度。该层次结构仅改变动作生成方式，不增加策略可获得的环境信息。
+
+\subsection{模型选择与训练过程}
+
+两种混合动作策略与离散PPO均采用150000个环境交互步的最大训练预算，每5000步在固定200个验证回合上评价一次。完全可观测条件下，Flat Hybrid-PPO与Hierarchical Hybrid-PPO分别选择140000步和125000步模型；离散PPO选择95000步模型。对应模型选择结果列于表\ref{tab:mdp_hybrid_selected_local}。
+
+\begin{table}[htbp]
+\centering
+\caption{完全可观测条件下PPO与混合动作策略的模型选择结果}
+\label{tab:mdp_hybrid_selected_local}
+\begin{tabular}{lrrr}
+\toprule
+策略 & 选中步数 & 验证平均回报 & 验证成功率 \\
+\midrule
+PPO & 95000 & 0.669047 & 0.835 \\
+Flat Hybrid-PPO & 140000 & 0.505060 & 0.710 \\
+Hierarchical Hybrid-PPO & 125000 & 0.712568 & 0.825 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+图\ref{fig:windows-cuda-mdp-hybrid-training}给出Flat Hybrid-PPO和Hierarchical Hybrid-PPO在100回合移动平均下的训练回报变化。两类方法在训练过程中均存在明显波动，并未呈单调上升趋势，因此均依据固定验证集上的表现确定最终模型。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/windows_cuda_mdp_hybrid_training_return.pdf}
+    \caption{完全可观测条件下两种混合动作PPO的训练回报曲线}
+    \label{fig:windows-cuda-mdp-hybrid-training}
+\end{figure}
+
+\subsection{最终测试结果与分析}
+
+\begin{table}[htbp]
+\centering
+\caption{完全可观测条件下PPO与混合动作策略的最终测试结果}
+\label{tab:simplified_mdp_hybrid}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+策略 & 平均回报 & 成功率 & 最大步数比例 & 平均长度 & 资源消耗 & 回退次数 \\
+\midrule
+PPO & \textbf{0.707281} & \textbf{0.853} & \textbf{0.147} & \textbf{20.108} & \textbf{0.405256} & 11.394 \\
+Flat Hybrid-PPO & 0.602114 & 0.800 & 0.200 & 26.473 & 0.455903 & 9.878 \\
+Hierarchical Hybrid-PPO & 0.681048 & 0.834 & 0.166 & 23.677 & 0.434637 & \textbf{2.636} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+PPO相对Flat Hybrid-PPO的平均回报高0.105167，95\%配对自助置信区间为$[0.066386,0.141537]$；成功率高0.053，区间为$[0.033,0.075]$；平均任务长度减少6.365步，区间为$[-8.093,-4.582]$；资源消耗降低0.050647，区间为$[-0.062619,-0.038602]$；但动作回退平均多1.516次，区间为$[0.123,2.871]$。因此，在完全可观测条件下，离散PPO在累计回报、成功率和资源效率上均显著优于扁平混合动作策略。
+
+PPO相对Hierarchical Hybrid-PPO的平均回报差为0.026233，95\%置信区间为$[-0.014622,0.067351]$；成功率差为0.019，区间为$[-0.002,0.041]$。两项核心指标的置信区间均包含0，表明层次混合动作策略在总体回报和成功率上已接近离散PPO；不过，PPO的任务长度仍短3.569步（区间$[-5.315,-1.859]$）、资源消耗少0.029381（区间$[-0.040270,-0.018829]$），而Hierarchical Hybrid-PPO的动作回退平均仅2.636次，比PPO大幅减少8.758次（区间$[7.240,10.344]$）。
+
+Flat Hybrid-PPO相对Hierarchical Hybrid-PPO的平均回报低0.078934（95\%置信区间$[-0.112501,-0.043253]$），成功率低0.034（区间$[-0.053,-0.015]$），平均任务长度增加2.796步（区间$[1.287,4.222]$），资源消耗增加0.021266（区间$[0.010951,0.030952]$），动作回退多7.242次（区间$[6.225,8.249]$）。各项区间均不包含0，表明将“是否实施干扰”与“干扰样式及连续强度”显式解耦的层次化动作组织方式，在完全可观测条件下全面优于扁平式混合动作结构。
+
+总体而言，在当前功能级环境中，增加连续强度自由度并不必然带来更高的累计回报，但采用层次化动作组织能够有效缓解扁平混合动作的优化困难，在保持接近离散PPO回报与成功率的同时显著降低动作回退。第5章将在部分可观测信息条件下继续开展同类动作表示对比。
+
+\section{本章小结}
+
+本章在完全可观测条件下从算法结构和动作表示两个层面研究单干扰机强化学习决策。统一离散动作比较中，DQN取得最高平均回报0.735577，PPO为0.707281，二者平均回报差的置信区间包含0，但PPO在任务成功率（0.853）、任务长度和资源消耗方面表现更优。PPO相对LSTM-PPO在全部主要指标上均具有明确优势。结合时间离散化与按访问次数学习率衰减的Q-learning取得了0.633550的平均回报，超过LSTM-PPO但仍低于DQN与PPO。
+
+在完全可观测混合动作扩展中，Flat Hybrid-PPO与Hierarchical Hybrid-PPO分别将离散强度改为连续强度，并采用扁平式或层次式动作组织。Hierarchical Hybrid-PPO在回报、成功率、任务效率和动作回退上全面优于Flat Hybrid-PPO，并在回报与成功率上接近离散PPO，同时将动作回退大幅降至2.636次。下一章在保持状态转移、干扰效能、资源模型、奖励函数和测试流程一致的条件下，引入模式识别误差和威胁测量噪声，研究部分可观测条件下算法结构与动作表示的性能。

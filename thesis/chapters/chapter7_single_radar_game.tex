@@ -1,0 +1,243 @@
+\chapter{面向自适应雷达的零和博弈强化学习方法}
+\label{chap:single_radar_game}
+
+\section{引言}
+
+前述章节均将雷达行为纳入环境动力学，干扰策略面对的是预先给定的雷达状态转移规律。当雷达能够依据受扰状态和干扰类型主动选择电子反干扰（electronic counter-countermeasures，ECCM）措施时，仅将其视为固定环境的一部分，难以充分描述双方持续观测、决策和适应所形成的动态对抗过程。已有研究从博弈论角度分析自适应雷达与干扰机之间的策略耦合关系\cite{bachmann2011game,he2021gamereview}；近年来，多智能体深度强化学习也被用于认知雷达与智能干扰机之间的对抗决策\cite{anti2023multiagent}，协同雷达抗干扰问题则被建模为双人零和博弈并采用多智能体强化学习求解\cite{feng2023marlradar}。Geng等进一步针对雷达与智能干扰机的多轮对抗采用神经虚拟自博弈方法求解近似纳什均衡\cite{geng2023radarjammer}。这些研究表明，将雷达与干扰机同时作为具有独立动作和相互适应能力的决策主体，具有明确的研究基础。
+
+在理论层面，马尔可夫博弈（Markov game）将马尔可夫决策过程扩展至多个具有独立动作的决策主体，可用于描述竞争或协作条件下的动态序贯决策\cite{littman1994markov,hu2003nash}。据此，本章在第3章功能级雷达环境基础上增加雷达侧ECCM动作，将单干扰机与单自适应雷达建模为严格零和马尔可夫博弈，并研究基于最新对手的自博弈方法以及基于策略种群的PPO-PSRO方法。
+
+本章继续遵循功能级和决策级建模原则，将抗压制、抗欺骗和抗复合作为雷达决策层的ECCM类别，在统一、可控的标准化合成对抗模型中分析对手适应、策略循环、历史遗忘以及策略种群闭环性之间的关系。
+
+\section{零和马尔可夫博弈建模}
+
+\subsection{状态、动作与联合决策}
+
+定义两方零和马尔可夫博弈
+\begin{equation}
+    \mathcal G=\langle \mathcal S,\mathcal A_J,\mathcal A_R,P,r_J,r_R,\gamma\rangle,
+\end{equation}
+其中，干扰机动作$a_t^J\in\mathcal A_J$，雷达ECCM动作$a_t^R\in\mathcal A_R$。双方在同一决策时刻根据当前状态独立选择动作：
+\begin{equation}
+    (a_t^J,a_t^R)\sim\left(\pi_J(\cdot\mid s_t),\pi_R(\cdot\mid s_t)\right).
+\end{equation}
+状态仍采用第3章的7维完全可观测状态，即雷达模式独热编码、归一化威胁、剩余干扰资源和归一化时间。干扰机沿用10个离散动作，包括不实施干扰以及压制、欺骗和复合三类干扰的低、中、高三级强度。雷达ECCM动作集合定义为
+\begin{equation}
+    \mathcal A_R=\{\mathrm{NORMAL},\mathrm{ANTI\_SUPPRESSION},
+    \mathrm{ANTI\_DECEPTION},\mathrm{ANTI\_COMPOSITE}\}.
+\end{equation}
+分别表示常规工作、抗压制、抗欺骗和抗复合四类决策。雷达功能模式属于环境状态，ECCM属于雷达决策动作，两者在模型中具有不同语义。
+
+\subsection{干扰--抗干扰交互}
+
+将第3章定义的名义干扰效能记为$e_t^{\mathrm{base}}$。为描述雷达ECCM动作对不同干扰类型的相对影响，引入归一化交互系数$K(a_t^R,j_t)$，并定义
+\begin{equation}
+ e_t^{\mathrm{game}}=\operatorname{clip}\left(e_t^{\mathrm{base}}K(a_t^R,j_t),0,1\right).
+\end{equation}
+具体交互系数见表\ref{tab:game_interaction_matrix}。
+
+\begin{table}[htbp]
+\centering
+\caption{干扰类型与雷达ECCM的归一化交互系数}
+\label{tab:game_interaction_matrix}
+\begin{tabular}{lrrr}
+\toprule
+雷达ECCM & 压制干扰 & 欺骗干扰 & 复合干扰 \\
+\midrule
+常规工作 & 1.00 & 1.00 & 1.00 \\
+抗压制 & 0.60 & 1.10 & 1.05 \\
+抗欺骗 & 1.05 & 0.60 & 1.10 \\
+抗复合 & 1.10 & 1.05 & 0.60 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表\ref{tab:game_interaction_matrix}中的系数为归一化合成参数，用以刻画不同干扰与抗干扰样式间的相对克制关系。其中，三种针对性ECCM与三类干扰构成的$3\times3$即时交互子矩阵不存在纯策略鞍点，形成了非传递对抗结构，为后续策略循环、混合均衡求解及策略种群演化研究提供实验基础。
+
+对抗条件下仅以$e_t^{\mathrm{game}}$替换第3章模型中的名义干扰效能，雷达模式转移、随机扰动、威胁更新、资源约束和终止规则均保持一致。与前述单智能体环境相比，本章的核心变化是将ECCM由固定环境响应提升为雷达侧的独立决策动作。
+
+\subsection{严格零和奖励}
+
+雷达与干扰机之间采用博弈论描述对抗关系在雷达抗干扰研究中已有相应基础\cite{bachmann2011game,he2021gamereview,feng2023marlradar}。为使有限经验博弈能够采用统一收益矩阵进行受限纳什求解，本文将双方即时收益设置为严格相反。干扰机奖励沿用第3章的任务目标对齐形式：
+\begin{equation}
+ r_t^J=\Delta T_t^{\mathrm{jam}}-0.22C_t-0.08\mathbb I(m_{t+1}=\mathrm{HIGH\_THREAT})
+ +0.25\mathbb I(\mathrm{success})-\frac{0.10}{96},
+\end{equation}
+雷达奖励定义为
+\begin{equation}
+    r_t^R=-r_t^J.
+\end{equation}
+由此构成严格零和收益关系，便于在有限经验博弈中求解受限纳什混合策略并开展近似外部可利用度评估，同时避免双方奖励尺度不一致引入额外偏差。
+
+\section{基于最新对手的自博弈与策略循环}
+
+\subsection{自博弈交替训练}
+
+首先建立仅针对最新对手进行优化的自博弈（self-play）基线。初始雷达策略$R_0$固定为常规工作策略，随后按照
+\begin{equation}
+ R_0\rightarrow J_1\rightarrow R_1\rightarrow J_2\rightarrow R_2\rightarrow J_3\rightarrow R_3
+\end{equation}
+的顺序交替训练干扰机和雷达策略。每个新策略均从新的随机初始化PPO开始，最大训练预算为30000个环境交互步，每5000步在固定200个验证回合上评价一次；当前一方学习时，对手参数保持固定，并依据独立验证集选择最终模型。
+
+各阶段入选训练位置及验证结果见表\ref{tab:game_selfplay_selection_windows}。雷达侧回报按照$r_R=-r_J$计分；表中成功率始终表示干扰任务成功率，因此，对于雷达侧策略，较低的干扰任务成功率对应更强的抑制效果。
+
+\begin{table}[htbp]
+\centering
+\caption{自博弈各阶段的模型选择结果}
+\label{tab:game_selfplay_selection_windows}
+\begin{tabular}{lrrr}
+\toprule
+策略 & 选中训练步 & 学习方验证平均回报 & 干扰任务成功率 \\
+\midrule
+$J_1$ & 30000 & 0.638052 & 0.830 \\
+$R_1$ & 30000 & 0.400869 & 0.350 \\
+$J_2$ & 15000 & 0.725946 & 0.845 \\
+$R_2$ & 30000 & 0.387731 & 0.405 \\
+$J_3$ & 30000 & 0.681919 & 0.825 \\
+$R_3$ & 15000 & 0.203866 & 0.455 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+图\ref{fig:game-selfplay-selection-windows}汇总了表\ref{tab:game_selfplay_selection_windows}中自博弈各阶段入选模型的训练步数与学习方验证平均回报。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/windows_cuda_selfplay_checkpoint_selection.pdf}
+    \caption{自博弈各阶段入选模型检查点及学习方验证回报}
+    \label{fig:game-selfplay-selection-windows}
+\end{figure}
+
+\subsection{历史策略交叉对局}
+
+对$J_1,J_2,J_3$和$R_0,R_1,R_2,R_3$进行$3\times4$交叉对局。三代干扰策略面对历史雷达策略集合时的最坏情形平均回报分别为
+\begin{equation}
+  -0.4805,\quad -0.5077,\quad -0.4714.
+\end{equation}
+其中，$J_1$对$R_1$回报为$-0.4805$，对$R_2$则为0.6296；$J_2$对$R_1$回报为0.6702，而对$R_2$降至$-0.5077$；$J_3$对$R_2$为0.6216，对$R_1$与$R_3$分别降至$-0.4714$和$-0.2817$。这些交替出现的正负回报说明，仅针对当前最新对手进行优化容易产生策略循环和历史遗忘。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/windows_cuda_selfplay_crossplay.pdf}
+    \caption{自博弈阶段历史策略交叉对局的干扰机平均回报}
+    \label{fig:game-selfplay-crossplay-windows}
+\end{figure}
+
+图\ref{fig:game-selfplay-crossplay-windows}进一步呈现了上述非传递克制结构，表明在动态非传递对抗环境中，仅保留最新对手难以形成对历史策略集合的稳定鲁棒性。已有雷达--干扰智能博弈研究采用神经虚拟自博弈求解近似纳什均衡\cite{geng2023radarjammer}，同样印证了在双方均具备学习能力时对历史策略与均衡行为建模的必要性。
+
+\section{八轮PPO-PSRO策略种群扩充}
+
+\subsection{经验博弈与受限纳什混合策略}
+
+为缓解最新策略对抗中观察到的历史遗忘问题，本文进一步引入策略空间响应预言机（Policy-Space Response Oracles，PSRO）框架。PSRO通过维护策略种群、构建经验收益矩阵、求解元策略并训练近似最佳响应，将强化学习与经验博弈分析相结合\cite{lanctot2017unified,bighashdel2024psro}，从而在既有雷达--干扰自博弈研究基础上引入显式历史策略种群与受限纳什混合策略。
+
+设干扰机和雷达策略种群分别为
+\begin{equation}
+    \Pi_J=\{\pi_J^1,\ldots,\pi_J^m\},\qquad
+    \Pi_R=\{\pi_R^1,\ldots,\pi_R^n\},
+\end{equation}
+经验收益矩阵定义为
+\begin{equation}
+    M_{ij}=\mathbb E[G_J\mid\pi_J^i,\pi_R^j].
+\end{equation}
+记干扰机与雷达在当前种群上的混合策略分别为概率分布$p\in\Delta^m$和$q\in\Delta^n$（其中$\Delta^k=\{x\in\mathbb R^k\mid \mathbf 1_k^\top x=1,\,x\ge\mathbf 0_k\}$）。在严格零和受限博弈（雷达侧收益矩阵为$-M$）下，受限纳什混合策略$(p^*,q^*)$对应极小极大问题$\max_{p\in\Delta^m}\min_j (M^\top p)_j$与$\min_{q\in\Delta^n}\max_i (Mq)_i$。引入标量价值变量$v_{\mathrm{primal}}$和$w_{\mathrm{dual}}$，可将其等价转化为一对互为对偶的线性规划问题：
+\begin{align}
+ &\max_{p,\,v_{\mathrm{primal}}} v_{\mathrm{primal}} \quad \mathrm{s.t.}\quad M^\top p\ge v_{\mathrm{primal}}\mathbf 1_n,\quad \mathbf 1_m^\top p=1,\quad p\ge\mathbf 0_m,\\
+ &\min_{q,\,w_{\mathrm{dual}}} w_{\mathrm{dual}} \quad \mathrm{s.t.}\quad Mq\le w_{\mathrm{dual}}\mathbf 1_m,\quad \mathbf 1_n^\top q=1,\quad q\ge\mathbf 0_n.
+\end{align}
+由有限两人零和博弈的极小极大定理与线性规划强对偶性可知，上述原问题与对偶问题最优值严格相等（$v_{\mathrm{primal}}^*=w_{\mathrm{dual}}^*$），其最优解$(p^*,q^*)$即构成当前受限经验博弈的混合策略纳什均衡，且对应的受限博弈价值$v=\frac{1}{2}(v_{\mathrm{primal}}^*+w_{\mathrm{dual}}^*)$唯一。数值求解后，先对极小浮点噪声截断并重新归一化概率分布，再检验强对偶间隙$|v_{\mathrm{primal}}^*-w_{\mathrm{dual}}^*|\le 10^{-8}$以及受限博弈内的单边纯策略偏离残差$\max(0,\max_i (Mq^*)_i-v)\le 10^{-7}$和$\max(0,v-\min_j (p^{*\top}M)_j)\le 10^{-7}$，从而保证每轮元策略求解的数值一致性。
+
+训练近似最佳响应时，每个试验回合首先依据对手混合策略采样一个历史策略，并在整个回合内保持该对手策略不变，从而使学习方面对回合内稳定、回合间按混合分布变化的对手策略。
+
+初始种群使用自博弈得到的$J_1,J_2,J_3$和$R_0,R_1,R_2,R_3$。按照预定实验协议，固定执行8轮策略扩充；每轮分别训练新的干扰机和雷达近似最佳响应（单轮最大训练预算30000步），得到$PJ_1\sim PJ_8$与$PR_1\sim PR_8$。图\ref{fig:game-psro-br-selection-windows}汇总了8轮中双侧近似最佳响应的入选训练步数及对应学习方验证平均回报。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]{figures/windows_cuda_psro_br_checkpoint_selection.pdf}
+    \caption{八轮PPO-PSRO双侧近似最佳响应的模型选择结果}
+    \label{fig:game-psro-br-selection-windows}
+\end{figure}
+
+\subsection{受限博弈结果与开发阶段外部响应评估}
+
+八轮扩充完成后，受限经验博弈价值由初始种群的0.1217提升并稳定至
+\begin{equation}
+    v=0.294329.
+\end{equation}
+最终干扰机受限纳什混合策略由7个支撑策略构成，主要包括$PJ_6$（0.2744）、$PJ_1$（0.2620）、$PJ_8$（0.1796）、$PJ_3$（0.1207）、$PJ_4$（0.0668）、$PJ_5$（0.0492）和$J_3$（0.0473）。最终雷达混合策略同样包含7个支撑策略，主要包括$PR_6$（0.2071）、$PR_8$（0.1984）、$R_2$（0.1947）、$PR_2$（0.1415）、$R_1$（0.1095）、$PR_3$（0.0989）和$PR_4$（0.0500），固定常规雷达$R_0$权重收敛为0。原问题--对偶问题间隙处于$10^{-16}$数值精度量级，表明有限经验收益矩阵上的线性规划求解具有内部一致性。在1000回合开发验证交叉对局中，最终干扰机混合策略面对全部12个雷达策略时的最坏情形收益达到$+0.2280$（而单一自博弈纯策略$J_1,J_2,J_3$的最坏情形收益低至$-0.4875\sim-0.8086$）；同时，混合均衡下双方动作自发趋于三向平衡（干扰方高功率压制、欺骗、复合占比分别为9.45\%、9.44\%和7.31\%，雷达方抗欺骗、抗压制、抗复合占比分别为35.96\%、29.41\%和26.54\%）。
+
+图\ref{fig:game-psro-value-windows}给出8轮扩充过程中受限博弈价值与近似可利用度的变化趋势，图\ref{fig:game-psro-crossplay-windows}给出最终策略种群的交叉收益矩阵。从图\ref{fig:game-psro-value-windows}(a)可见，受限博弈价值由初始自博弈种群（第0轮）的0.1217迅速跃升并在后半程稳定在0.27～0.32区间内（最终为0.2943）；图\ref{fig:game-psro-value-windows}(b)进一步给出各轮末由新一轮双侧近似最佳响应估算的近似可利用度，可见第0轮与第1轮后仍存在0.4356和0.6017的显著外部可利用缺口（说明第1轮虽博弈值接近0.276，但策略并未收敛），随着种群扩充，近似可利用度整体呈下降收敛趋势，在第8轮末降至0.0800（100000步独立闭环审计进一步验证为0.0354），稳定低于0.20验收阈值。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/windows_cuda_psro_restricted_game_value.pdf}
+    \caption{八轮PPO-PSRO扩充过程中的受限博弈价值与近似可利用度趋势}
+    \label{fig:game-psro-value-windows}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/windows_cuda_psro_final_crossplay.pdf}
+    \caption{八轮PPO-PSRO最终策略种群交叉收益矩阵}
+    \label{fig:game-psro-crossplay-windows}
+\end{figure}
+
+为在最终独立评估前检验当前策略种群是否仍存在可由有限预算近似最佳响应发现的外部缺口，额外训练不加入策略种群的开发阶段响应策略$J_{\mathrm{PROBE}}$和$R_{\mathrm{PROBE}}$，并定义
+\begin{align}
+ \epsilon_J&=\max(0,V(J_{\mathrm{PROBE}},q^*)-v),\\
+ \epsilon_R&=\max(0,v-V(p^*,R_{\mathrm{PROBE}})),\\
+ \epsilon&=\epsilon_J+\epsilon_R.
+\end{align}
+本文将上述由有限预算PPO近似最佳响应得到的$\epsilon_J$、$\epsilon_R$和$\epsilon$称为近似外部可利用度估计量，以区别于全局最佳响应意义下的解析纳什可利用度。开发阶段得到
+\begin{equation}
+ \epsilon_J=0,\qquad \epsilon_R=0.080046,\qquad \epsilon=0.080046.
+\end{equation}
+其中，$\epsilon_J=0$表示当前有限训练预算下的干扰机近似最佳响应未检测到高于受限博弈价值$v$的正偏离增益。
+
+\section{固定策略种群与独立闭环评估}
+
+开发阶段评估完成后，固定最终策略种群参数与混合权重不再扩充或重新训练，并在独立的测试种子集合上开展一次性闭环评估：干扰机与雷达分别采用新的独立响应策略随机种子85999和86999，将最终审计探针的训练预算由种群扩充阶段的30000步放宽至100000步以更严格地检验冻结种群的外部可利用度；最终评价使用1000个此前未参与训练、验证、经验收益构建及开发评估的独立回合（随机种子范围1120000--1120999）。闭环判据预先固定为
+\begin{equation}
+ \epsilon_J\le0.15,\qquad \epsilon_R\le0.15,\qquad \epsilon\le0.20.
+\end{equation}
+鉴于本文奖励采用归一化尺度（成功终止奖励为0.25），在开启独立评估前预先将单侧0.15和总量0.20设为工程化接受容差，要求有限预算外部响应所发现的偏离增益控制在一个成功终止奖励的量级之下，从而在测试前确定评价标准。
+
+新训练的$J_{\mathrm{PROBE\_FINAL}}$（45000步入选）和$R_{\mathrm{PROBE\_FINAL}}$（55000步入选）针对固定的受限纳什混合策略在1000个独立测试回合上进行评价：在同一审计种子集上，双方混合纳什策略直接对局的实测平均回报为0.225932（干扰成功率0.642），$J_{\mathrm{PROBE\_FINAL}}$对雷达混合策略的平均回报为0.256825，$R_{\mathrm{PROBE\_FINAL}}$将干扰机混合策略压低至0.258943。按式(7.14)--(7.16)相对受限博弈价值$v=0.294329$计算，得到
+\begin{equation}
+ \epsilon_J=0,\qquad \epsilon_R=0.035386,
+ \qquad \epsilon=0.035386.
+\end{equation}
+三项近似外部可利用度估计均显著低于预先设定的闭环阈值，说明当前八轮PSRO策略种群在放宽至100000步的外部探针检验下保持了良好的闭环性。其中，$\epsilon_J=0$是由于$J_{\mathrm{PROBE\_FINAL}}$实测回报（0.256825）虽略高于同种子混合对局基线（0.225932，高出0.030892），但未超过200回合经验矩阵解出的受限博弈价值$v=0.294329$，经$\max(0,\cdot)$截断后为0。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.78\textwidth]{figures/windows_cuda_psro_final_closure.pdf}
+    \caption{固定策略种群的独立近似外部可利用度估计结果}
+    \label{fig:game-psro-final-closure-windows}
+\end{figure}
+
+表\ref{tab:game_psro_closure_windows}汇总了开发阶段与独立最终评估结果。由于两组评估采用不同的响应探针、训练预算与评价种子，二者数值差异不作直接优劣比较，但均一致表明最终固定种群稳定满足预设闭环阈值。
+
+\begin{table}[htbp]
+\centering
+\caption{八轮PPO-PSRO的近似外部可利用度估计结果}
+\label{tab:game_psro_closure_windows}
+\begin{tabular}{lrrrr}
+\toprule
+阶段 & $\epsilon_J$ & $\epsilon_R$ & $\epsilon$ & 评价结论 \\
+\midrule
+开发阶段外部响应评估 & 0.000000 & 0.080046 & 0.080046 & 满足开发阈值 \\
+独立最终评估 & 0.000000 & 0.035386 & 0.035386 & \textbf{满足阈值} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{结果讨论}
+
+本章实验结果表明，在本文构造的标准化非传递干扰--抗干扰关系下，基于最新对手的自博弈并未形成对历史策略集合的单调鲁棒性提升，交叉对局中观察到的循环克制为进一步采用策略种群方法提供了实验依据。按照预定方案完成八轮PSRO策略种群扩充后，受限博弈价值由初始自博弈种群的0.1217提升至0.294329，双方均形成了包含7个策略的有效混合支撑集，开发阶段评估和放宽至100000步探针预算的独立最终评估均显著低于预设阈值。该结果说明，增加策略种群覆盖深度有助于降低可由外部响应检测到的经验博弈缺口。
+
+需要指出的是，本文报告的$\epsilon$均为有限预算PPO近似最佳响应给出的近似外部可利用度估计，而非解析意义上的全局最佳响应可利用度；满足闭环阈值表明在固定策略种群与当前近似最佳响应学习器条件下未检测到超过容差的外部偏离缺口，更强最佳响应学习器与多随机种子下的收敛稳定性仍待后续进一步验证。
+
+\section{本章小结}
+
+本章在雷达对抗博弈和智能抗干扰研究基础上，将单干扰机与单自适应雷达建模为严格零和马尔可夫博弈，并通过基于最新对手的自博弈实验观察到策略循环和历史遗忘现象（三代纯策略最坏情形回报介于$-0.5077$至$-0.4714$之间）。随后采用PPO-PSRO维护历史策略种群和经验收益矩阵，并按照预先设定的八轮方案扩充策略种群。最终受限博弈价值为0.294329，开发阶段近似外部可利用度估计为0.080046。固定策略种群后，采用放宽至100000步预算的新双侧近似最佳响应和1000个独立测试回合进行闭环评估，得到干扰机侧近似外部可利用度估计$\epsilon_J=0$、雷达侧近似外部可利用度估计$\epsilon_R=0.035386$、总近似外部可利用度估计$\epsilon=0.035386$，显著满足单侧0.15和总量0.20的预设阈值，为本文有限经验博弈中的策略种群闭环性提供了实验支持。

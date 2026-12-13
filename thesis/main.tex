@@ -1,0 +1,77 @@
+\documentclass{radarthesis}
+
+\input{thesis-info}
+
+% GB/T 7714—2015 顺序编码制。Biber 直接处理 UTF-8 中英文作者、题名和出版项。
+\usepackage[
+  backend=biber,
+  style=gb7714-2015,
+  sorting=none,
+  sortcites=true,
+  doi=true,
+  url=true,
+  isbn=true,
+  gbpub=false,
+  maxbibnames=6,
+  minbibnames=3
+]{biblatex}
+
+% 个别书目包含当前论文中文字体不覆盖的韩文姓名；排版阶段采用拉丁转写。
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map[overwrite]{
+      \step[fieldsource=entrykey, match=\regexp{^enl223$}, final]
+      \step[fieldset=author, fieldvalue={Jong Hwan Lee and Kyu Ha Song and San Hae Kim and Hyun Gyu Kwak and In Hwan Jeong and Byung Nam Lee}]
+    }
+  }
+}
+
+% 正式参考文献仅加载两个工作库：EndNote 来源工作副本与 EndNote 之外的补充文献。
+% endnote_formal.bib 作为原始 EndNote 导出库保留，不直接参与论文编译。
+\addbibresource{references_endnote.bib}
+\addbibresource{references_supplemental.bib}
+
+% 不允许内部检索字段、摘要或附件路径进入正式参考文献表。
+\AtEveryBibitem{%
+  \clearfield{abstract}%
+  \clearfield{keywords}%
+  \clearfield{file}%
+  \clearfield{annotation}%
+  \clearfield{note}%
+}
+
+\begin{document}
+
+\frontmatter
+\makethesistitle
+\input{frontmatter/declaration}
+\input{frontmatter/abstract-cn-reward-aligned}
+\input{frontmatter/abstract-en-reward-aligned}
+
+\tableofcontents
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{插图目录}
+\listoffigures
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{表格目录}
+\listoftables
+\input{frontmatter/symbols}
+
+\mainmatter
+\include{chapters/chapter1}
+\include{chapters/chapter2}
+\include{chapters/chapter3_reward_aligned}
+\include{chapters/chapter4_reward_aligned}
+\include{chapters/chapter5_reward_aligned}
+\include{chapters/chapter6_reward_aligned}
+\include{chapters/chapter7_single_radar_game}
+\include{chapters/chapter8_reward_aligned}
+
+\backmatter
+\printbibliography[heading=bibintoc,title={参考文献}]
+\input{backmatter/achievements}
+\input{backmatter/acknowledgements}
+
+\end{document}

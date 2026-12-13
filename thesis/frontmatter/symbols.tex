@@ -1,0 +1,54 @@
+% !TeX root = ../main.tex
+
+\chapter*{主要符号与缩略语}
+\addcontentsline{toc}{chapter}{主要符号与缩略语}
+\markboth{主要符号与缩略语}{主要符号与缩略语}
+
+\begin{longtable}{p{0.20\textwidth}p{0.70\textwidth}}
+\toprule
+符号或缩略语 & 含义 \\
+\midrule
+\endfirsthead
+\toprule
+符号或缩略语 & 含义 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\mathcal{S}$ & 环境状态空间（state space）\\
+$\mathcal{O}$ & 智能体观测空间（observation space）\\
+$\mathcal{A}$ & 干扰动作空间（action space）\\
+$x_t$ & 时刻 $t$ 的环境内部状态，包含雷达模式、威胁、资源和时间\\
+$o_t$ & 时刻 $t$ 的策略可用观测\\
+$m_t$ & 时刻 $t$ 的雷达功能模式\\
+$T_t$ & 时刻 $t$ 的归一化雷达威胁\\
+$R_t$ & 时刻 $t$ 的归一化剩余干扰资源\\
+$\tau_t$ & 归一化决策时间\\
+$\boldsymbol b_t$ & POMDP 中的雷达模式置信向量\\
+$a_t$ & 时刻 $t$ 的干扰动作\\
+$r_t$ & 时刻 $t$ 的即时奖励\\
+$\gamma$ & 折扣因子\\
+$\alpha$ & 学习率\\
+$\pi_\theta$ & 参数为 $\theta$ 的策略\\
+$Q(s,a)$ & 状态--动作价值函数\\
+$V(s)$ & 状态价值函数\\
+$A(s,a)$ & 优势函数\\
+$P(s'\mid s,a)$ & 状态转移概率\\
+$Z(o\mid s)$ & POMDP 观测概率模型\\
+$\epsilon$ & $\epsilon$-greedy 探索概率或 PPO 裁剪阈值，具体含义由上下文确定\\
+MFR & 多功能雷达（Multifunction Radar）\\
+RL & 强化学习（Reinforcement Learning）\\
+DRL & 深度强化学习（Deep Reinforcement Learning）\\
+MDP & 马尔可夫决策过程（Markov Decision Process）\\
+POMDP & 部分可观测马尔可夫决策过程（Partially Observable Markov Decision Process）\\
+Q-learning & 基于时序差分的表格型离策略价值学习算法\\
+DQN & 深度 Q 网络（Deep Q-Network）\\
+PPO & 近端策略优化（Proximal Policy Optimization）\\
+GAE & 广义优势估计（Generalized Advantage Estimation）\\
+LSTM & 长短期记忆网络（Long Short-Term Memory）\\
+MLP & 多层感知机（Multilayer Perceptron）\\
+JSR & 干扰信号功率与雷达信号功率之比（Jamming-to-Signal Ratio）\\
+SNR & 信噪比（Signal-to-Noise Ratio）\\
+\end{longtable}
+
+\clearpage

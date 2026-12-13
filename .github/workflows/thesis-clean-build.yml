@@ -1,0 +1,75 @@
+name: Clean Windows CUDA thesis build
+
+on:
+  push:
+    branches:
+      - thesis/windows-cuda-psro-clean-v0.1
+    paths:
+      - "thesis/**.tex"
+      - "thesis/**/*.tex"
+      - "thesis/*.bib"
+      - "thesis/*.cls"
+      - "thesis/biblatex.cfg"
+      - "thesis/latexmkrc"
+      - "thesis/tools/**"
+      - "thesis/figures/**"
+      - ".github/workflows/thesis-clean-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-cuda-psro-clean-v0-1-thesis-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build bibliography subsets used by main.tex
+        shell: bash
+        run: |
+          python thesis/tools/build_used_bibliography_subsets.py
+
+      - name: Compile thesis with XeLaTeX and Biber
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: thesis
+          latexmk_use_xelatex: true
+          args: -pdfxe -interaction=nonstopmode -file-line-error
+
+      - name: Check PDF and unresolved references
+        shell: bash
+        run: |
+          test -s thesis/main.pdf
+          if grep -n -E "LaTeX Warning: (Reference|Citation).*undefined|Package biblatex Warning:.*undefined|There were undefined references|There were undefined citations" thesis/main.log; then
+            echo "Unresolved LaTeX reference/citation detected"
+            exit 1
+          fi
+          test "$(head -c 5 thesis/main.pdf)" = "%PDF-"
+          echo "PDF bytes: $(stat -c%s thesis/main.pdf)"
+
+      - name: Publish compiled PDF and bibliography subsets
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f thesis/main.pdf thesis/references_endnote.bib thesis/references_supplemental.bib
+          if git diff --cached --quiet; then
+            echo "Published PDF and bibliography subsets already match generated files"
+          else
+            git commit -m "thesis: publish clean PDF and bibliography subsets [skip ci]"
+            git push origin HEAD:thesis/windows-cuda-psro-clean-v0.1
+          fi
+
+      - name: Upload thesis PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-cuda-psro-clean-v0-1-${{ github.sha }}
+          path: thesis/main.pdf
+          retention-days: 30
+          if-no-files-found: error

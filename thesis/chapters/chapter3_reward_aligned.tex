@@ -1,0 +1,231 @@
+\chapter{雷达干扰决策仿真环境设计}
+\label{chap:environment}
+
+\section{引言}
+
+仿真环境的定义直接决定了强化学习策略的行为边界与实验结论的可解释性。围绕雷达干扰序贯决策需求，本章构建功能级与决策级抽象仿真环境，仅保留直接刻画决策过程的雷达功能模式、威胁程度、剩余资源与归一化时间四类核心状态变量。
+
+环境设计以公开文献所揭示的主要作用机制为依据，并采用归一化合成参数对这些机制进行实例化。多功能雷达随机行为参考随机离散事件和随机语法研究\cite{visnevski2003,visnevski2007}，强化学习干扰决策中的状态--动作--收益关系参考认知干扰研究\cite{zhangzhu2020dqn,zhubakun2022markov}，干扰样式与资源联合优化参考Pan等工作\cite{pan2023joint}，部分可观测建模参考POMDP与时序决策研究\cite{feng2023pomdp,lou2024masktit}。本文所采用的具体转移概率、归一化效能和奖励权重均为用于算法比较的合成实验参数，不对应具体装备的实测数据。
+
+\section{总体状态与简化原则}
+
+一个试验回合表示有限时长的雷达干扰决策过程。环境内部状态定义为
+\begin{equation}
+    x_t=(m_t,T_t,R_t,\tau_t),
+    \label{eq:simplified-internal-state}
+\end{equation}
+其中，$m_t$为雷达功能模式，$T_t\in[0,1]$为归一化威胁，$R_t\in[0,1]$为剩余干扰资源，$\tau_t=t/H$为归一化时间，最大决策步数$H=96$。
+
+上述状态变量的选取综合考虑了雷达任务状态、威胁表征、干扰资源约束和有限时域信息。Tang等在雷达智能干扰决策研究中构建了包含雷达参数、干扰机状态、电磁环境和战术态势等信息的高维状态空间，其中干扰机状态包括剩余资源，战术态势信息包括威胁等级和雷达工作模式\cite{tang2026bayesianrainbow}；Wang等在雷达与智能干扰机动态博弈研究中显式引入剩余博弈时间，并依据每轮识别与动作实施耗时更新剩余时域\cite{wang2025gameinference}。结合上述领域研究，本文面向算法比较选取与状态演化、资源可行性、任务终止及有限时域决策直接相关的四类变量，构成式\eqref{eq:simplified-internal-state}所示的紧凑状态表示。
+
+表\ref{tab:simplified_env_literature_mapping}给出主要设计环节及其文献依据。
+\begin{table}[htbp]
+\centering
+\caption{雷达干扰决策环境主要设计环节及文献依据}
+\label{tab:simplified_env_literature_mapping}
+\small
+\begin{tabularx}{\textwidth}{p{2.5cm}p{4.0cm}p{3.2cm}X}
+\toprule
+设计环节 & 本文实现 & 主要依据 & 处理原则 \\
+\midrule
+雷达行为 & 四类功能状态与随机转移 & \cite{visnevski2003,visnevski2007,zhubakun2022markov} & 保留状态驻留与阶段转换，具体概率采用合成参数 \\
+状态表示 & 模式、威胁、资源、时间 & \cite{tang2026bayesianrainbow,wang2025gameinference,zhubakun2022markov} & 各状态分量依据雷达对抗决策中的典型信息进行选取，四维组合为本文面向功能级算法比较的简化设计 \\
+干扰动作 & 三类样式与三级强度 & \cite{zhangzhu2020dqn,pan2023joint} & 基础实验采用离散强度，后续扩展连续强度 \\
+资源约束 & 动作成本与剩余资源 & \cite{pan2023joint} & 显式体现即时干扰效果与长期资源消耗之间的权衡 \\
+部分可观测 & 模式置信观测向量与带噪威胁 & \cite{feng2023pomdp,lou2024masktit} & 与完全可观测模型共用状态演化规律，仅改变可获得信息 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{雷达功能状态与随机转移}
+
+参考多功能雷达行为建模和认知干扰研究\cite{visnevski2003,visnevski2007,zhubakun2022markov}，本文将雷达工作过程抽象为搜索（SEARCH）、截获（ACQUIRE）、跟踪（TRACK）和高威胁（HIGH\_THREAT）四类功能状态。对应的归一化威胁基准见表\ref{tab:simplified_radar_modes}。
+
+\begin{table}[htbp]
+\centering
+\caption{雷达功能状态与归一化威胁基准}
+\label{tab:simplified_radar_modes}
+\begin{tabular}{lc}
+\toprule
+状态 & 威胁基准 $T^{\mathrm{base}}$ \\
+\midrule
+搜索（SEARCH） & 0.20 \\
+截获（ACQUIRE） & 0.45 \\
+跟踪（TRACK） & 0.70 \\
+高威胁（HIGH\_THREAT） & 0.95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+无干扰条件下的名义状态转移矩阵为
+\begin{equation}
+P_0=
+\begin{bmatrix}
+0.58&0.29&0.10&0.03\\
+0.16&0.46&0.30&0.08\\
+0.07&0.16&0.53&0.24\\
+0.03&0.08&0.27&0.62
+\end{bmatrix},
+\label{eq:simplified-transition-matrix}
+\end{equation}
+初始模式分布为$[0.30,0.32,0.28,0.10]$。该矩阵体现了当前功能阶段具有较高驻留概率、相邻阶段转换相对更常见的结构特征，具体数值仅作为归一化仿真参数使用。
+
+设动作产生的即时归一化效能为$e_t$，则候选下一模式$k$的修正项定义为
+\begin{equation}
+    \delta_{t,k}=\kappa_P e_t\left(\bar T^{\mathrm{base}}-T_k^{\mathrm{base}}\right),\qquad \kappa_P=1.4,
+\end{equation}
+并通过
+\begin{equation}
+    p_{t,k}=\frac{\exp\left(\ln P_0(m_t,k)+\delta_{t,k}+\epsilon_{t,k}\right)}
+    {\sum_j\exp\left(\ln P_0(m_t,j)+\delta_{t,j}+\epsilon_{t,j}\right)}
+    \label{eq:action-conditioned-transition}
+\end{equation}
+得到动作条件下的下一模式概率，其中逐步扰动标准差为0.045。由此，有效干扰能够提高向低威胁状态转移的相对概率，但不会确定性地指定下一雷达模式。
+
+\section{干扰动作、效能与资源模型}
+
+\subsection{统一离散动作空间}
+
+Q-learning、DQN、PPO和LSTM-PPO采用相同的10个离散干扰动作，如表\ref{tab:simplified_actions}所示。
+\begin{table}[htbp]
+\centering
+\caption{基础实验采用的离散干扰动作}
+\label{tab:simplified_actions}
+\begin{tabular}{cl}
+\toprule
+编号 & 动作 \\
+\midrule
+0 & 不实施干扰 \\
+1--3 & 压制干扰：低、中、高强度 \\
+4--6 & 欺骗干扰：低、中、高强度 \\
+7--9 & 复合干扰：低、中、高强度 \\
+\bottomrule
+\end{tabular}
+\end{table}
+低、中、高三级归一化强度分别为0.35、0.65和1.0。三类有效干扰样式仅表示决策层面的压制、欺骗和复合类别，不映射至具体波形参数。
+
+\subsection{模式--样式效能}
+
+模式--样式先验$\eta(j,m)$如表\ref{tab:simplified_efficacy}所示。
+\begin{table}[htbp]
+\centering
+\caption{干扰样式--雷达模式归一化效能先验}
+\label{tab:simplified_efficacy}
+\begin{tabular}{lcccc}
+\toprule
+干扰样式 & SEARCH & ACQUIRE & TRACK & HIGH\_THREAT \\
+\midrule
+压制干扰 & 0.28 & 0.42 & 0.58 & 0.48 \\
+欺骗干扰 & 0.34 & 0.55 & 0.44 & 0.35 \\
+复合干扰 & 0.38 & 0.58 & 0.63 & 0.56 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+若干扰样式为$j_t$、强度为$u_t$，则即时效能定义为
+\begin{equation}
+    e_t=\eta(j_t,m_t)u_t,
+    \label{eq:simplified-effect}
+\end{equation}
+不实施干扰时$e_t=0$。干扰动作造成的即时威胁降低量为
+\begin{equation}
+    \Delta T_t^{\mathrm{jam}}=0.22e_t.
+\end{equation}
+采样得到下一雷达模式后，威胁状态更新为
+\begin{equation}
+    T_{t+1}=\operatorname{clip}\left(T_{m_{t+1}}^{\mathrm{base}}-\Delta T_t^{\mathrm{jam}}+\xi_t,0,1\right),
+    \label{eq:simplified-threat-update}
+\end{equation}
+其中$\xi_t\sim\mathcal N(0,0.025^2)$。
+
+\subsection{资源消耗与动作可执行性}
+
+设干扰样式基础成本为$c_j$、强度成本尺度为$s_u$，则
+\begin{equation}
+    C_t=c_{j_t}s_{u_t},\qquad R_{t+1}=\max(0,R_t-C_t).
+\end{equation}
+三类有效干扰样式的基础成本分别为0.035、0.030和0.045，低、中、高三级强度对应的成本尺度分别为0.6、1.0和1.4。对于单干扰机环境，当剩余资源不足以支持当前动作时，优先执行同类较低强度动作，必要时退化为不实施干扰；双干扰机算法则在动作选择阶段直接排除资源条件下不可执行的动作。两种处理方式分别对应不同的实验设定：第4、5章允许单干扰机策略输出超预算动作，并将动作回退次数作为动作可执行性的评价指标；第6章面对100种联合动作组合时引入资源可行性掩码，以过滤不可执行组合并提升探索效率。因此，动作回退次数仅在同一动作约束条件下进行对比，不跨单、双干扰机章节直接横向比较。
+
+\section{奖励函数与终止条件}
+
+\subsection{任务目标对齐奖励}
+
+若奖励函数仅包含即时威胁抑制、资源成本与高威胁惩罚，则在任务成功提前终止时，累计回报未必与“在更短时间内完成任务”的目标完全一致。为此，本文在基础威胁与资源项之外综合引入成功终止奖励与逐步时间代价，将奖励函数定义为
+\begin{equation}
+\begin{split}
+    r_t={}&\Delta T_t^{\mathrm{jam}}
+        -0.22C_t
+        -0.08\mathbb I(m_{t+1}=\mathrm{HIGH\_THREAT})\\
+        &+0.25\mathbb I(\mathrm{success}_t)
+        -\frac{0.10}{H},\qquad H=96.
+\end{split}
+    \label{eq:simplified-reward}
+\end{equation}
+其中，$\mathbb I(\mathrm{success}_t)=1$仅在满足成功终止条件的时刻成立。每执行一步产生$0.10/96$的时间代价，因此完整96步决策时域内的累计时间代价最多为$-0.10$。
+
+式\eqref{eq:simplified-reward}的设计遵循三项原则：第一，成功奖励仅与统一终止条件相关，不针对特定算法设置；第二，时间代价的量级小于主要威胁抑制收益，用以区分“同样成功但完成速度不同”的策略，而非替代威胁抑制与资源消耗之间的基本权衡；第三，单机离散策略、LSTM-PPO、混合动作策略以及双机QMIX、MAPPO均采用一致的奖励结构，确保各方法在同一任务目标下接受比较。
+
+式\eqref{eq:simplified-reward}给出的累计回报是由威胁抑制、资源消耗、高威胁风险、成功终止与时间效率共同构成的复合效用指标，并不要求平均回报与成功率、平均任务长度或资源消耗中的任一单项指标严格单调对应。因此，后续实验同时报告多项任务指标，从累计效用、任务成功、完成速度与资源利用等维度综合评价策略性能。
+
+\subsection{终止条件}
+
+一个试验回合在满足以下任一条件时结束：
+\begin{enumerate}
+    \item 若$T_{t+1}<0.10$，认为干扰任务成功并终止；
+    \item 若达到最大决策步数$H=96$且仍未成功，则结束当前试验回合。
+\end{enumerate}
+
+\section{完全可观测与部分可观测条件}
+
+在完全可观测条件下，策略直接获得真实雷达模式和威胁状态：
+\begin{equation}
+    o_t^{\mathrm{MDP}}=[\boldsymbol e(m_t),T_t,R_t,\tau_t]\in\mathbb R^7,
+    \label{eq:mdp-seven-state}
+\end{equation}
+其中，$\boldsymbol e(m_t)$为雷达模式的4维独热编码（one-hot）。Q-learning进一步将威胁、资源和时间分别离散为5、5和8档，理论最大离散状态数为$4\times5\times5\times8=800$。
+
+在部分可观测条件下，底层状态转移和资源模型保持不变，仅限制策略能够获得的信息：
+\begin{equation}
+    o_t^{\mathrm{POMDP}}=[\boldsymbol b_t,\hat T_t,R_t,\tau_t]\in\mathbb R^7,
+    \label{eq:pomdp-seven-observation}
+\end{equation}
+其中，$\boldsymbol b_t$为模式置信观测向量，$\hat T_t$为带噪威胁估计。每个试验回合的模式误识别概率$p_e$从区间$[0.12,0.24]$内采样，威胁观测噪声标准差从区间$[0.025,0.075]$内采样。设当前模式识别结果为$\widetilde m_t$、模式总数为$M=4$。实现中首先以概率$p_e$将真实模式误识别为其余$M-1$类之一，再令$\rho=p_e/2$，按
+\begin{equation}
+    b_{t,k}=\begin{cases}
+        1-\rho, & k=\widetilde m_t,\\
+        \rho/(M-1), & k\neq\widetilde m_t
+    \end{cases}
+    \label{eq:pomdp-mode-confidence}
+\end{equation}
+构造4维模式置信观测向量。该向量基于当前识别结果构建平滑置信编码，用以保留模式不确定性信息（并未按历史观测执行贝叶斯后验递推）。真实雷达模式和威胁仅用于环境状态演化及离线统计，不进入策略输入。
+
+\begin{table}[htbp]
+\centering
+\caption{完全可观测与部分可观测场景的主要差异}
+\label{tab:simplified_mdp_pomdp_relation}
+\begin{tabular}{p{4.0cm}p{4.4cm}p{4.4cm}}
+\toprule
+项目 & 完全可观测条件 & 部分可观测条件 \\
+\midrule
+策略输入维数 & 7 & 7 \\
+模式信息 & 真实独热编码 & 模式置信观测向量 \\
+威胁信息 & 当前真实值 & 带噪估计值 \\
+资源与时间 & 真实可用量 & 真实可用量 \\
+模式转移、效能、资源 & 相同 & 相同 \\
+奖励与终止 & 式\eqref{eq:simplified-reward} & 式\eqref{eq:simplified-reward} \\
+主要用途 & 完全可观测算法比较 & 信息受限与时序记忆研究 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+由于部分可观测环境在观测生成过程中引入了额外随机采样，即使使用相同随机种子，两类场景的逐回合状态轨迹也不完全重合，因此跨场景对比仅用于描述性比较，而同一场景内的算法比较则在同一测试种子集上进行配对统计检验。
+
+\section{实验样本划分与可复现性}
+
+训练、验证和最终测试采用相互独立且互不重叠的随机样本集合。各算法的超参数、训练预算和模型选择规则在最终测试前确定；最终测试共包含1000个试验回合，仅用于评价已确定策略的性能，不参与超参数选择、训练预算判断或后续结构调整。所有环境与实验过程均由显式随机种子控制，以确保结果可复现；独立测试阶段的算法性能差异采用配对自助法（paired bootstrap）构建95\%置信区间进行统计分析。
+
+\section{本章小结}
+
+本章构建了一个紧凑、统一的雷达干扰决策仿真环境。环境维护雷达模式、威胁程度、剩余资源和时间四类核心变量；基础实验采用10个离散干扰动作，并通过模式--样式效能、随机模式转移、威胁更新和资源消耗形成闭环决策过程，在威胁抑制、资源消耗和高威胁惩罚基础上引入成功终止奖励和逐步时间代价，使累计回报与任务成功及完成速度具有更一致的优化方向。
+
+在统一的状态演化模型基础上，本文分别定义了7维完全可观测状态和7维部分可观测观测量，并建立了相互独立的训练、验证与最终测试流程，为后续完全可观测算法比较、部分可观测决策、混合动作和双干扰机协同学习提供了统一研究基础。

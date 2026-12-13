@@ -1,0 +1,12 @@
+# latexmk configuration for the thesis project.
+$pdf_mode = 5;  # XeLaTeX
+$xelatex = 'xelatex -synctex=1 -interaction=nonstopmode -file-line-error %O %S';
+$biber = 'biber --validate-datamodel %O %B';
+$max_repeat = 6;
+$recorder = 1;
+
+# Additional files removed by `latexmk -C`.
+$clean_ext .= ' bbl bcf blg run.xml xdv synctex.gz loa lof lot out toc';
+
+# Keep generated PDF unless a full clean is explicitly requested.
+$pdf_previewer = 'start %O %S';
