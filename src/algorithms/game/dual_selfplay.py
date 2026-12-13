@@ -1086,12 +1086,16 @@ def main(argv: Iterable[str] | None = None) -> None:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--smoke", action="store_true")
     mode.add_argument("--canonical", action="store_true")
-    parser.add_argument(
-        "--output", type=Path, default=DEFAULT_DEBUG_ROOT / "dual_selfplay"
-    )
+    parser.add_argument("--output", type=Path, default=None)
     parser.add_argument("--device", default="cpu")
     args = parser.parse_args(effective_argv)
 
+    if args.output is None:
+        args.output = (
+            DEFAULT_DEBUG_ROOT / "dual_selfplay"
+            if args.smoke
+            else Path("local_runs/formal/dual_radar_game/phase3_source/phase2_source")
+        )
     args.output.mkdir(parents=True, exist_ok=True)
     device = torch.device(args.device)
 

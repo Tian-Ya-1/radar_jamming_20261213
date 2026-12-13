@@ -1261,12 +1261,16 @@ def main(argv: list[str] | None = None) -> None:
     mode.add_argument("--smoke", action="store_true")
     mode.add_argument("--canonical", action="store_true")
     parser.add_argument("--initial-checkpoint-dir", type=Path)
-    parser.add_argument(
-        "--output", type=Path, default=DEFAULT_DEBUG_ROOT / "dual_psro"
-    )
+    parser.add_argument("--output", type=Path, default=None)
     parser.add_argument("--device", default="cpu")
     args = parser.parse_args(effective_argv)
 
+    if args.output is None:
+        args.output = (
+            DEFAULT_DEBUG_ROOT / "dual_psro"
+            if args.smoke
+            else Path("local_runs/formal/dual_radar_game/phase3_source/psro")
+        )
     args.output.mkdir(parents=True, exist_ok=True)
     device = torch.device(args.device)
 
