@@ -1,0 +1,55 @@
+{
+  "protocol_version": "mdp_qlearning_time_reward_aligned_v0_1",
+  "protocol_sha256": "2cfbac829ed3a99dcbc705a509e8683929177587f871033ecc108e726002dece",
+  "frozen_environment_commit": "b4c8a6c9b0356949b1563857410dff76c3b10e0d",
+  "evaluation_revision": "reward_aligned_final_c_v0_1",
+  "scenario": "thesis_mdp",
+  "algorithm_seed": 61001,
+  "training_seed_scope": "single",
+  "state_key": [
+    "mode",
+    "threat_bin",
+    "resource_bin",
+    "time_bin"
+  ],
+  "discretization": {
+    "mode_count": 4,
+    "threat_bins": 5,
+    "resource_bins": 5,
+    "time_bins": 8,
+    "maximum_states": 800
+  },
+  "train_episodes": 25000,
+  "validation_interval_episodes": 2500,
+  "validation_episodes_per_checkpoint": 200,
+  "checkpoint_selection": "max validation return; then validation success; then earlier episode",
+  "selected": {
+    "algorithm": "TABULAR_Q",
+    "episode": 17500,
+    "validation_mean_return": 0.6348777583333333,
+    "validation_success_rate": 0.755,
+    "epsilon": 0.05,
+    "td_abs_mean_last_interval": 0.13895874830312163,
+    "greedy_policy_change_rate": 0.3,
+    "common_states_for_change_rate": 120,
+    "visited_discrete_states": 120
+  },
+  "final_holdout": "Final-C",
+  "final_test_partition": [
+    900000,
+    900999
+  ],
+  "final_test_episodes": 1000,
+  "final_c_accessed": true,
+  "checkpoint_sha256": "03e42502642724979869c79c71887d3f26c8d4462226077b351c781ac284620f",
+  "pomdp_tabular_q": "excluded by thesis protocol",
+  "deep_metrics": "local_runs\\formal\\mdp\\final_episode_metrics.csv",
+  "runtime": {
+    "python": "3.12.13",
+    "torch": "2.10.0+cu126",
+    "numpy": "2.5.0",
+    "torch_num_threads": 1
+  },
+  "interpretation": "fixed single training seed; Final-C is evaluation-only",
+  "smoke": false
+}

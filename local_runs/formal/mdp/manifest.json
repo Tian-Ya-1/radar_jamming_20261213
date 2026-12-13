@@ -1,0 +1,93 @@
+{
+  "scenario": "mdp",
+  "policies": [
+    "TABULAR_Q",
+    "DQN",
+    "PPO",
+    "LSTM_PPO",
+    "HYBRID_PPO",
+    "HIERARCHICAL_HYBRID_PPO"
+  ],
+  "protocol_version": "model_simplified_mdp_reward_aligned_v0_1",
+  "protocol_sha256": "b3ca3a1329eb4fb7b4c98d971c9ae2d3b6df6c716e28a565894a1e289a014fef",
+  "protocol_path": "protocols\\formal_mdp.yaml",
+  "frozen_environment_commit": "b4c8a6c9b0356949b1563857410dff76c3b10e0d",
+  "algorithm_seed": 61001,
+  "training_seed_scope": "single",
+  "training_partition": [
+    160000,
+    219999
+  ],
+  "validation_partition": [
+    221000,
+    221199
+  ],
+  "configured_final_test_partition": [
+    900000,
+    900999
+  ],
+  "evaluation_partition": [
+    900000,
+    900999
+  ],
+  "evaluation_source": "Final-C",
+  "final_c_accessed": true,
+  "q_train_episodes": 15000,
+  "deep_train_steps": 150000,
+  "validation_episodes_per_checkpoint": 200,
+  "checkpoint_selection": "max validation return; then validation success; then earlier step",
+  "selected": {
+    "TABULAR_Q": {
+      "step": 15000
+    },
+    "DQN": {
+      "step": 125000,
+      "validation_mean_return": 0.7575201249999998,
+      "validation_success_rate": 0.765
+    },
+    "PPO": {
+      "step": 95000,
+      "validation_mean_return": 0.6690471583333334,
+      "validation_success_rate": 0.835
+    },
+    "LSTM_PPO": {
+      "step": 150000,
+      "validation_mean_return": 0.6358765416666666,
+      "validation_success_rate": 0.75
+    },
+    "HYBRID_PPO": {
+      "step": 140000,
+      "validation_mean_return": 0.505060146710133,
+      "validation_success_rate": 0.71
+    },
+    "HIERARCHICAL_HYBRID_PPO": {
+      "step": 125000,
+      "validation_mean_return": 0.7125683507565697,
+      "validation_success_rate": 0.825
+    }
+  },
+  "checkpoint_sha256": {
+    "tabular_q_mdp_final.npz": "82a88a2ef8e5a0e86c0fa03115bafc8cffdf90543f81134192a9e008b6d2c118",
+    "dqn_mdp_selected.pt": "0ce0fb703e76de1cc9dcb4214f2cd8693d53a0b5d1d8c14e61ff16666320ae00",
+    "ppo_mdp_selected.pt": "2ed4a4361cc319c3c9b63c3ee8e2d896a4e6b9e38ae733ade543b54cc11d513b",
+    "lstm_ppo_mdp_selected.pt": "35cdad13a654c0646c6afe1427f20ded1fe96962b490698025873b5e9521797e",
+    "hybrid_ppo_mdp_selected.pt": "f4dd5f778820f2babc086b559255552e0f405a96b09979956ef7be49e9ab592b",
+    "hierarchical_hybrid_ppo_mdp_selected.pt": "cfc80c357c2fed5d1b026067a73f9a9db26e2b77f01fbc68221b3eff06920070"
+  },
+  "evaluation_episodes_per_policy": 1000,
+  "bootstrap_resamples": 2000,
+  "runtime": {
+    "python": "3.12.13 | packaged by Anaconda, Inc. | (main, Mar 19 2026, 20:16:45) [MSC v.1942 64 bit (AMD64)]",
+    "torch": "2.10.0+cu126",
+    "numpy": "2.5.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "device": "cuda",
+    "cuda_available": true,
+    "torch_num_threads": 1,
+    "torch_num_interop_threads": 1,
+    "github_sha": ""
+  },
+  "interpretation": "single canonical training seed; episode bootstrap quantifies fixed-policy test uncertainty only",
+  "smoke": false
+}

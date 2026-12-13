@@ -1,0 +1,86 @@
+{
+  "protocol_version": "dual_jammer_qmix_reward_aligned_v0_1",
+  "protocol_sha256": "b7ef419c54c948319d547a673db9fa12032071dadc06e04ebad99661b523d12f",
+  "scenario": "dual_jammer_mdp_v1",
+  "algorithm_seed": 65001,
+  "ctde": {
+    "n_agents": 2,
+    "agent_observation": [
+      "mode",
+      "threat",
+      "own_resource_normalized",
+      "time"
+    ],
+    "global_state": [
+      "mode",
+      "threat",
+      "resource_1_normalized",
+      "resource_2_normalized",
+      "time"
+    ],
+    "parameter_sharing": false,
+    "per_agent_actions": 10,
+    "joint_catalog_equivalent": 100
+  },
+  "action_feasibility": {
+    "enabled": true,
+    "per_agent_mask": true,
+    "fallback_expected": "zero_under_policy"
+  },
+  "qmix": {
+    "total_environment_steps": 50000,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "replay_capacity": 100000,
+    "batch_size": 128,
+    "learning_starts": 2000,
+    "train_frequency": 1,
+    "target_sync_interval": 1000,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay_steps": 30000,
+    "gradient_clip_norm": 10.0,
+    "agent_hidden_size": 128,
+    "mixer_embed_dim": 32,
+    "validation_interval_steps": 5000,
+    "validation_episodes": 200,
+    "final_test_episodes": 1000,
+    "resource_capacity": 0.5
+  },
+  "literature_basis": {
+    "cooperative_qmix": "Cai et al., Autonomous Intelligent Systems, 2025, doi:10.1007/s43684-025-00090-4",
+    "multi_agent_joint_optimization": "Sun et al., IET Radar Sonar & Navigation, 2024, doi:10.1049/rsn2.12632"
+  },
+  "selected": {
+    "global_step": 50000,
+    "validation_mean_return": 0.45346016754999996,
+    "validation_success_rate": 0.77,
+    "epsilon": 0.05,
+    "loss_mean_since_validation": 0.0032738977635046467,
+    "td_abs_mean_since_validation": 0.056471365842968226,
+    "replay_size": 50000,
+    "optimizer_steps": 48001
+  },
+  "checkpoint_metadata": {
+    "protocol_sha256": "b7ef419c54c948319d547a673db9fa12032071dadc06e04ebad99661b523d12f",
+    "selected": {
+      "global_step": 50000,
+      "validation_mean_return": 0.45346016754999996,
+      "validation_success_rate": 0.77,
+      "epsilon": 0.05,
+      "loss_mean_since_validation": 0.0032738977635046467,
+      "td_abs_mean_since_validation": 0.056471365842968226,
+      "replay_size": 50000,
+      "optimizer_steps": 48001
+    }
+  },
+  "total_environment_steps": 50000,
+  "final_test_episodes": 1000,
+  "runtime": {
+    "python": "3.12.13",
+    "numpy": "2.5.0",
+    "torch": "2.10.0+cu126",
+    "device": "cuda"
+  },
+  "smoke": false
+}

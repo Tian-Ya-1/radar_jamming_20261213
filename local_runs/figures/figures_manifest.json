@@ -1,0 +1,121 @@
+{
+  "generated_files": [
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\figures\\mdp_validation_return.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\figures\\mdp_hybrid_validation_return.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\figures\\mdp_final_return.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\figures\\mdp_hybrid_final_return.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\figures\\pomdp_validation_return.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\figures\\pomdp_hybrid_validation_return.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\figures\\pomdp_final_return.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\figures\\pomdp_hybrid_final_return.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\figures\\time_q_validation_return.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\figures\\dual_qmix_mappo_validation_return.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\figures\\dual_qmix_mappo_final_return.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\figures\\dual_qmix_mappo_final_success.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\figures\\selfplay_crossplay_heatmap.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\figures\\psro_restricted_game_value.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\figures\\psro_final_crossplay_heatmap.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\figures\\psro_final_closure_audit.png"
+  ],
+  "generator": "algorithms.plots",
+  "input_root": "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal",
+  "output_dir": "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\figures",
+  "source_files": {
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\mappo\\final_algorithm_summary.csv": {
+      "sha256": "ee93368b606d5662bdd13e35725060ebafa1cdfadffdb8fd234025cb40028947",
+      "size_bytes": 291
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\mappo\\validation_curve.csv": {
+      "sha256": "a5ab50132bef8f0866aedf415ad1f551ae2d1cae5e89d2b17ec826a4eb355957",
+      "size_bytes": 410
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\mdp\\final_algorithm_summary.csv": {
+      "sha256": "1ce42859f500bc7d0d8c53899786c21757558cbbf9fc4518418d35c2869da4ea",
+      "size_bytes": 4845
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\mdp\\manifest.json": {
+      "sha256": "3c23477ff67b5be84782a9e30cc873270727c79250d5368a3f68af95e1fbb56c",
+      "size_bytes": 3069
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\mdp\\validation_curve.csv": {
+      "sha256": "4f97d47aebfdddf143f070df302dcd5f5c4ffebf336a3655b101686ea6212967",
+      "size_bytes": 7859
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\pomdp\\final_algorithm_summary.csv": {
+      "sha256": "01b8515551af7862402ba95ebe5f4525f4fa816fde70d50b35fc3d6106f3c021",
+      "size_bytes": 4739
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\pomdp\\manifest.json": {
+      "sha256": "b1bfe46a171f9e4c65e41b69099de2eaf606b3dee8b27b1491bc6e53770cfca4",
+      "size_bytes": 3087
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\pomdp\\validation_curve.csv": {
+      "sha256": "b3ec23ed591bba8b56c86ca9298a4f0fd384ee2ccb0068e84d4f86d4edcc61e9",
+      "size_bytes": 7809
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\qmix\\final_algorithm_summary.csv": {
+      "sha256": "65410312be59de134de83597e3e0c3caafb30eef643889c7c44e0f8b5a7216c3",
+      "size_bytes": 289
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\qmix\\validation_curve.csv": {
+      "sha256": "dff33ac9507f8537098b597fcb3e91f6489468725cd57f736231d07b40fbd9e3",
+      "size_bytes": 1132
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\single_radar_game\\final_closure_audit\\final_closure_audit.json": {
+      "sha256": "c6230aa3d591070a9e000e0a4037f5e2d9807e422ef120af8683afdde41451eb",
+      "size_bytes": 8052
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\single_radar_game\\phase3_source\\phase2_source\\game_val_crossplay.csv": {
+      "sha256": "47cc63352990aac3fa1cccde54454fe9dff0f6c81804b34c3734378f62603c33",
+      "size_bytes": 6959
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\single_radar_game\\phase3_source\\psro\\full_game_val_crossplay.csv": {
+      "sha256": "e1d06b955e1090537632df4ed620052dc64be3fe5dcfccb43299d0c36ad26b54",
+      "size_bytes": 72551
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\single_radar_game\\phase3_source\\psro\\iteration_1.json": {
+      "sha256": "2bb2ea13351cc39f02731ffb6bfa51e3b9a73f82f932d3aa646fc70ecd910976",
+      "size_bytes": 5453
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\single_radar_game\\phase3_source\\psro\\iteration_2.json": {
+      "sha256": "4a60756cc708c000a9131ac8afb8d110968dd09b7db7943a75a02aae2d83b735",
+      "size_bytes": 6036
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\single_radar_game\\phase3_source\\psro\\iteration_3.json": {
+      "sha256": "bfe2c4fbc3b37f23a0ce53a1a0c179f33a94f3f2a009ffbe8a8e50713071dfa8",
+      "size_bytes": 6784
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\single_radar_game\\phase3_source\\psro\\iteration_4.json": {
+      "sha256": "e703646f3f88ff11fa8e941825daf062af1eb7d855155eda9826a3f293817a97",
+      "size_bytes": 7599
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\single_radar_game\\phase3_source\\psro\\iteration_5.json": {
+      "sha256": "c711f047c55311e358e74dbfb0e2e30a9c4c4966b82b8396cfcf6dab687a6abc",
+      "size_bytes": 8530
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\single_radar_game\\phase3_source\\psro\\iteration_6.json": {
+      "sha256": "6b6704ce8e7fa0c11b0bbfe0f166dedc44aa4a942dfbdb7b196a102ea764cadd",
+      "size_bytes": 9386
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\single_radar_game\\phase3_source\\psro\\iteration_7.json": {
+      "sha256": "8e1c1d08d4a9ddbe2d837d2a6ba0ffab4318d430e9d4a5aa04ac83be55c511cf",
+      "size_bytes": 10322
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\single_radar_game\\phase3_source\\psro\\iteration_8.json": {
+      "sha256": "9f94402be53cf93c668c589362c2f9f2440f38b864de51f31fcb28fa1993473b",
+      "size_bytes": 11444
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\time_q\\final_algorithm_summary.csv": {
+      "sha256": "0af684c21b99f33fe60293cb2bbf0f8b5cca13ba5fc43b9f131657c1077ecd13",
+      "size_bytes": 1590
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\time_q\\manifest.json": {
+      "sha256": "65075689f436e53fb7738c0989ba8f2a8b0037a5aaac9d2a4c5b7bf17bc65520",
+      "size_bytes": 1799
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261201\\code\\local_runs\\formal\\time_q\\validation_curve.csv": {
+      "sha256": "4c497880b9c7651fa3beaff7f3112e7ead7ea6f68598c7e9d5032d6797dd8928",
+      "size_bytes": 1055
+    }
+  }
+}

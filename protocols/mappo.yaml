@@ -1,0 +1,48 @@
+version: dual_jammer_mappo_reward_aligned_v0_1
+frozen_environment_commit: b4c8a6c9b0356949b1563857410dff76c3b10e0d
+evaluation_revision: reward_aligned_final_c_v0_1
+scenario: dual_jammer_mdp_v1
+algorithm_seed: 66001
+seed_partitions:
+  training: [300000, 309999]
+  validation: [221000, 221199]
+  final_test: [900000, 900999]  # Frozen Final-C; final evaluation only.
+ctde:
+  n_agents: 2
+  per_agent_actions: 10
+  parameter_sharing: false
+  agent_observation: [mode, threat, own_resource_normalized, time]
+  centralized_critic_state: [mode, threat, resource_1_normalized, resource_2_normalized, time]
+action_feasibility:
+  per_agent_mask: true
+  fallback_expected: zero_under_policy
+mappo:
+  total_environment_steps: 100000
+  rollout_steps: 1024
+  learning_rate: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_coef: 0.20
+  update_epochs: 10
+  minibatch_size: 256
+  entropy_coef: 0.01
+  value_coef: 0.50
+  max_grad_norm: 0.50
+  normalize_advantage: true
+  hidden_size: 128
+  validation_interval_steps: 10000
+  validation_episodes: 200
+  final_test_episodes: 1000
+  resource_capacity: 0.5
+comparisons:
+  qmix: reports/reward_aligned_v0_1/qmix/final_episode_metrics.csv
+  single_jammer: reports/reward_aligned_v0_1/qlearning_time/final_episode_metrics.csv
+literature_basis:
+  mappo: Yu et al., NeurIPS 2022, The Surprising Effectiveness of PPO in Cooperative Multi-Agent Games
+  cooperative_jamming: Cai et al., Autonomous Intelligent Systems, 2025, doi:10.1007/s43684-025-00090-4
+evidence_scope:
+  canonical_run: single_training_seed_screening
+  final_holdout: Final-C
+  final_holdout_development_use: forbidden
+  strong_superiority_claim_requires: multiple_independent_training_seeds
+note: Reward-aligned revision. The 900000--900999 Final-C block is reserved for one-way final evaluation and must not be used for method development.

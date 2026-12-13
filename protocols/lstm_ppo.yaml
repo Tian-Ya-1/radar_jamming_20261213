@@ -1,0 +1,20 @@
+version: lstm_ppo_v0.1
+lstm_ppo:
+  input_size: 128
+  lstm_hidden_size: 128
+  lstm_layers: 1
+  sequence_length: 32
+  total_steps: 60000
+  rollout_steps: 1024
+  learning_rate: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_coef: 0.20
+  update_epochs: 10
+  minibatch_size: 256
+  entropy_coef: 0.01
+  value_coef: 0.50
+  max_grad_norm: 0.50
+  normalize_advantage: true
+  evaluation_interval: 10000
+  validation_episodes: 50

@@ -1,0 +1,19 @@
+version: hybrid_ppo_v0.1
+hybrid_ppo:
+  hidden_sizes: [128, 128]
+  total_steps: 60000
+  rollout_steps: 1024
+  learning_rate: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_coef: 0.20
+  update_epochs: 10
+  minibatch_size: 256
+  entropy_coef: 0.01
+  value_coef: 0.50
+  max_grad_norm: 0.50
+  normalize_advantage: true
+  evaluation_interval: 10000
+  validation_episodes: 50
+  beta_min_concentration: 1.0
+  intensity_epsilon: 0.0001

@@ -1,0 +1,152 @@
+{
+  "checkpoints": {
+    "J1": "local_runs\\formal\\single_radar_game\\phase3_source\\phase2_source\\checkpoints\\J1.pt",
+    "J2": "local_runs\\formal\\single_radar_game\\phase3_source\\phase2_source\\checkpoints\\J2.pt",
+    "J3": "local_runs\\formal\\single_radar_game\\phase3_source\\phase2_source\\checkpoints\\J3.pt",
+    "R1": "local_runs\\formal\\single_radar_game\\phase3_source\\phase2_source\\checkpoints\\R1.pt",
+    "R2": "local_runs\\formal\\single_radar_game\\phase3_source\\phase2_source\\checkpoints\\R2.pt",
+    "R3": "local_runs\\formal\\single_radar_game\\phase3_source\\phase2_source\\checkpoints\\R3.pt"
+  },
+  "environment_id": "SingleRadarGameEnv:thesis_mdp:phase1-ae71c611",
+  "game_final_a_opened": false,
+  "historical_final_c_used": false,
+  "protocol_id": "single_radar_selfplay_v0.1",
+  "runtime": {
+    "evaluation_interval": 5000,
+    "minibatch_size": 256,
+    "rollout_steps": 1024,
+    "total_steps": 30000,
+    "update_epochs": 10,
+    "validation_episodes": 200
+  },
+  "stage_metadata": [
+    {
+      "algorithm_seed": 71001,
+      "environment_id": "SingleRadarGameEnv:thesis_mdp:phase1-ae71c611",
+      "fresh_policy_initialization": true,
+      "generation": 1,
+      "global_step": 30000,
+      "opponent_checksum": "ba7de037141c9b6792755b865328acbe33ae9096ff2c22ca0e2c0dd2ad94dd23",
+      "opponent_id": "R0:NORMAL",
+      "protocol_id": "single_radar_selfplay_v0.1",
+      "role": "jammer",
+      "training_opponent_action_mode": "stochastic_frozen_policy",
+      "validation_jammer_mean_return": 0.6380521583333334,
+      "validation_opponent_action_mode": "deterministic_frozen_policy",
+      "validation_own_mean_return": 0.6380521583333334,
+      "validation_success_rate": 0.83
+    },
+    {
+      "algorithm_seed": 72001,
+      "environment_id": "SingleRadarGameEnv:thesis_mdp:phase1-ae71c611",
+      "fresh_policy_initialization": true,
+      "generation": 1,
+      "global_step": 30000,
+      "opponent_checksum": "e5e0e65bf4089b98524e4e1230a9ab8431d3ed23ad03db4ea992650d47cb8922",
+      "opponent_id": "J1",
+      "protocol_id": "single_radar_selfplay_v0.1",
+      "role": "radar",
+      "training_opponent_action_mode": "stochastic_frozen_policy",
+      "validation_jammer_mean_return": -0.4008685591666672,
+      "validation_opponent_action_mode": "deterministic_frozen_policy",
+      "validation_own_mean_return": 0.4008685591666672,
+      "validation_success_rate": 0.35
+    },
+    {
+      "algorithm_seed": 71002,
+      "environment_id": "SingleRadarGameEnv:thesis_mdp:phase1-ae71c611",
+      "fresh_policy_initialization": true,
+      "generation": 2,
+      "global_step": 15000,
+      "opponent_checksum": "177c44c33664ef8ae86d5379824bb2af27565d65edf78263f975edd0dba16d78",
+      "opponent_id": "R1",
+      "protocol_id": "single_radar_selfplay_v0.1",
+      "role": "jammer",
+      "training_opponent_action_mode": "stochastic_frozen_policy",
+      "validation_jammer_mean_return": 0.7259459566666666,
+      "validation_opponent_action_mode": "deterministic_frozen_policy",
+      "validation_own_mean_return": 0.7259459566666666,
+      "validation_success_rate": 0.845
+    },
+    {
+      "algorithm_seed": 72002,
+      "environment_id": "SingleRadarGameEnv:thesis_mdp:phase1-ae71c611",
+      "fresh_policy_initialization": true,
+      "generation": 2,
+      "global_step": 30000,
+      "opponent_checksum": "5001cfe9459f695a956fd2bd248e63c59c1e7e403fa00ba968121602d1f64703",
+      "opponent_id": "J2",
+      "protocol_id": "single_radar_selfplay_v0.1",
+      "role": "radar",
+      "training_opponent_action_mode": "stochastic_frozen_policy",
+      "validation_jammer_mean_return": -0.38773110833333363,
+      "validation_opponent_action_mode": "deterministic_frozen_policy",
+      "validation_own_mean_return": 0.38773110833333363,
+      "validation_success_rate": 0.405
+    },
+    {
+      "algorithm_seed": 71003,
+      "environment_id": "SingleRadarGameEnv:thesis_mdp:phase1-ae71c611",
+      "fresh_policy_initialization": true,
+      "generation": 3,
+      "global_step": 30000,
+      "opponent_checksum": "00d4382c16c4ee8878b10f3aefa68a80a9acf3a2bfeb5dbf31db828addf388a7",
+      "opponent_id": "R2",
+      "protocol_id": "single_radar_selfplay_v0.1",
+      "role": "jammer",
+      "training_opponent_action_mode": "stochastic_frozen_policy",
+      "validation_jammer_mean_return": 0.6819188966666668,
+      "validation_opponent_action_mode": "deterministic_frozen_policy",
+      "validation_own_mean_return": 0.6819188966666668,
+      "validation_success_rate": 0.825
+    },
+    {
+      "algorithm_seed": 72003,
+      "environment_id": "SingleRadarGameEnv:thesis_mdp:phase1-ae71c611",
+      "fresh_policy_initialization": true,
+      "generation": 3,
+      "global_step": 15000,
+      "opponent_checksum": "9ae80d9a886f8c0dcbe8ac9afc4ce9fe8526a93dd43e7ccd02e84f5d7f5b6012",
+      "opponent_id": "J3",
+      "protocol_id": "single_radar_selfplay_v0.1",
+      "role": "radar",
+      "training_opponent_action_mode": "stochastic_frozen_policy",
+      "validation_jammer_mean_return": -0.2038658050000004,
+      "validation_opponent_action_mode": "deterministic_frozen_policy",
+      "validation_own_mean_return": 0.2038658050000004,
+      "validation_success_rate": 0.455
+    }
+  ],
+  "stages": [
+    {
+      "generation": 1,
+      "role": "jammer",
+      "seed": 71001
+    },
+    {
+      "generation": 1,
+      "role": "radar",
+      "seed": 72001
+    },
+    {
+      "generation": 2,
+      "role": "jammer",
+      "seed": 71002
+    },
+    {
+      "generation": 2,
+      "role": "radar",
+      "seed": 72002
+    },
+    {
+      "generation": 3,
+      "role": "jammer",
+      "seed": 71003
+    },
+    {
+      "generation": 3,
+      "role": "radar",
+      "seed": 72003
+    }
+  ]
+}

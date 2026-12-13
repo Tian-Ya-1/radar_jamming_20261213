@@ -1,0 +1,75 @@
+{
+  "protocol_version": "dual_jammer_mappo_reward_aligned_v0_1",
+  "protocol_sha256": "d92dbe2ae7a664fddecfcc1fc4141f814a8aecfc2922b7076ca54d650937d6b8",
+  "scenario": "dual_jammer_mdp_v1",
+  "algorithm_seed": 66001,
+  "ctde": {
+    "n_agents": 2,
+    "per_agent_actions": 10,
+    "parameter_sharing": false,
+    "agent_observation": [
+      "mode",
+      "threat",
+      "own_resource_normalized",
+      "time"
+    ],
+    "centralized_critic_state": [
+      "mode",
+      "threat",
+      "resource_1_normalized",
+      "resource_2_normalized",
+      "time"
+    ]
+  },
+  "action_feasibility": {
+    "per_agent_mask": true,
+    "fallback_expected": "zero_under_policy"
+  },
+  "mappo": {
+    "total_environment_steps": 50000,
+    "rollout_steps": 1024,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_coef": 0.2,
+    "update_epochs": 10,
+    "minibatch_size": 256,
+    "entropy_coef": 0.01,
+    "value_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "normalize_advantage": true,
+    "hidden_size": 128,
+    "validation_interval_steps": 5000,
+    "validation_episodes": 200,
+    "final_test_episodes": 1000,
+    "resource_capacity": 0.5
+  },
+  "literature_basis": {
+    "mappo": "Yu et al., NeurIPS 2022, The Surprising Effectiveness of PPO in Cooperative Multi-Agent Games",
+    "cooperative_jamming": "Cai et al., Autonomous Intelligent Systems, 2025, doi:10.1007/s43684-025-00090-4"
+  },
+  "selected": {
+    "global_step": 25000,
+    "validation_mean_return": 0.4719968279999998,
+    "validation_success_rate": 0.845,
+    "updates": 24
+  },
+  "checkpoint_metadata": {
+    "protocol_sha256": "d92dbe2ae7a664fddecfcc1fc4141f814a8aecfc2922b7076ca54d650937d6b8",
+    "selected": {
+      "global_step": 25000,
+      "validation_mean_return": 0.4719968279999998,
+      "validation_success_rate": 0.845,
+      "updates": 24
+    }
+  },
+  "total_environment_steps": 50000,
+  "final_test_episodes": 1000,
+  "runtime": {
+    "python": "3.12.13",
+    "numpy": "2.5.0",
+    "torch": "2.10.0+cu126",
+    "device": "cuda"
+  },
+  "smoke": false
+}

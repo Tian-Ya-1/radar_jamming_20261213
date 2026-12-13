@@ -1,0 +1,49 @@
+version: model_simplified_pomdp_reward_aligned_v0_1
+frozen_environment_commit: b4c8a6c9b0356949b1563857410dff76c3b10e0d
+evaluation_revision: reward_aligned_final_c_v0_1
+scenario: thesis_main
+algorithm_seed: 61001
+seed_partitions:
+  training: [160000, 219999]
+  validation: [221000, 221199]
+  thesis_main_test: [900000, 900999]  # Frozen Final-C; final evaluation only.
+tabular_q:
+  train_episodes: 15000
+  alpha: 0.10
+  gamma: 0.99
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay_episodes: 4000
+  threat_bins: 5
+  resource_bins: 5
+  q_initialization: 0.0
+dqn:
+  hidden_sizes: [128, 128]
+  total_steps: 250000
+  learning_rate: 0.0003
+  gamma: 0.99
+  replay_capacity: 100000
+  batch_size: 128
+  learning_starts: 2000
+  train_frequency: 1
+  gradient_steps: 1
+  loss: smooth_l1
+  target_sync_interval: 1000
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay_steps: 60000
+  gradient_clip_norm: 10.0
+  evaluation_interval: 10000
+  validation_episodes: 200
+common_deep_budget:
+  total_steps: 250000
+  evaluation_interval: 10000
+  validation_episodes: 200
+final_evaluation:
+  episodes: 1000
+  bootstrap_resamples: 2000
+  holdout_name: Final-C
+  development_use_forbidden: true
+checkpoint_selection: [validation_mean_return, validation_success_rate, earlier_step]
+training_seed_scope: single
+canonical_policy: first_successful_reward_aligned_run

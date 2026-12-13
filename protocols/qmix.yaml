@@ -1,0 +1,52 @@
+version: dual_jammer_qmix_reward_aligned_v0_1
+frozen_environment_commit: b4c8a6c9b0356949b1563857410dff76c3b10e0d
+evaluation_revision: reward_aligned_final_c_v0_1
+scenario: dual_jammer_mdp_v1
+algorithm_seed: 65001
+seed_partitions:
+  training: [660000, 759999]
+  validation: [221000, 221199]
+  final_test: [900000, 900999]  # Frozen Final-C; final evaluation only.
+qmix:
+  total_environment_steps: 100000
+  learning_rate: 0.0003
+  gamma: 0.99
+  replay_capacity: 100000
+  batch_size: 128
+  learning_starts: 2000
+  train_frequency: 1
+  target_sync_interval: 1000
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay_steps: 60000
+  gradient_clip_norm: 10.0
+  agent_hidden_size: 128
+  mixer_embed_dim: 32
+  validation_interval_steps: 10000
+  validation_episodes: 200
+  final_test_episodes: 1000
+  resource_capacity: 0.50
+checkpoint_selection: [validation_mean_return, validation_success_rate, earlier_step]
+ctde:
+  n_agents: 2
+  agent_observation: [mode, threat, own_resource_normalized, time]
+  global_state: [mode, threat, resource_1_normalized, resource_2_normalized, time]
+  parameter_sharing: false
+  per_agent_actions: 10
+  joint_catalog_equivalent: 100
+action_feasibility:
+  enabled: true
+  per_agent_mask: true
+  fallback_expected: zero_under_policy
+comparisons:
+  single_jammer: reports/reward_aligned_v0_1/qlearning_time/final_episode_metrics.csv
+  dual_masked_tabular: reports/reward_aligned_v0_1/dual_masked_tabular/final_episode_metrics.csv
+literature_basis:
+  cooperative_qmix: "Cai et al., Autonomous Intelligent Systems, 2025, doi:10.1007/s43684-025-00090-4"
+  multi_agent_joint_optimization: "Sun et al., IET Radar Sonar & Navigation, 2024, doi:10.1049/rsn2.12632"
+evidence_scope:
+  canonical_run: single_training_seed_screening
+  final_holdout: Final-C
+  final_holdout_development_use: forbidden
+  strong_superiority_claim_requires: multiple_independent_training_seeds
+note: Reward-aligned revision. The 900000--900999 Final-C block is reserved for one-way final evaluation and must not be used for method development.

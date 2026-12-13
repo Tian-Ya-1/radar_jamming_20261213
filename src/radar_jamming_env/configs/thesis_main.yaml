@@ -1,0 +1,87 @@
+name: thesis_main
+fully_observable: false
+debug_truth: false
+max_steps: 96
+
+modes: [SEARCH, ACQUIRE, TRACK, HIGH_THREAT]
+initial_mode_probabilities: [0.30, 0.32, 0.28, 0.10]
+transition_matrix:
+  - [0.58, 0.29, 0.10, 0.03]
+  - [0.16, 0.46, 0.30, 0.08]
+  - [0.07, 0.16, 0.53, 0.24]
+  - [0.03, 0.08, 0.27, 0.62]
+# Keep the same dynamics as thesis_mdp; POMDP differs only in observation.
+transition_randomization: 0.0
+transition_disturbance: 0.045
+
+mode_threat:
+  SEARCH: 0.20
+  ACQUIRE: 0.45
+  TRACK: 0.70
+  HIGH_THREAT: 0.95
+state_noise: 0.025
+
+# Compatibility-only fields retained while old experiment code is migrated.
+mode_performance:
+  SEARCH: 0.30
+  ACQUIRE: 0.52
+  TRACK: 0.76
+  HIGH_THREAT: 0.94
+geometry:
+  dim: 1
+  drift: 0.0
+
+observation:
+  mode_error: [0.12, 0.24]
+  continuous_noise: [0.025, 0.075]
+  adaptation_noise: 0.0
+  geometry_noise: 0.0
+
+actions:
+  patterns: [NO_JAM, GENERIC_SUPPRESSION, GENERIC_DECEPTION, GENERIC_COMPOSITE]
+  intensities:
+    LOW: 0.35
+    MED: 0.65
+    HIGH: 1.0
+  pattern_costs:
+    NO_JAM: 0.0
+    GENERIC_SUPPRESSION: 0.035
+    GENERIC_DECEPTION: 0.030
+    GENERIC_COMPOSITE: 0.045
+  intensity_cost_scale:
+    LOW: 0.6
+    MED: 1.0
+    HIGH: 1.4
+
+resource:
+  initial: [0.78, 1.0]
+
+effectiveness:
+  priors:
+    NO_JAM: {}
+    GENERIC_SUPPRESSION: {SEARCH: 0.28, ACQUIRE: 0.42, TRACK: 0.58, HIGH_THREAT: 0.48}
+    GENERIC_DECEPTION: {SEARCH: 0.34, ACQUIRE: 0.55, TRACK: 0.44, HIGH_THREAT: 0.35}
+    GENERIC_COMPOSITE: {SEARCH: 0.38, ACQUIRE: 0.58, TRACK: 0.63, HIGH_THREAT: 0.56}
+  randomization: 1.0
+  transition_scale: 1.4
+  performance_scale: 0.0
+  threat_scale: 0.22
+
+adaptation:
+  enabled: false
+  gain: 0.0
+  decay: 1.0
+  strength: 0.0
+
+reward_weights:
+  threat: 1.0
+  performance: 0.0
+  resource: 0.22
+  switch: 0.0
+  risk: 0.08
+
+termination:
+  success_threshold: 0.10
+  success_hold_steps: 1
+  failure_mode: HIGH_THREAT
+  failure_hold_steps: 1

@@ -1,0 +1,30 @@
+version: mdp_qlearning_time_reward_aligned_v0_1
+frozen_environment_commit: b4c8a6c9b0356949b1563857410dff76c3b10e0d
+evaluation_revision: reward_aligned_final_c_v0_1
+scenario: thesis_mdp
+algorithm_seed: 61001
+seed_partitions:
+  training: [160000, 219999]
+  validation: [221000, 221199]
+  final_test: [900000, 900999]  # Frozen Final-C; final evaluation only.
+q_learning:
+  train_episodes: 50000
+  validation_interval_episodes: 5000
+  validation_episodes: 200
+  final_test_episodes: 1000
+  alpha: 0.10
+  gamma: 0.99
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay_episodes: 4000
+  mode_count: 4
+  threat_bins: 5
+  resource_bins: 5
+  time_bins: 8
+  q_initialization: 0.0
+checkpoint_selection: [validation_mean_return, validation_success_rate, earlier_episode]
+training_seed_scope: single
+final_holdout:
+  name: Final-C
+  development_use: forbidden
+note: POMDP does not use tabular Q-learning. This reward-aligned revision must be retrained from scratch before Final-C evaluation.

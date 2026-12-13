@@ -1,0 +1,50 @@
+"""Synthetic radar-jamming Gymnasium environment v0.1."""
+
+from gymnasium.envs.registration import register, registry
+
+from radar_jamming_env.envs import (
+    DualEnvState,
+    DualJammerRadarEnv,
+    EnvState,
+    RadarJammingEnv,
+    SingleRadarGameEnv,
+)
+from radar_jamming_env.scenario import ScenarioConfig, load_scenario
+from radar_jamming_env.spaces import ActionSpec
+from radar_jamming_env.wrappers import (
+    FlatObservationWrapper,
+    HybridActionWrapper,
+    MDPStateWrapper,
+)
+
+if "RadarJamming-v0" not in registry:
+    register(
+        id="RadarJamming-v0",
+        entry_point="radar_jamming_env.envs:RadarJammingEnv",
+    )
+
+if "DualJammerRadar-v0" not in registry:
+    register(
+        id="DualJammerRadar-v0",
+        entry_point="radar_jamming_env.envs:DualJammerRadarEnv",
+    )
+
+if "SingleRadarGame-v0" not in registry:
+    register(
+        id="SingleRadarGame-v0",
+        entry_point="radar_jamming_env.envs:SingleRadarGameEnv",
+    )
+
+__all__ = [
+    "ActionSpec",
+    "DualEnvState",
+    "DualJammerRadarEnv",
+    "EnvState",
+    "FlatObservationWrapper",
+    "HybridActionWrapper",
+    "MDPStateWrapper",
+    "RadarJammingEnv",
+    "ScenarioConfig",
+    "SingleRadarGameEnv",
+    "load_scenario",
+]

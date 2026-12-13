@@ -1,0 +1,2 @@
+scenario,policy,episodes,return_mean,return_std,success_rate,horizon_rate,episode_length_mean,resource_used_mean,fallback_count_mean,both_active_rate_mean
+dual_jammer_mdp_v1,DUAL_QMIX,1000,0.3476118533516665,0.812014089414588,0.712,0.288,33.713,0.5664770000000001,0.0,0.5429991633731764

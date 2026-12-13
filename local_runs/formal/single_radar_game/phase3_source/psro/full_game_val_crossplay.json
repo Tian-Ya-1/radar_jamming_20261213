@@ -1,0 +1,3076 @@
+[
+  {
+    "jammer": "J1",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.13977336378129174,
+      "GENERIC_COMPOSITE_LOW": 0.001206428540652333,
+      "GENERIC_COMPOSITE_MED": 0.0012495152742470594,
+      "GENERIC_DECEPTION_HIGH": 0.23572751949674695,
+      "GENERIC_DECEPTION_LOW": 0.0014649489422206903,
+      "GENERIC_DECEPTION_MED": 0.001206428540652333,
+      "NO_JAM": 0.6193717954241889
+    },
+    "jammer_mean_return": 0.6050440383333333,
+    "mean_episode_length": 23.209,
+    "mean_resource_used": 0.437667,
+    "radar": "R0:NORMAL",
+    "radar_action_frequencies": {
+      "NORMAL": 1.0
+    },
+    "radar_mean_return": -0.6050440383333333,
+    "success_rate": 0.817
+  },
+  {
+    "jammer": "J1",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.07039698499528906,
+      "GENERIC_COMPOSITE_LOW": 0.0013078145434602241,
+      "GENERIC_COMPOSITE_MED": 0.0014062521972690583,
+      "GENERIC_DECEPTION_HIGH": 0.14519553936803026,
+      "GENERIC_DECEPTION_LOW": 0.0021656283837943498,
+      "GENERIC_DECEPTION_MED": 0.001814065334477085,
+      "NO_JAM": 0.77771371517768
+    },
+    "jammer_mean_return": -0.4874970438333339,
+    "mean_episode_length": 71.111,
+    "mean_resource_used": 0.762681,
+    "radar": "R1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.12315956743682412,
+      "ANTI_DECEPTION": 0.6091181392470926,
+      "NORMAL": 0.2677222933160833
+    },
+    "radar_mean_return": 0.4874970438333339,
+    "success_rate": 0.289
+  },
+  {
+    "jammer": "J1",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.14966783899960923,
+      "GENERIC_COMPOSITE_LOW": 0.0012700273544353263,
+      "GENERIC_COMPOSITE_MED": 0.0011723329425556857,
+      "GENERIC_DECEPTION_HIGH": 0.24609222352481439,
+      "GENERIC_DECEPTION_LOW": 0.0013677217663149667,
+      "GENERIC_DECEPTION_MED": 0.0010257913247362252,
+      "NO_JAM": 0.5994040640875342
+    },
+    "jammer_mean_return": 0.6717711265,
+    "mean_episode_length": 20.472,
+    "mean_resource_used": 0.40754399999999996,
+    "radar": "R2",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.5197342711996874,
+      "ANTI_SUPPRESSION": 0.4802657288003126
+    },
+    "radar_mean_return": -0.6717711265,
+    "success_rate": 0.844
+  },
+  {
+    "jammer": "J1",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.07367080827150195,
+      "GENERIC_COMPOSITE_LOW": 0.0013463874376198211,
+      "GENERIC_COMPOSITE_MED": 0.0013756567297419913,
+      "GENERIC_DECEPTION_HIGH": 0.1506490465528091,
+      "GENERIC_DECEPTION_LOW": 0.002326908723712517,
+      "GENERIC_DECEPTION_MED": 0.0016390803588415214,
+      "NO_JAM": 0.7689921119257731
+    },
+    "jammer_mean_return": -0.47625825100000047,
+    "mean_episode_length": 68.331,
+    "mean_resource_used": 0.762426,
+    "radar": "R3",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.33618708931524494,
+      "ANTI_DECEPTION": 0.2972735654388199,
+      "ANTI_SUPPRESSION": 0.13323381774011794,
+      "NORMAL": 0.23330552750581726
+    },
+    "radar_mean_return": 0.47625825100000047,
+    "success_rate": 0.325
+  },
+  {
+    "jammer": "J1",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.1512812752219532,
+      "GENERIC_COMPOSITE_LOW": 0.001261097659402744,
+      "GENERIC_COMPOSITE_MED": 0.0011602098466505246,
+      "GENERIC_DECEPTION_HIGH": 0.24863801452784504,
+      "GENERIC_DECEPTION_LOW": 0.0014124293785310734,
+      "GENERIC_DECEPTION_MED": 0.0010088781275221952,
+      "NO_JAM": 0.5952380952380952
+    },
+    "jammer_mean_return": 0.6761181620000001,
+    "mean_episode_length": 19.824,
+    "mean_resource_used": 0.398769,
+    "radar": "PR1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.5822235673930589,
+      "ANTI_SUPPRESSION": 0.3630952380952381,
+      "NORMAL": 0.05468119451170299
+    },
+    "radar_mean_return": -0.6761181620000001,
+    "success_rate": 0.85
+  },
+  {
+    "jammer": "J1",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.08887313370589707,
+      "GENERIC_COMPOSITE_LOW": 0.0012094419884894486,
+      "GENERIC_COMPOSITE_MED": 0.0012928517807990658,
+      "GENERIC_DECEPTION_HIGH": 0.17495203936942197,
+      "GENERIC_DECEPTION_LOW": 0.0018975727750437901,
+      "GENERIC_DECEPTION_MED": 0.0016890482942697473,
+      "NO_JAM": 0.7300859120860789
+    },
+    "jammer_mean_return": 0.11936548133333306,
+    "mean_episode_length": 47.956,
+    "mean_resource_used": 0.6293099999999999,
+    "radar": "PR2",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.6243848527817166,
+      "ANTI_SUPPRESSION": 0.22973142046876302,
+      "NORMAL": 0.14588372674952038
+    },
+    "radar_mean_return": -0.11936548133333306,
+    "success_rate": 0.55
+  },
+  {
+    "jammer": "J1",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.09533586818757922,
+      "GENERIC_COMPOSITE_LOW": 0.0013181242078580482,
+      "GENERIC_COMPOSITE_MED": 0.0012167300380228137,
+      "GENERIC_DECEPTION_HIGH": 0.1770342205323194,
+      "GENERIC_DECEPTION_LOW": 0.0020278833967046894,
+      "GENERIC_DECEPTION_MED": 0.001520912547528517,
+      "NO_JAM": 0.7215462610899873
+    },
+    "jammer_mean_return": 0.2152187089999998,
+    "mean_episode_length": 39.45,
+    "mean_resource_used": 0.5370750000000001,
+    "radar": "PR3",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.5825348542458808,
+      "ANTI_SUPPRESSION": 0.13490494296577946,
+      "NORMAL": 0.28256020278833965
+    },
+    "radar_mean_return": -0.2152187089999998,
+    "success_rate": 0.635
+  },
+  {
+    "jammer": "J1",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.15276771857216762,
+      "GENERIC_COMPOSITE_LOW": 0.0013450594930160373,
+      "GENERIC_COMPOSITE_MED": 0.0010863942058975686,
+      "GENERIC_DECEPTION_HIGH": 0.24759441282979824,
+      "GENERIC_DECEPTION_LOW": 0.0013450594930160373,
+      "GENERIC_DECEPTION_MED": 0.0011381272633212622,
+      "NO_JAM": 0.5947232281427832
+    },
+    "jammer_mean_return": 0.6491468298333334,
+    "mean_episode_length": 19.33,
+    "mean_resource_used": 0.38982599999999995,
+    "radar": "PR4",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.007656492498706673,
+      "ANTI_DECEPTION": 0.3802897051215727,
+      "ANTI_SUPPRESSION": 0.6120538023797206
+    },
+    "radar_mean_return": -0.6491468298333334,
+    "success_rate": 0.854
+  },
+  {
+    "jammer": "J1",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.12460574284192848,
+      "GENERIC_COMPOSITE_LOW": 0.0012288534797034367,
+      "GENERIC_COMPOSITE_MED": 0.0011878916970466554,
+      "GENERIC_DECEPTION_HIGH": 0.2118543399008725,
+      "GENERIC_DECEPTION_LOW": 0.0016384713062712489,
+      "GENERIC_DECEPTION_MED": 0.0012288534797034367,
+      "NO_JAM": 0.6582558472944743
+    },
+    "jammer_mean_return": 0.5466395001666667,
+    "mean_episode_length": 24.413,
+    "mean_resource_used": 0.41260499999999994,
+    "radar": "PR5",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.35661327980993734,
+      "ANTI_SUPPRESSION": 0.6433867201900627
+    },
+    "radar_mean_return": -0.5466395001666667,
+    "success_rate": 0.795
+  },
+  {
+    "jammer": "J1",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.08145992620487656,
+      "GENERIC_COMPOSITE_LOW": 0.0014074327665563543,
+      "GENERIC_COMPOSITE_MED": 0.0013123359580052493,
+      "GENERIC_DECEPTION_HIGH": 0.1579367796416752,
+      "GENERIC_DECEPTION_LOW": 0.0022062459583856364,
+      "GENERIC_DECEPTION_MED": 0.0016356651070790064,
+      "NO_JAM": 0.754041614363422
+    },
+    "jammer_mean_return": -0.14167649800000037,
+    "mean_episode_length": 52.578,
+    "mean_resource_used": 0.6283679999999999,
+    "radar": "PR6",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.5011031229791928,
+      "ANTI_DECEPTION": 0.24048080946403438,
+      "ANTI_SUPPRESSION": 0.2584160675567728
+    },
+    "radar_mean_return": 0.14167649800000037,
+    "success_rate": 0.492
+  },
+  {
+    "jammer": "J1",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.13564406534624837,
+      "GENERIC_COMPOSITE_LOW": 0.0011204279311840394,
+      "GENERIC_COMPOSITE_MED": 0.0013734277866126934,
+      "GENERIC_DECEPTION_HIGH": 0.24551828827526384,
+      "GENERIC_DECEPTION_LOW": 0.0014818562960821164,
+      "GENERIC_DECEPTION_MED": 0.001048142258204424,
+      "NO_JAM": 0.6138137921064045
+    },
+    "jammer_mean_return": 0.6542423476666668,
+    "mean_episode_length": 27.668,
+    "mean_resource_used": 0.5258999999999999,
+    "radar": "PR7",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.24183171895330347,
+      "ANTI_DECEPTION": 0.5058551395113489,
+      "ANTI_SUPPRESSION": 0.2523131415353477
+    },
+    "radar_mean_return": -0.6542423476666668,
+    "success_rate": 0.783
+  },
+  {
+    "jammer": "J1",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.12244766089428794,
+      "GENERIC_COMPOSITE_LOW": 0.0011630912380460067,
+      "GENERIC_COMPOSITE_MED": 0.0013569397777203412,
+      "GENERIC_DECEPTION_HIGH": 0.219275006461618,
+      "GENERIC_DECEPTION_LOW": 0.00174463685706901,
+      "GENERIC_DECEPTION_MED": 0.0012600155078831738,
+      "NO_JAM": 0.6527526492633755
+    },
+    "jammer_mean_return": 0.39656267833333336,
+    "mean_episode_length": 30.952,
+    "mean_resource_used": 0.528828,
+    "radar": "PR8",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.16667743602998192,
+      "ANTI_DECEPTION": 0.4100219695011631,
+      "ANTI_SUPPRESSION": 0.3869539932799173,
+      "NORMAL": 0.03634660118893771
+    },
+    "radar_mean_return": -0.39656267833333336,
+    "success_rate": 0.742
+  },
+  {
+    "jammer": "J2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.09954193771892683,
+      "GENERIC_COMPOSITE_LOW": 0.000769852573232226,
+      "GENERIC_COMPOSITE_MED": 0.000769852573232226,
+      "GENERIC_DECEPTION_LOW": 0.00030794102929289043,
+      "GENERIC_SUPPRESSION_HIGH": 0.23850032718734362,
+      "GENERIC_SUPPRESSION_LOW": 0.0021170945763886216,
+      "GENERIC_SUPPRESSION_MED": 0.0017706609184341198,
+      "NO_JAM": 0.6562223334231495
+    },
+    "jammer_mean_return": 0.5611979016666665,
+    "mean_episode_length": 25.979,
+    "mean_resource_used": 0.470871,
+    "radar": "R0:NORMAL",
+    "radar_action_frequencies": {
+      "NORMAL": 1.0
+    },
+    "radar_mean_return": -0.5611979016666665,
+    "success_rate": 0.785
+  },
+  {
+    "jammer": "J2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.11471942851771783,
+      "GENERIC_COMPOSITE_LOW": 0.0007989472694802143,
+      "GENERIC_COMPOSITE_MED": 0.0006579565748660588,
+      "GENERIC_DECEPTION_LOW": 0.0003289782874330294,
+      "GENERIC_SUPPRESSION_HIGH": 0.2649685120782028,
+      "GENERIC_SUPPRESSION_LOW": 0.0018798759281887394,
+      "GENERIC_SUPPRESSION_MED": 0.0015978945389604287,
+      "NO_JAM": 0.6150484068051508
+    },
+    "jammer_mean_return": 0.7042288686666668,
+    "mean_episode_length": 21.278,
+    "mean_resource_used": 0.43328999999999995,
+    "radar": "R1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.23197668953849046,
+      "ANTI_DECEPTION": 0.5581821599774415,
+      "NORMAL": 0.20984115048406804
+    },
+    "radar_mean_return": -0.7042288686666668,
+    "success_rate": 0.835
+  },
+  {
+    "jammer": "J2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.05422723501029534,
+      "GENERIC_COMPOSITE_LOW": 0.0008605058545130458,
+      "GENERIC_COMPOSITE_MED": 0.0009219705584068349,
+      "GENERIC_DECEPTION_LOW": 0.0004148867512830757,
+      "GENERIC_SUPPRESSION_HIGH": 0.15046559513199545,
+      "GENERIC_SUPPRESSION_LOW": 0.0022127293401764036,
+      "GENERIC_SUPPRESSION_MED": 0.0020897999323888257,
+      "NO_JAM": 0.788807277420941
+    },
+    "jammer_mean_return": -0.5007460563333337,
+    "mean_episode_length": 65.078,
+    "mean_resource_used": 0.7146170000000002,
+    "radar": "R2",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.5657211346384339,
+      "ANTI_SUPPRESSION": 0.4342788653615661
+    },
+    "radar_mean_return": 0.5007460563333337,
+    "success_rate": 0.351
+  },
+  {
+    "jammer": "J2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.11266960029336268,
+      "GENERIC_COMPOSITE_LOW": 0.0008709204253758709,
+      "GENERIC_COMPOSITE_MED": 0.0007334066740007334,
+      "GENERIC_DECEPTION_LOW": 0.0003667033370003667,
+      "GENERIC_SUPPRESSION_HIGH": 0.2604052071873854,
+      "GENERIC_SUPPRESSION_LOW": 0.001696002933626696,
+      "GENERIC_SUPPRESSION_MED": 0.001696002933626696,
+      "NO_JAM": 0.6215621562156216
+    },
+    "jammer_mean_return": 0.6850688680000001,
+    "mean_episode_length": 21.816,
+    "mean_resource_used": 0.436672,
+    "radar": "R3",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.3512101210121012,
+      "ANTI_DECEPTION": 0.3465804913824716,
+      "ANTI_SUPPRESSION": 0.10281444811147782,
+      "NORMAL": 0.1993949394939494
+    },
+    "radar_mean_return": -0.6850688680000001,
+    "success_rate": 0.829
+  },
+  {
+    "jammer": "J2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.04911362222682977,
+      "GENERIC_COMPOSITE_LOW": 0.000945987974289861,
+      "GENERIC_COMPOSITE_MED": 0.000945987974289861,
+      "GENERIC_DECEPTION_LOW": 0.0005183495749533486,
+      "GENERIC_SUPPRESSION_HIGH": 0.1401876425461331,
+      "GENERIC_SUPPRESSION_LOW": 0.002215944432925565,
+      "GENERIC_SUPPRESSION_MED": 0.0021641094754302303,
+      "NO_JAM": 0.8039083557951483
+    },
+    "jammer_mean_return": -0.8086237493333338,
+    "mean_episode_length": 77.168,
+    "mean_resource_used": 0.7842640000000001,
+    "radar": "PR1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.6714570806551938,
+      "ANTI_SUPPRESSION": 0.2575031100974497,
+      "NORMAL": 0.07103980924735642
+    },
+    "radar_mean_return": 0.8086237493333338,
+    "success_rate": 0.215
+  },
+  {
+    "jammer": "J2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.11058558558558558,
+      "GENERIC_COMPOSITE_LOW": 0.0007207207207207207,
+      "GENERIC_COMPOSITE_MED": 0.0007207207207207207,
+      "GENERIC_DECEPTION_LOW": 0.00036036036036036037,
+      "GENERIC_SUPPRESSION_HIGH": 0.2588738738738739,
+      "GENERIC_SUPPRESSION_LOW": 0.0018468468468468468,
+      "GENERIC_SUPPRESSION_MED": 0.0018018018018018018,
+      "NO_JAM": 0.6250900900900901
+    },
+    "jammer_mean_return": 0.6656768730000001,
+    "mean_episode_length": 22.2,
+    "mean_resource_used": 0.43982499999999997,
+    "radar": "PR2",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.6867567567567567,
+      "ANTI_SUPPRESSION": 0.18806306306306306,
+      "NORMAL": 0.12518018018018018
+    },
+    "radar_mean_return": -0.6656768730000001,
+    "success_rate": 0.825
+  },
+  {
+    "jammer": "J2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.07949641276560653,
+      "GENERIC_COMPOSITE_LOW": 0.0007696748123917645,
+      "GENERIC_COMPOSITE_MED": 0.0010445586739602519,
+      "GENERIC_DECEPTION_LOW": 0.00032986063388218477,
+      "GENERIC_SUPPRESSION_HIGH": 0.20613540779020864,
+      "GENERIC_SUPPRESSION_LOW": 0.002034140575606806,
+      "GENERIC_SUPPRESSION_MED": 0.0020066521894499573,
+      "NO_JAM": 0.7081832925588939
+    },
+    "jammer_mean_return": 0.2652843693333332,
+    "mean_episode_length": 36.379,
+    "mean_resource_used": 0.5564380000000001,
+    "radar": "PR3",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.5799774595233513,
+      "ANTI_SUPPRESSION": 0.1463756562852195,
+      "NORMAL": 0.27364688419142913
+    },
+    "radar_mean_return": -0.2652843693333332,
+    "success_rate": 0.674
+  },
+  {
+    "jammer": "J2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.07805112589149772,
+      "GENERIC_COMPOSITE_LOW": 0.0008280578037770121,
+      "GENERIC_COMPOSITE_MED": 0.0010951732243502418,
+      "GENERIC_DECEPTION_LOW": 0.0002671154205732297,
+      "GENERIC_SUPPRESSION_HIGH": 0.20402275823383284,
+      "GENERIC_SUPPRESSION_LOW": 0.0019499425701845767,
+      "GENERIC_SUPPRESSION_MED": 0.0020567887384138686,
+      "NO_JAM": 0.7117290381173705
+    },
+    "jammer_mean_return": 0.19817405499999977,
+    "mean_episode_length": 37.437,
+    "mean_resource_used": 0.5654380000000001,
+    "radar": "PR4",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.013970136495979913,
+      "ANTI_DECEPTION": 0.4409541362822876,
+      "ANTI_SUPPRESSION": 0.5450757272217325
+    },
+    "radar_mean_return": -0.19817405499999977,
+    "success_rate": 0.663
+  },
+  {
+    "jammer": "J2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.07187009419152277,
+      "GENERIC_COMPOSITE_LOW": 0.0007849293563579278,
+      "GENERIC_COMPOSITE_MED": 0.001005690737833595,
+      "GENERIC_DECEPTION_LOW": 0.0003679356357927787,
+      "GENERIC_SUPPRESSION_HIGH": 0.1935096153846154,
+      "GENERIC_SUPPRESSION_LOW": 0.0021340266875981163,
+      "GENERIC_SUPPRESSION_MED": 0.002084968602825746,
+      "NO_JAM": 0.7282427394034537
+    },
+    "jammer_mean_return": 0.06260918133333311,
+    "mean_episode_length": 40.768,
+    "mean_resource_used": 0.578932,
+    "radar": "PR5",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.3838059262166405,
+      "ANTI_SUPPRESSION": 0.6161940737833596
+    },
+    "radar_mean_return": -0.06260918133333311,
+    "success_rate": 0.624
+  },
+  {
+    "jammer": "J2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.1072006295632405,
+      "GENERIC_COMPOSITE_LOW": 0.000830673720106676,
+      "GENERIC_COMPOSITE_MED": 0.0006995147116687798,
+      "GENERIC_DECEPTION_LOW": 0.00039347702531368863,
+      "GENERIC_SUPPRESSION_HIGH": 0.2532243256240983,
+      "GENERIC_SUPPRESSION_LOW": 0.001967385126568443,
+      "GENERIC_SUPPRESSION_MED": 0.0016176277707340534,
+      "NO_JAM": 0.6340663664582695
+    },
+    "jammer_mean_return": 0.5859406653333334,
+    "mean_episode_length": 22.873,
+    "mean_resource_used": 0.441919,
+    "radar": "PR6",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.48992261618502164,
+      "ANTI_DECEPTION": 0.2558912254623355,
+      "ANTI_SUPPRESSION": 0.25418615835264285
+    },
+    "radar_mean_return": -0.5859406653333334,
+    "success_rate": 0.817
+  },
+  {
+    "jammer": "J2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.07119213860874063,
+      "GENERIC_COMPOSITE_LOW": 0.0007240755107318335,
+      "GENERIC_COMPOSITE_MED": 0.0007499353504008275,
+      "GENERIC_DECEPTION_LOW": 0.0003878975950349108,
+      "GENERIC_SUPPRESSION_HIGH": 0.17853633307473493,
+      "GENERIC_SUPPRESSION_LOW": 0.0022756658908714765,
+      "GENERIC_SUPPRESSION_MED": 0.001939487975174554,
+      "NO_JAM": 0.7441944659943108
+    },
+    "jammer_mean_return": 0.19351949699999985,
+    "mean_episode_length": 38.67,
+    "mean_resource_used": 0.5185390000000001,
+    "radar": "PR7",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.26501163692785107,
+      "ANTI_DECEPTION": 0.47967416602017066,
+      "ANTI_SUPPRESSION": 0.2553141970519783
+    },
+    "radar_mean_return": -0.19351949699999985,
+    "success_rate": 0.637
+  },
+  {
+    "jammer": "J2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.06343723168467083,
+      "GENERIC_COMPOSITE_LOW": 0.0009384796629460275,
+      "GENERIC_COMPOSITE_MED": 0.0007188354865118508,
+      "GENERIC_DECEPTION_LOW": 0.00043928835286835327,
+      "GENERIC_SUPPRESSION_HIGH": 0.161658113855554,
+      "GENERIC_SUPPRESSION_LOW": 0.002356182983566622,
+      "GENERIC_SUPPRESSION_MED": 0.0018969269782951618,
+      "NO_JAM": 0.7685549409955872
+    },
+    "jammer_mean_return": 0.008685305666666417,
+    "mean_episode_length": 50.081,
+    "mean_resource_used": 0.6059430000000001,
+    "radar": "PR8",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.11998562329026977,
+      "ANTI_DECEPTION": 0.4193406681176494,
+      "ANTI_SUPPRESSION": 0.44082586210339253,
+      "NORMAL": 0.019847846488688325
+    },
+    "radar_mean_return": -0.008685305666666417,
+    "success_rate": 0.514
+  },
+  {
+    "jammer": "J3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.17950701890129325,
+      "GENERIC_COMPOSITE_LOW": 0.001731697431929553,
+      "GENERIC_COMPOSITE_MED": 0.0019527651891971555,
+      "GENERIC_DECEPTION_HIGH": 0.09623816366382963,
+      "GENERIC_DECEPTION_LOW": 0.0008842710290704101,
+      "GENERIC_DECEPTION_MED": 0.0007737371504366088,
+      "GENERIC_SUPPRESSION_HIGH": 0.037581518735492425,
+      "GENERIC_SUPPRESSION_LOW": 0.0002579123834788696,
+      "GENERIC_SUPPRESSION_MED": 0.00011053387863380126,
+      "NO_JAM": 0.6809623816366382
+    },
+    "jammer_mean_return": 0.5492257550000001,
+    "mean_episode_length": 27.141,
+    "mean_resource_used": 0.47158799999999995,
+    "radar": "R0:NORMAL",
+    "radar_action_frequencies": {
+      "NORMAL": 1.0
+    },
+    "radar_mean_return": -0.5492257550000001,
+    "success_rate": 0.77
+  },
+  {
+    "jammer": "J3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.10487308880018076,
+      "GENERIC_COMPOSITE_LOW": 0.001792573623559539,
+      "GENERIC_COMPOSITE_MED": 0.0020938465014687054,
+      "GENERIC_DECEPTION_HIGH": 0.054198990735859,
+      "GENERIC_DECEPTION_LOW": 0.0012653460872184981,
+      "GENERIC_DECEPTION_MED": 0.0007230549069819989,
+      "GENERIC_SUPPRESSION_HIGH": 0.037719364314227614,
+      "GENERIC_SUPPRESSION_LOW": 0.00045190931686374934,
+      "GENERIC_SUPPRESSION_MED": 0.0003765910973864578,
+      "NO_JAM": 0.7965052346162537
+    },
+    "jammer_mean_return": -0.507433775666667,
+    "mean_episode_length": 66.385,
+    "mean_resource_used": 0.7263430000000001,
+    "radar": "R1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.12163892445582586,
+      "ANTI_DECEPTION": 0.6056187391730059,
+      "NORMAL": 0.2727423363711682
+    },
+    "radar_mean_return": 0.507433775666667,
+    "success_rate": 0.337
+  },
+  {
+    "jammer": "J3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.19664124753662926,
+      "GENERIC_COMPOSITE_LOW": 0.0017993316768057579,
+      "GENERIC_COMPOSITE_MED": 0.001842172907205895,
+      "GENERIC_DECEPTION_HIGH": 0.10607488647073944,
+      "GENERIC_DECEPTION_LOW": 0.0008139833776026048,
+      "GENERIC_DECEPTION_MED": 0.0006426184560020564,
+      "GENERIC_SUPPRESSION_HIGH": 0.03645788707051666,
+      "GENERIC_SUPPRESSION_LOW": 0.00017136492160054837,
+      "GENERIC_SUPPRESSION_MED": 8.568246080027418e-05,
+      "NO_JAM": 0.6554708251220975
+    },
+    "jammer_mean_return": 0.6385652816666668,
+    "mean_episode_length": 23.342,
+    "mean_resource_used": 0.438876,
+    "radar": "R2",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.528746465598492,
+      "ANTI_SUPPRESSION": 0.471253534401508
+    },
+    "radar_mean_return": -0.6385652816666668,
+    "success_rate": 0.81
+  },
+  {
+    "jammer": "J3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.10732854468956471,
+      "GENERIC_COMPOSITE_LOW": 0.0017437489001583771,
+      "GENERIC_COMPOSITE_MED": 0.0021756867011150393,
+      "GENERIC_DECEPTION_HIGH": 0.05653585883632757,
+      "GENERIC_DECEPTION_LOW": 0.0012318226175430738,
+      "GENERIC_DECEPTION_MED": 0.000623910156937401,
+      "GENERIC_SUPPRESSION_HIGH": 0.03767457486121999,
+      "GENERIC_SUPPRESSION_LOW": 0.0005439216752787598,
+      "GENERIC_SUPPRESSION_MED": 0.0003519493192980211,
+      "NO_JAM": 0.791789982242557
+    },
+    "jammer_mean_return": -0.3182818196666672,
+    "mean_episode_length": 62.509,
+    "mean_resource_used": 0.6995929999999999,
+    "radar": "R3",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.33679950087187444,
+      "ANTI_DECEPTION": 0.29216592810635267,
+      "ANTI_SUPPRESSION": 0.13654033819130046,
+      "NORMAL": 0.2344942328304724
+    },
+    "radar_mean_return": 0.3182818196666672,
+    "success_rate": 0.379
+  },
+  {
+    "jammer": "J3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.18861737840580842,
+      "GENERIC_COMPOSITE_LOW": 0.00179561245998907,
+      "GENERIC_COMPOSITE_MED": 0.0018346475134670935,
+      "GENERIC_DECEPTION_HIGH": 0.10094464829416816,
+      "GENERIC_DECEPTION_LOW": 0.000741666016082442,
+      "GENERIC_DECEPTION_MED": 0.0006245608556483723,
+      "GENERIC_SUPPRESSION_HIGH": 0.03673198532281989,
+      "GENERIC_SUPPRESSION_LOW": 0.0002732453743461629,
+      "GENERIC_SUPPRESSION_MED": 3.903505347802327e-05,
+      "NO_JAM": 0.6683972207041924
+    },
+    "jammer_mean_return": 0.5961415343333335,
+    "mean_episode_length": 25.618,
+    "mean_resource_used": 0.4634979999999999,
+    "radar": "PR1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.6130064798188773,
+      "ANTI_SUPPRESSION": 0.330509797798423,
+      "NORMAL": 0.056483722382699664
+    },
+    "radar_mean_return": -0.5961415343333335,
+    "success_rate": 0.787
+  },
+  {
+    "jammer": "J3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.14040565519308587,
+      "GENERIC_COMPOSITE_LOW": 0.0018234500674426737,
+      "GENERIC_COMPOSITE_MED": 0.0019483439076784733,
+      "GENERIC_DECEPTION_HIGH": 0.07820852275565769,
+      "GENERIC_DECEPTION_LOW": 0.0009991507218863967,
+      "GENERIC_DECEPTION_MED": 0.0006994055053204776,
+      "GENERIC_SUPPRESSION_HIGH": 0.04251386321626617,
+      "GENERIC_SUPPRESSION_LOW": 0.0003996602887545586,
+      "GENERIC_SUPPRESSION_MED": 0.000299745216565919,
+      "NO_JAM": 0.7327022031273418
+    },
+    "jammer_mean_return": 0.3568276646666667,
+    "mean_episode_length": 40.034,
+    "mean_resource_used": 0.5768199999999999,
+    "radar": "PR2",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.6330369186191737,
+      "ANTI_SUPPRESSION": 0.22485886996053356,
+      "NORMAL": 0.14210421142029275
+    },
+    "radar_mean_return": -0.3568276646666667,
+    "success_rate": 0.632
+  },
+  {
+    "jammer": "J3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.13594193036180108,
+      "GENERIC_COMPOSITE_LOW": 0.0018827265509810593,
+      "GENERIC_COMPOSITE_MED": 0.0019054100034025178,
+      "GENERIC_DECEPTION_HIGH": 0.07505954406260633,
+      "GENERIC_DECEPTION_LOW": 0.0009073380968583418,
+      "GENERIC_DECEPTION_MED": 0.000748553929908132,
+      "GENERIC_SUPPRESSION_HIGH": 0.04189633662243394,
+      "GENERIC_SUPPRESSION_LOW": 0.00038561869116479527,
+      "GENERIC_SUPPRESSION_MED": 0.0002948848814789611,
+      "NO_JAM": 0.7409776567993649
+    },
+    "jammer_mean_return": 0.251566513,
+    "mean_episode_length": 44.085,
+    "mean_resource_used": 0.615583,
+    "radar": "PR3",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.5838947487807644,
+      "ANTI_SUPPRESSION": 0.12854712487240558,
+      "NORMAL": 0.28755812634683
+    },
+    "radar_mean_return": -0.251566513,
+    "success_rate": 0.59
+  },
+  {
+    "jammer": "J3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.2012844273953709,
+      "GENERIC_COMPOSITE_LOW": 0.001853368389293565,
+      "GENERIC_COMPOSITE_MED": 0.0018102667988448774,
+      "GENERIC_DECEPTION_HIGH": 0.1073660618076807,
+      "GENERIC_DECEPTION_LOW": 0.0007327270376276885,
+      "GENERIC_DECEPTION_MED": 0.0006465238567303133,
+      "GENERIC_SUPPRESSION_HIGH": 0.037067367785871295,
+      "GENERIC_SUPPRESSION_LOW": 0.00017240636179475022,
+      "GENERIC_SUPPRESSION_MED": 8.620318089737511e-05,
+      "NO_JAM": 0.6489806473858886
+    },
+    "jammer_mean_return": 0.6458212956666669,
+    "mean_episode_length": 23.201,
+    "mean_resource_used": 0.44493299999999997,
+    "radar": "PR4",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.004439463816214818,
+      "ANTI_DECEPTION": 0.40403430886599717,
+      "ANTI_SUPPRESSION": 0.591526227317788
+    },
+    "radar_mean_return": -0.6458212956666669,
+    "success_rate": 0.813
+  },
+  {
+    "jammer": "J3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.14651706965860684,
+      "GENERIC_COMPOSITE_LOW": 0.0016799664006719867,
+      "GENERIC_COMPOSITE_MED": 0.0017999640007199855,
+      "GENERIC_DECEPTION_HIGH": 0.07976840463190736,
+      "GENERIC_DECEPTION_LOW": 0.0008999820003599928,
+      "GENERIC_DECEPTION_MED": 0.0007799844003119938,
+      "GENERIC_SUPPRESSION_HIGH": 0.03332933341333173,
+      "GENERIC_SUPPRESSION_LOW": 0.0005099898002039959,
+      "GENERIC_SUPPRESSION_MED": 0.00017999640007199856,
+      "NO_JAM": 0.7345353092938142
+    },
+    "jammer_mean_return": 0.38274839233333335,
+    "mean_episode_length": 33.334,
+    "mean_resource_used": 0.4799079999999999,
+    "radar": "PR5",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.38402231955360894,
+      "ANTI_SUPPRESSION": 0.6159776804463911
+    },
+    "radar_mean_return": -0.38274839233333335,
+    "success_rate": 0.694
+  },
+  {
+    "jammer": "J3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.11134219336512123,
+      "GENERIC_COMPOSITE_LOW": 0.0017922965067126576,
+      "GENERIC_COMPOSITE_MED": 0.0020966487437015994,
+      "GENERIC_DECEPTION_HIGH": 0.059179601636738695,
+      "GENERIC_DECEPTION_LOW": 0.0012681343207872578,
+      "GENERIC_DECEPTION_MED": 0.0006256129315883805,
+      "GENERIC_SUPPRESSION_HIGH": 0.03834838186060668,
+      "GENERIC_SUPPRESSION_LOW": 0.0004565283554834128,
+      "GENERIC_SUPPRESSION_MED": 0.0003381691522099354,
+      "NO_JAM": 0.7845524331270501
+    },
+    "jammer_mean_return": -0.23413469600000045,
+    "mean_episode_length": 59.142,
+    "mean_resource_used": 0.685156,
+    "radar": "PR6",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.5027053532176795,
+      "ANTI_DECEPTION": 0.24216292989753474,
+      "ANTI_SUPPRESSION": 0.25513171688478575
+    },
+    "radar_mean_return": 0.23413469600000045,
+    "success_rate": 0.418
+  },
+  {
+    "jammer": "J3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.1916725423980406,
+      "GENERIC_COMPOSITE_LOW": 0.0018183842357219727,
+      "GENERIC_COMPOSITE_MED": 0.0018554941180836456,
+      "GENERIC_DECEPTION_HIGH": 0.10453853861283259,
+      "GENERIC_DECEPTION_LOW": 0.0008164174119568041,
+      "GENERIC_DECEPTION_MED": 0.0005566482354250937,
+      "GENERIC_SUPPRESSION_HIGH": 0.04545960589304932,
+      "GENERIC_SUPPRESSION_LOW": 0.00018554941180836456,
+      "GENERIC_SUPPRESSION_MED": 0.00011132964708501874,
+      "NO_JAM": 0.6529854900359966
+    },
+    "jammer_mean_return": 0.6411327958333334,
+    "mean_episode_length": 26.947,
+    "mean_resource_used": 0.508363,
+    "radar": "PR7",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.24678071770512489,
+      "ANTI_DECEPTION": 0.5021338182357962,
+      "ANTI_SUPPRESSION": 0.25108546405907894
+    },
+    "radar_mean_return": -0.6411327958333334,
+    "success_rate": 0.781
+  },
+  {
+    "jammer": "J3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.18747295543054954,
+      "GENERIC_COMPOSITE_LOW": 0.0016587335929612,
+      "GENERIC_COMPOSITE_MED": 0.002127506130102409,
+      "GENERIC_DECEPTION_HIGH": 0.09588201355834415,
+      "GENERIC_DECEPTION_LOW": 0.0007211885186787826,
+      "GENERIC_DECEPTION_MED": 0.0006490696668109044,
+      "GENERIC_SUPPRESSION_HIGH": 0.03890812058272032,
+      "GENERIC_SUPPRESSION_LOW": 0.00018029712966969566,
+      "GENERIC_SUPPRESSION_MED": 7.211885186787827e-05,
+      "NO_JAM": 0.6723279965382951
+    },
+    "jammer_mean_return": 0.5345164275000002,
+    "mean_episode_length": 27.732,
+    "mean_resource_used": 0.49705799999999994,
+    "radar": "PR8",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.17308524448290782,
+      "ANTI_DECEPTION": 0.4030722630895716,
+      "ANTI_SUPPRESSION": 0.38814366075292084,
+      "NORMAL": 0.03569883167459974
+    },
+    "radar_mean_return": -0.5345164275000002,
+    "success_rate": 0.768
+  },
+  {
+    "jammer": "PJ1",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.3145699194201334,
+      "GENERIC_DECEPTION_LOW": 0.0010795388826772565,
+      "GENERIC_DECEPTION_MED": 0.1014766549716621,
+      "GENERIC_SUPPRESSION_HIGH": 0.017272622122836104,
+      "GENERIC_SUPPRESSION_LOW": 0.0012337587230597216,
+      "GENERIC_SUPPRESSION_MED": 0.0018506380845895825,
+      "NO_JAM": 0.5625168677950418
+    },
+    "jammer_mean_return": 0.5752147816666667,
+    "mean_episode_length": 25.937,
+    "mean_resource_used": 0.446446,
+    "radar": "R0:NORMAL",
+    "radar_action_frequencies": {
+      "NORMAL": 1.0
+    },
+    "radar_mean_return": -0.5752147816666667,
+    "success_rate": 0.802
+  },
+  {
+    "jammer": "PJ1",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.22105717523066132,
+      "GENERIC_DECEPTION_LOW": 0.001546734770957357,
+      "GENERIC_DECEPTION_MED": 0.06665347745544145,
+      "GENERIC_SUPPRESSION_HIGH": 0.019388140501070125,
+      "GENERIC_SUPPRESSION_LOW": 0.0016906170752324597,
+      "GENERIC_SUPPRESSION_MED": 0.0020683081239546053,
+      "NO_JAM": 0.6875955468426826
+    },
+    "jammer_mean_return": 0.07217430016666634,
+    "mean_episode_length": 55.601,
+    "mean_resource_used": 0.687771,
+    "radar": "R1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.1616337835650438,
+      "ANTI_DECEPTION": 0.5998093559468355,
+      "NORMAL": 0.23855686048812072
+    },
+    "radar_mean_return": -0.07217430016666634,
+    "success_rate": 0.482
+  },
+  {
+    "jammer": "PJ1",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.31321418107237037,
+      "GENERIC_DECEPTION_LOW": 0.0009627056213636935,
+      "GENERIC_DECEPTION_MED": 0.102130509396844,
+      "GENERIC_SUPPRESSION_HIGH": 0.015947427901720313,
+      "GENERIC_SUPPRESSION_LOW": 0.0014231300489724165,
+      "GENERIC_SUPPRESSION_MED": 0.0016742706458499016,
+      "NO_JAM": 0.5646477753128794
+    },
+    "jammer_mean_return": 0.5943606966666667,
+    "mean_episode_length": 23.891,
+    "mean_resource_used": 0.408683,
+    "radar": "R2",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.5172240592691809,
+      "ANTI_SUPPRESSION": 0.48277594073081914
+    },
+    "radar_mean_return": -0.5943606966666667,
+    "success_rate": 0.817
+  },
+  {
+    "jammer": "PJ1",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.2464568675281737,
+      "GENERIC_DECEPTION_LOW": 0.0014918452512952846,
+      "GENERIC_DECEPTION_MED": 0.07549946575811947,
+      "GENERIC_SUPPRESSION_HIGH": 0.02040199181501119,
+      "GENERIC_SUPPRESSION_LOW": 0.001552325464185634,
+      "GENERIC_SUPPRESSION_MED": 0.0018748865996008307,
+      "NO_JAM": 0.6527226175836139
+    },
+    "jammer_mean_return": 0.19418260433333318,
+    "mean_episode_length": 49.603,
+    "mean_resource_used": 0.6815920000000001,
+    "radar": "R3",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.3366127048767212,
+      "ANTI_DECEPTION": 0.3329435719613733,
+      "ANTI_SUPPRESSION": 0.11652521016873979,
+      "NORMAL": 0.21391851299316575
+    },
+    "radar_mean_return": -0.19418260433333318,
+    "success_rate": 0.561
+  },
+  {
+    "jammer": "PJ1",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.32357377340076304,
+      "GENERIC_DECEPTION_LOW": 0.001064679265371307,
+      "GENERIC_DECEPTION_MED": 0.10571377872415935,
+      "GENERIC_SUPPRESSION_HIGH": 0.016369443705083843,
+      "GENERIC_SUPPRESSION_LOW": 0.001419572353828409,
+      "GENERIC_SUPPRESSION_MED": 0.0016413805341140982,
+      "NO_JAM": 0.55021737201668
+    },
+    "jammer_mean_return": 0.6145621150000001,
+    "mean_episode_length": 22.542,
+    "mean_resource_used": 0.39831800000000006,
+    "radar": "PR1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.5694703220654778,
+      "ANTI_SUPPRESSION": 0.378626563747671,
+      "NORMAL": 0.05190311418685121
+    },
+    "radar_mean_return": -0.6145621150000001,
+    "success_rate": 0.832
+  },
+  {
+    "jammer": "PJ1",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.19668490874186986,
+      "GENERIC_DECEPTION_LOW": 0.001260708862210252,
+      "GENERIC_DECEPTION_MED": 0.06375175496404115,
+      "GENERIC_SUPPRESSION_HIGH": 0.022420561015443683,
+      "GENERIC_SUPPRESSION_LOW": 0.0018051058708919514,
+      "GENERIC_SUPPRESSION_MED": 0.0018337583450330937,
+      "NO_JAM": 0.71224320220051
+    },
+    "jammer_mean_return": -0.44368372166666703,
+    "mean_episode_length": 69.802,
+    "mean_resource_used": 0.7955130000000002,
+    "radar": "PR2",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.6168304633105068,
+      "ANTI_SUPPRESSION": 0.23209936678032148,
+      "NORMAL": 0.15107016990917166
+    },
+    "radar_mean_return": 0.44368372166666703,
+    "success_rate": 0.326
+  },
+  {
+    "jammer": "PJ1",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.21277736091756888,
+      "GENERIC_DECEPTION_LOW": 0.001436381176975024,
+      "GENERIC_DECEPTION_MED": 0.06742416121770822,
+      "GENERIC_SUPPRESSION_HIGH": 0.020173652052738772,
+      "GENERIC_SUPPRESSION_LOW": 0.0016507664272698039,
+      "GENERIC_SUPPRESSION_MED": 0.0017793975774466717,
+      "NO_JAM": 0.6947582806302927
+    },
+    "jammer_mean_return": 0.051446498333333125,
+    "mean_episode_length": 46.645,
+    "mean_resource_used": 0.5630370000000001,
+    "radar": "PR3",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.5814556758495015,
+      "ANTI_SUPPRESSION": 0.14153714224461358,
+      "NORMAL": 0.27700718190588486
+    },
+    "radar_mean_return": -0.051446498333333125,
+    "success_rate": 0.561
+  },
+  {
+    "jammer": "PJ1",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.2980753138075314,
+      "GENERIC_DECEPTION_LOW": 0.001297071129707113,
+      "GENERIC_DECEPTION_MED": 0.1,
+      "GENERIC_SUPPRESSION_HIGH": 0.015564853556485356,
+      "GENERIC_SUPPRESSION_LOW": 0.0011715481171548118,
+      "GENERIC_SUPPRESSION_MED": 0.0017154811715481171,
+      "NO_JAM": 0.5821757322175732
+    },
+    "jammer_mean_return": 0.5337737516666669,
+    "mean_episode_length": 23.9,
+    "mean_resource_used": 0.391717,
+    "radar": "PR4",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.01100418410041841,
+      "ANTI_DECEPTION": 0.3915481171548117,
+      "ANTI_SUPPRESSION": 0.5974476987447699
+    },
+    "radar_mean_return": -0.5337737516666669,
+    "success_rate": 0.811
+  },
+  {
+    "jammer": "PJ1",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.2664157844757852,
+      "GENERIC_DECEPTION_LOW": 0.0014771568248162347,
+      "GENERIC_DECEPTION_MED": 0.08504202862870608,
+      "GENERIC_SUPPRESSION_HIGH": 0.018921675517884148,
+      "GENERIC_SUPPRESSION_LOW": 0.0016178384271796856,
+      "GENERIC_SUPPRESSION_MED": 0.001688179228361411,
+      "NO_JAM": 0.6248373368972673
+    },
+    "jammer_mean_return": 0.4627051426666667,
+    "mean_episode_length": 28.433,
+    "mean_resource_used": 0.42045400000000005,
+    "radar": "PR5",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.35469348995885064,
+      "ANTI_SUPPRESSION": 0.6453065100411494
+    },
+    "radar_mean_return": -0.4627051426666667,
+    "success_rate": 0.759
+  },
+  {
+    "jammer": "PJ1",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.26256809338521403,
+      "GENERIC_DECEPTION_LOW": 0.0015823605706874189,
+      "GENERIC_DECEPTION_MED": 0.07997405966277561,
+      "GENERIC_SUPPRESSION_HIGH": 0.01948119325551232,
+      "GENERIC_SUPPRESSION_LOW": 0.0016083009079118028,
+      "GENERIC_SUPPRESSION_MED": 0.0019195849546044098,
+      "NO_JAM": 0.6328664072632945
+    },
+    "jammer_mean_return": 0.37509845399999997,
+    "mean_episode_length": 38.55,
+    "mean_resource_used": 0.5594030000000001,
+    "radar": "PR6",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.5,
+      "ANTI_DECEPTION": 0.24625162127107653,
+      "ANTI_SUPPRESSION": 0.2537483787289235
+    },
+    "radar_mean_return": -0.37509845399999997,
+    "success_rate": 0.669
+  },
+  {
+    "jammer": "PJ1",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.272954808806489,
+      "GENERIC_DECEPTION_LOW": 0.0008574739281575898,
+      "GENERIC_DECEPTION_MED": 0.08699884125144844,
+      "GENERIC_SUPPRESSION_HIGH": 0.019837775202780995,
+      "GENERIC_SUPPRESSION_LOW": 0.0019698725376593278,
+      "GENERIC_SUPPRESSION_MED": 0.0015758980301274624,
+      "NO_JAM": 0.6158053302433372
+    },
+    "jammer_mean_return": 0.27418799233333313,
+    "mean_episode_length": 43.15,
+    "mean_resource_used": 0.6540710000000002,
+    "radar": "PR7",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.25413673232908457,
+      "ANTI_DECEPTION": 0.49239860950173814,
+      "ANTI_SUPPRESSION": 0.2534646581691773
+    },
+    "radar_mean_return": -0.27418799233333313,
+    "success_rate": 0.639
+  },
+  {
+    "jammer": "PJ1",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.2838913909013772,
+      "GENERIC_DECEPTION_LOW": 0.0011095881469877944,
+      "GENERIC_DECEPTION_MED": 0.09513086613145356,
+      "GENERIC_SUPPRESSION_HIGH": 0.016415377586319432,
+      "GENERIC_SUPPRESSION_LOW": 0.0014033026564845637,
+      "GENERIC_SUPPRESSION_MED": 0.0015991123294824099,
+      "NO_JAM": 0.600450362247895
+    },
+    "jammer_mean_return": 0.42203065650000005,
+    "mean_episode_length": 30.642,
+    "mean_resource_used": 0.4806850000000001,
+    "radar": "PR8",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.18295150447098754,
+      "ANTI_DECEPTION": 0.40963383591149405,
+      "ANTI_SUPPRESSION": 0.3681548201814503,
+      "NORMAL": 0.039259839436068145
+    },
+    "radar_mean_return": -0.42203065650000005,
+    "success_rate": 0.75
+  },
+  {
+    "jammer": "PJ2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.04093871325568497,
+      "GENERIC_COMPOSITE_LOW": 0.00020798668885191348,
+      "GENERIC_COMPOSITE_MED": 0.00024265113699389906,
+      "GENERIC_SUPPRESSION_HIGH": 0.2792914586799778,
+      "GENERIC_SUPPRESSION_LOW": 0.00211453133666112,
+      "GENERIC_SUPPRESSION_MED": 0.0025651691625069328,
+      "NO_JAM": 0.6746394897393233
+    },
+    "jammer_mean_return": 0.4724485799999999,
+    "mean_episode_length": 28.848,
+    "mean_resource_used": 0.4735440000000001,
+    "radar": "R0:NORMAL",
+    "radar_action_frequencies": {
+      "NORMAL": 1.0
+    },
+    "radar_mean_return": -0.4724485799999999,
+    "success_rate": 0.752
+  },
+  {
+    "jammer": "PJ2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.04067303163933724,
+      "GENERIC_COMPOSITE_LOW": 0.0001284411525452755,
+      "GENERIC_COMPOSITE_MED": 8.562743503018367e-05,
+      "GENERIC_SUPPRESSION_HIGH": 0.3203322344479171,
+      "GENERIC_SUPPRESSION_LOW": 0.0019266172881791325,
+      "GENERIC_SUPPRESSION_MED": 0.002611636768420602,
+      "NO_JAM": 0.6342424112685705
+    },
+    "jammer_mean_return": 0.6033646836666666,
+    "mean_episode_length": 23.357,
+    "mean_resource_used": 0.4297190000000001,
+    "radar": "R1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.21663741062636468,
+      "ANTI_DECEPTION": 0.5614590914929143,
+      "NORMAL": 0.22190349788072097
+    },
+    "radar_mean_return": -0.6033646836666666,
+    "success_rate": 0.811
+  },
+  {
+    "jammer": "PJ2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.03862254025044723,
+      "GENERIC_COMPOSITE_LOW": 0.0004472271914132379,
+      "GENERIC_COMPOSITE_MED": 0.00046511627906976747,
+      "GENERIC_SUPPRESSION_HIGH": 0.18978533094812164,
+      "GENERIC_SUPPRESSION_LOW": 0.002415026833631485,
+      "GENERIC_SUPPRESSION_MED": 0.002450805008944544,
+      "NO_JAM": 0.7658139534883721
+    },
+    "jammer_mean_return": -0.272110600666667,
+    "mean_episode_length": 55.9,
+    "mean_resource_used": 0.6653330000000001,
+    "radar": "R2",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.5594633273703041,
+      "ANTI_SUPPRESSION": 0.44053667262969587
+    },
+    "radar_mean_return": 0.272110600666667,
+    "success_rate": 0.456
+  },
+  {
+    "jammer": "PJ2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.04040867389491243,
+      "GENERIC_COMPOSITE_LOW": 0.0001251042535446205,
+      "GENERIC_COMPOSITE_MED": 0.0001251042535446205,
+      "GENERIC_SUPPRESSION_HIGH": 0.3138031693077565,
+      "GENERIC_SUPPRESSION_LOW": 0.0019182652210175146,
+      "GENERIC_SUPPRESSION_MED": 0.0026688907422852378,
+      "NO_JAM": 0.6409507923269391
+    },
+    "jammer_mean_return": 0.5853576543333333,
+    "mean_episode_length": 23.98,
+    "mean_resource_used": 0.433194,
+    "radar": "R3",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.3525020850708924,
+      "ANTI_DECEPTION": 0.33523769808173476,
+      "ANTI_SUPPRESSION": 0.10758965804837364,
+      "NORMAL": 0.20467055879899917
+    },
+    "radar_mean_return": -0.5853576543333333,
+    "success_rate": 0.804
+  },
+  {
+    "jammer": "PJ2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.03823442968979614,
+      "GENERIC_COMPOSITE_LOW": 0.00024046811125657947,
+      "GENERIC_COMPOSITE_MED": 0.00021374943222807064,
+      "GENERIC_SUPPRESSION_HIGH": 0.2396131135276672,
+      "GENERIC_SUPPRESSION_LOW": 0.002351243754508777,
+      "GENERIC_SUPPRESSION_MED": 0.0025917118657653566,
+      "NO_JAM": 0.7167552836187779
+    },
+    "jammer_mean_return": 0.0938921046666665,
+    "mean_episode_length": 37.427,
+    "mean_resource_used": 0.535431,
+    "radar": "PR1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.6324044139257755,
+      "ANTI_SUPPRESSION": 0.3029898201832901,
+      "NORMAL": 0.06460576589093435
+    },
+    "radar_mean_return": -0.0938921046666665,
+    "success_rate": 0.658
+  },
+  {
+    "jammer": "PJ2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.040090274928190395,
+      "GENERIC_COMPOSITE_LOW": 0.00012310217480508823,
+      "GENERIC_COMPOSITE_MED": 8.206811653672549e-05,
+      "GENERIC_SUPPRESSION_HIGH": 0.31161263848994664,
+      "GENERIC_SUPPRESSION_LOW": 0.002051702913418137,
+      "GENERIC_SUPPRESSION_MED": 0.0026261797291752156,
+      "NO_JAM": 0.6434140336479278
+    },
+    "jammer_mean_return": 0.5643644873333333,
+    "mean_episode_length": 24.37,
+    "mean_resource_used": 0.43711800000000006,
+    "radar": "PR2",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.6739433729995896,
+      "ANTI_SUPPRESSION": 0.20069757899056218,
+      "NORMAL": 0.12535904800984818
+    },
+    "radar_mean_return": -0.5643644873333333,
+    "success_rate": 0.8
+  },
+  {
+    "jammer": "PJ2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.038992532172283614,
+      "GENERIC_COMPOSITE_LOW": 0.00019289591887348783,
+      "GENERIC_COMPOSITE_MED": 0.00019289591887348783,
+      "GENERIC_SUPPRESSION_HIGH": 0.24671388023919094,
+      "GENERIC_SUPPRESSION_LOW": 0.002204524787125575,
+      "GENERIC_SUPPRESSION_MED": 0.002562760065033481,
+      "NO_JAM": 0.7091405108986194
+    },
+    "jammer_mean_return": 0.2006832633333331,
+    "mean_episode_length": 36.289,
+    "mean_resource_used": 0.5332810000000002,
+    "radar": "PR3",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.5779437295048087,
+      "ANTI_SUPPRESSION": 0.1449199481936675,
+      "NORMAL": 0.27713632230152385
+    },
+    "radar_mean_return": -0.2006832633333331,
+    "success_rate": 0.672
+  },
+  {
+    "jammer": "PJ2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.03616004680491452,
+      "GENERIC_COMPOSITE_LOW": 0.000503802899304427,
+      "GENERIC_COMPOSITE_MED": 0.0005688097250211272,
+      "GENERIC_SUPPRESSION_HIGH": 0.17142299941493858,
+      "GENERIC_SUPPRESSION_LOW": 0.002372749138659559,
+      "GENERIC_SUPPRESSION_MED": 0.0024052525515179096,
+      "NO_JAM": 0.7865663394656439
+    },
+    "jammer_mean_return": -0.45280862533333377,
+    "mean_episode_length": 61.532,
+    "mean_resource_used": 0.6676850000000002,
+    "radar": "PR4",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.02117597347721511,
+      "ANTI_DECEPTION": 0.4752486511083664,
+      "ANTI_SUPPRESSION": 0.5035753754144185
+    },
+    "radar_mean_return": 0.45280862533333377,
+    "success_rate": 0.385
+  },
+  {
+    "jammer": "PJ2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.0400035877657189,
+      "GENERIC_COMPOSITE_LOW": 0.0002915059646605077,
+      "GENERIC_COMPOSITE_MED": 0.0002690824289173917,
+      "GENERIC_SUPPRESSION_HIGH": 0.2221948156785362,
+      "GENERIC_SUPPRESSION_LOW": 0.0024441653959996414,
+      "GENERIC_SUPPRESSION_MED": 0.002533859538972105,
+      "NO_JAM": 0.7322629832271953
+    },
+    "jammer_mean_return": -0.06649352066666692,
+    "mean_episode_length": 44.596,
+    "mean_resource_used": 0.605068,
+    "radar": "PR5",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.385729661853081,
+      "ANTI_SUPPRESSION": 0.614270338146919
+    },
+    "radar_mean_return": 0.06649352066666692,
+    "success_rate": 0.584
+  },
+  {
+    "jammer": "PJ2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.043154283263643185,
+      "GENERIC_COMPOSITE_LOW": 0.0004556663450198349,
+      "GENERIC_COMPOSITE_MED": 0.00034845073442693256,
+      "GENERIC_SUPPRESSION_HIGH": 0.24493406239948537,
+      "GENERIC_SUPPRESSION_LOW": 0.0021443122118580465,
+      "GENERIC_SUPPRESSION_MED": 0.0024123512383403024,
+      "NO_JAM": 0.7065508738072264
+    },
+    "jammer_mean_return": 0.30854575699999987,
+    "mean_episode_length": 37.308,
+    "mean_resource_used": 0.5550660000000001,
+    "radar": "PR6",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.4987402165755334,
+      "ANTI_DECEPTION": 0.24490725849683714,
+      "ANTI_SUPPRESSION": 0.25635252492762944
+    },
+    "radar_mean_return": -0.30854575699999987,
+    "success_rate": 0.665
+  },
+  {
+    "jammer": "PJ2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.04044788835246866,
+      "GENERIC_COMPOSITE_LOW": 8.113919428780072e-05,
+      "GENERIC_COMPOSITE_MED": 8.113919428780072e-05,
+      "GENERIC_SUPPRESSION_HIGH": 0.3126293155908962,
+      "GENERIC_SUPPRESSION_LOW": 0.002150188648626719,
+      "GENERIC_SUPPRESSION_MED": 0.002434175828634022,
+      "NO_JAM": 0.6421761531907988
+    },
+    "jammer_mean_return": 0.48075989333333335,
+    "mean_episode_length": 24.649,
+    "mean_resource_used": 0.44376200000000005,
+    "radar": "PR7",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.24284960850338755,
+      "ANTI_DECEPTION": 0.5001825631871476,
+      "ANTI_SUPPRESSION": 0.2569678283094649
+    },
+    "radar_mean_return": -0.48075989333333335,
+    "success_rate": 0.798
+  },
+  {
+    "jammer": "PJ2",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.0369701726844584,
+      "GENERIC_COMPOSITE_LOW": 0.00015698587127158556,
+      "GENERIC_COMPOSITE_MED": 0.00019623233908948196,
+      "GENERIC_SUPPRESSION_HIGH": 0.29375981161695447,
+      "GENERIC_SUPPRESSION_LOW": 0.0020408163265306124,
+      "GENERIC_SUPPRESSION_MED": 0.0024725274725274724,
+      "NO_JAM": 0.664403453689168
+    },
+    "jammer_mean_return": 0.49418993733333333,
+    "mean_episode_length": 25.48,
+    "mean_resource_used": 0.4297410000000001,
+    "radar": "PR8",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.17923861852433282,
+      "ANTI_DECEPTION": 0.40125588697017267,
+      "ANTI_SUPPRESSION": 0.38748037676609104,
+      "NORMAL": 0.032025117739403454
+    },
+    "radar_mean_return": -0.49418993733333333,
+    "success_rate": 0.784
+  },
+  {
+    "jammer": "PJ3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.22613043287575108,
+      "GENERIC_COMPOSITE_LOW": 0.0016227358449190825,
+      "GENERIC_COMPOSITE_MED": 0.0016227358449190825,
+      "GENERIC_DECEPTION_HIGH": 0.10262707775974737,
+      "GENERIC_DECEPTION_LOW": 0.0012718740406122539,
+      "GENERIC_DECEPTION_MED": 0.0007017236086136573,
+      "NO_JAM": 0.6660234200254375
+    },
+    "jammer_mean_return": 0.5700411083333333,
+    "mean_episode_length": 22.801,
+    "mean_resource_used": 0.42677399999999993,
+    "radar": "R0:NORMAL",
+    "radar_action_frequencies": {
+      "NORMAL": 1.0
+    },
+    "radar_mean_return": -0.5700411083333333,
+    "success_rate": 0.812
+  },
+  {
+    "jammer": "PJ3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.16026575225032147,
+      "GENERIC_COMPOSITE_LOW": 0.002057436776682383,
+      "GENERIC_COMPOSITE_MED": 0.0022074582083154736,
+      "GENERIC_DECEPTION_HIGH": 0.06163737676810973,
+      "GENERIC_DECEPTION_LOW": 0.0016073724817831118,
+      "GENERIC_DECEPTION_MED": 0.0004929275610801543,
+      "NO_JAM": 0.7717316759537076
+    },
+    "jammer_mean_return": -0.16683053266666692,
+    "mean_episode_length": 46.66,
+    "mean_resource_used": 0.601173,
+    "radar": "R1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.14543506215173596,
+      "ANTI_DECEPTION": 0.5883411915987998,
+      "NORMAL": 0.2662237462494642
+    },
+    "radar_mean_return": 0.16683053266666692,
+    "success_rate": 0.553
+  },
+  {
+    "jammer": "PJ3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.22119869860060365,
+      "GENERIC_COMPOSITE_LOW": 0.0016855474109207793,
+      "GENERIC_COMPOSITE_MED": 0.0019207400729097251,
+      "GENERIC_DECEPTION_HIGH": 0.09913370702834072,
+      "GENERIC_DECEPTION_LOW": 0.0010975657559484143,
+      "GENERIC_DECEPTION_MED": 0.0006271804319705225,
+      "NO_JAM": 0.6743365606993061
+    },
+    "jammer_mean_return": 0.5879596261666667,
+    "mean_episode_length": 25.511,
+    "mean_resource_used": 0.4660769999999999,
+    "radar": "R2",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.5339657402689036,
+      "ANTI_SUPPRESSION": 0.4660342597310964
+    },
+    "radar_mean_return": -0.5879596261666667,
+    "success_rate": 0.787
+  },
+  {
+    "jammer": "PJ3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.1628967488712934,
+      "GENERIC_COMPOSITE_LOW": 0.0020872563922227014,
+      "GENERIC_COMPOSITE_MED": 0.002246069378587472,
+      "GENERIC_DECEPTION_HIGH": 0.06397894593552193,
+      "GENERIC_DECEPTION_LOW": 0.0015654422941670258,
+      "GENERIC_DECEPTION_MED": 0.00047643895909431225,
+      "NO_JAM": 0.7667490981691132
+    },
+    "jammer_mean_return": -0.010745225666666981,
+    "mean_episode_length": 44.077,
+    "mean_resource_used": 0.5795909999999999,
+    "radar": "R3",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.3442838668693423,
+      "ANTI_DECEPTION": 0.2960274065839327,
+      "ANTI_SUPPRESSION": 0.12872926923338704,
+      "NORMAL": 0.23095945731333803
+    },
+    "radar_mean_return": 0.010745225666666981,
+    "success_rate": 0.58
+  },
+  {
+    "jammer": "PJ3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.23697904002334289,
+      "GENERIC_COMPOSITE_LOW": 0.0015561931624762924,
+      "GENERIC_COMPOSITE_MED": 0.0017507173077858289,
+      "GENERIC_DECEPTION_HIGH": 0.10951709380926908,
+      "GENERIC_DECEPTION_LOW": 0.0011185138355298352,
+      "GENERIC_DECEPTION_MED": 0.0006322034722559938,
+      "NO_JAM": 0.6484462383893401
+    },
+    "jammer_mean_return": 0.6316791953333334,
+    "mean_episode_length": 20.563,
+    "mean_resource_used": 0.404871,
+    "radar": "PR1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.6008850848611584,
+      "ANTI_SUPPRESSION": 0.3405145163643437,
+      "NORMAL": 0.05860039877449789
+    },
+    "radar_mean_return": -0.6316791953333334,
+    "success_rate": 0.835
+  },
+  {
+    "jammer": "PJ3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.2046041085991535,
+      "GENERIC_COMPOSITE_LOW": 0.0017205189085028045,
+      "GENERIC_COMPOSITE_MED": 0.001892570799353085,
+      "GENERIC_DECEPTION_HIGH": 0.08960462475482606,
+      "GENERIC_DECEPTION_LOW": 0.0016172877739926363,
+      "GENERIC_DECEPTION_MED": 0.0006193868070610096,
+      "NO_JAM": 0.699941502357111
+    },
+    "jammer_mean_return": 0.465440224,
+    "mean_episode_length": 29.061,
+    "mean_resource_used": 0.4891769999999999,
+    "radar": "PR2",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.652799284264134,
+      "ANTI_SUPPRESSION": 0.21399814183957883,
+      "NORMAL": 0.13320257389628712
+    },
+    "radar_mean_return": -0.465440224,
+    "success_rate": 0.747
+  },
+  {
+    "jammer": "PJ3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.1998892399908786,
+      "GENERIC_COMPOSITE_LOW": 0.0018568589764472098,
+      "GENERIC_COMPOSITE_MED": 0.0018894354497182135,
+      "GENERIC_DECEPTION_HIGH": 0.08730494836628987,
+      "GENERIC_DECEPTION_LOW": 0.001531094243737173,
+      "GENERIC_DECEPTION_MED": 0.0007166824119620809,
+      "NO_JAM": 0.7068117405609669
+    },
+    "jammer_mean_return": 0.4260501973333334,
+    "mean_episode_length": 30.697,
+    "mean_resource_used": 0.5047829999999999,
+    "radar": "PR3",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.5762778121640552,
+      "ANTI_SUPPRESSION": 0.14988435351988794,
+      "NORMAL": 0.27383783431605696
+    },
+    "radar_mean_return": -0.4260501973333334,
+    "success_rate": 0.73
+  },
+  {
+    "jammer": "PJ3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.23716734775241702,
+      "GENERIC_COMPOSITE_LOW": 0.0014950662812718031,
+      "GENERIC_COMPOSITE_MED": 0.0016944084521080434,
+      "GENERIC_DECEPTION_HIGH": 0.10923950961825975,
+      "GENERIC_DECEPTION_LOW": 0.0010963819395993222,
+      "GENERIC_DECEPTION_MED": 0.0006976975979268414,
+      "NO_JAM": 0.6486095883584172
+    },
+    "jammer_mean_return": 0.6322564031666669,
+    "mean_episode_length": 20.066,
+    "mean_resource_used": 0.39503699999999997,
+    "radar": "PR4",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.0037875012458885677,
+      "ANTI_DECEPTION": 0.4031197049735872,
+      "ANTI_SUPPRESSION": 0.5930927937805243
+    },
+    "radar_mean_return": -0.6322564031666669,
+    "success_rate": 0.839
+  },
+  {
+    "jammer": "PJ3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.20244030970043375,
+      "GENERIC_COMPOSITE_LOW": 0.0017836150634399448,
+      "GENERIC_COMPOSITE_MED": 0.001864688475414488,
+      "GENERIC_DECEPTION_HIGH": 0.0927885200048644,
+      "GENERIC_DECEPTION_LOW": 0.0014998581215290446,
+      "GENERIC_DECEPTION_MED": 0.0006485872957963436,
+      "NO_JAM": 0.6989744213385221
+    },
+    "jammer_mean_return": 0.5098289845,
+    "mean_episode_length": 24.669,
+    "mean_resource_used": 0.415164,
+    "radar": "PR5",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.36624913859499775,
+      "ANTI_SUPPRESSION": 0.6337508614050023
+    },
+    "radar_mean_return": -0.5098289845,
+    "success_rate": 0.786
+  },
+  {
+    "jammer": "PJ3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.13456705837921068,
+      "GENERIC_COMPOSITE_LOW": 0.00233865461993231,
+      "GENERIC_COMPOSITE_MED": 0.0023096030097468153,
+      "GENERIC_DECEPTION_HIGH": 0.05194427901166422,
+      "GENERIC_DECEPTION_LOW": 0.0015397353398312102,
+      "GENERIC_DECEPTION_MED": 0.000493877373153407,
+      "NO_JAM": 0.8068067922664613
+    },
+    "jammer_mean_return": -0.4979708863333339,
+    "mean_episode_length": 68.843,
+    "mean_resource_used": 0.7482539999999999,
+    "radar": "PR6",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.5023023401072004,
+      "ANTI_DECEPTION": 0.24034397106459626,
+      "ANTI_SUPPRESSION": 0.2573536888282033
+    },
+    "radar_mean_return": 0.4979708863333339,
+    "success_rate": 0.309
+  },
+  {
+    "jammer": "PJ3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.2405614284445234,
+      "GENERIC_COMPOSITE_LOW": 0.0015101714488762548,
+      "GENERIC_COMPOSITE_MED": 0.0019543395220751533,
+      "GENERIC_DECEPTION_HIGH": 0.10851026028249089,
+      "GENERIC_DECEPTION_LOW": 0.0012880874122768056,
+      "GENERIC_DECEPTION_MED": 0.0005330016878386781,
+      "NO_JAM": 0.6456427112019189
+    },
+    "jammer_mean_return": 0.6244751491666667,
+    "mean_episode_length": 22.514,
+    "mean_resource_used": 0.44759399999999994,
+    "radar": "PR7",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.2453584436350715,
+      "ANTI_DECEPTION": 0.5014657546415564,
+      "ANTI_SUPPRESSION": 0.2531758017233721
+    },
+    "radar_mean_return": -0.6244751491666667,
+    "success_rate": 0.82
+  },
+  {
+    "jammer": "PJ3",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.2316866140395552,
+      "GENERIC_COMPOSITE_LOW": 0.0014005602240896359,
+      "GENERIC_COMPOSITE_MED": 0.0016976487564722858,
+      "GENERIC_DECEPTION_HIGH": 0.098590951532128,
+      "GENERIC_DECEPTION_LOW": 0.0013156777862660216,
+      "GENERIC_DECEPTION_MED": 0.000551735845853493,
+      "NO_JAM": 0.6647568118156354
+    },
+    "jammer_mean_return": 0.5355610925000001,
+    "mean_episode_length": 23.562,
+    "mean_resource_used": 0.44512199999999996,
+    "radar": "PR8",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.18292165350988882,
+      "ANTI_DECEPTION": 0.397674221203633,
+      "ANTI_SUPPRESSION": 0.38311688311688313,
+      "NORMAL": 0.03628724216959511
+    },
+    "radar_mean_return": -0.5355610925000001,
+    "success_rate": 0.806
+  },
+  {
+    "jammer": "PJ4",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.09992481868034672,
+      "GENERIC_DECEPTION_LOW": 0.0013930656288696267,
+      "GENERIC_DECEPTION_MED": 0.000995046877764019,
+      "GENERIC_SUPPRESSION_HIGH": 0.18339819564832832,
+      "GENERIC_SUPPRESSION_LOW": 0.0017468600742968335,
+      "GENERIC_SUPPRESSION_MED": 0.0015478506987440298,
+      "NO_JAM": 0.7109941623916505
+    },
+    "jammer_mean_return": 0.2256648866666665,
+    "mean_episode_length": 45.224,
+    "mean_resource_used": 0.602797,
+    "radar": "R0:NORMAL",
+    "radar_action_frequencies": {
+      "NORMAL": 1.0
+    },
+    "radar_mean_return": -0.2256648866666665,
+    "success_rate": 0.582
+  },
+  {
+    "jammer": "PJ4",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.11140555715897463,
+      "GENERIC_DECEPTION_LOW": 0.0013381260987064781,
+      "GENERIC_DECEPTION_MED": 0.0009445595990869258,
+      "GENERIC_SUPPRESSION_HIGH": 0.19927583764070003,
+      "GENERIC_SUPPRESSION_LOW": 0.001705454831684727,
+      "GENERIC_SUPPRESSION_MED": 0.001495552698554299,
+      "NO_JAM": 0.683834911972293
+    },
+    "jammer_mean_return": 0.3888858963333333,
+    "mean_episode_length": 38.113,
+    "mean_resource_used": 0.5558450000000001,
+    "radar": "R1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.1757667987300921,
+      "ANTI_DECEPTION": 0.5894314275968829,
+      "NORMAL": 0.23480177367302496
+    },
+    "radar_mean_return": -0.3888858963333333,
+    "success_rate": 0.661
+  },
+  {
+    "jammer": "PJ4",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.11140331851209197,
+      "GENERIC_DECEPTION_LOW": 0.0012200412102808806,
+      "GENERIC_DECEPTION_MED": 0.0008404728337490511,
+      "GENERIC_SUPPRESSION_HIGH": 0.19889382930267868,
+      "GENERIC_SUPPRESSION_LOW": 0.0018978418826591475,
+      "GENERIC_SUPPRESSION_MED": 0.0017351697212883636,
+      "NO_JAM": 0.6840093265372519
+    },
+    "jammer_mean_return": 0.28855439866666655,
+    "mean_episode_length": 36.884,
+    "mean_resource_used": 0.5374920000000001,
+    "radar": "R2",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.5451686368072877,
+      "ANTI_SUPPRESSION": 0.4548313631927123
+    },
+    "radar_mean_return": -0.28855439866666655,
+    "success_rate": 0.672
+  },
+  {
+    "jammer": "PJ4",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.10722029758492635,
+      "GENERIC_DECEPTION_LOW": 0.0013209381152954663,
+      "GENERIC_DECEPTION_MED": 0.00102185778730404,
+      "GENERIC_SUPPRESSION_HIGH": 0.19148617999651074,
+      "GENERIC_SUPPRESSION_LOW": 0.0018194053286145105,
+      "GENERIC_SUPPRESSION_MED": 0.0014704782792911797,
+      "NO_JAM": 0.6956608429080577
+    },
+    "jammer_mean_return": 0.33090784833333325,
+    "mean_episode_length": 40.123,
+    "mean_resource_used": 0.5629330000000001,
+    "radar": "R3",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.34060264686090275,
+      "ANTI_DECEPTION": 0.3208633452134686,
+      "ANTI_SUPPRESSION": 0.11953243775390673,
+      "NORMAL": 0.21900157017172195
+    },
+    "radar_mean_return": -0.33090784833333325,
+    "success_rate": 0.637
+  },
+  {
+    "jammer": "PJ4",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.10227935515479551,
+      "GENERIC_DECEPTION_LOW": 0.0012131675337703847,
+      "GENERIC_DECEPTION_MED": 0.0009332057952079882,
+      "GENERIC_SUPPRESSION_HIGH": 0.18650117817231646,
+      "GENERIC_SUPPRESSION_LOW": 0.0020297226045773746,
+      "GENERIC_SUPPRESSION_MED": 0.001749760866014978,
+      "NO_JAM": 0.7052936098733174
+    },
+    "jammer_mean_return": 0.15243816766666654,
+    "mean_episode_length": 42.863,
+    "mean_resource_used": 0.582422,
+    "radar": "PR1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.6344632900170311,
+      "ANTI_SUPPRESSION": 0.3038751370646012,
+      "NORMAL": 0.061661572918367824
+    },
+    "radar_mean_return": -0.15243816766666654,
+    "success_rate": 0.607
+  },
+  {
+    "jammer": "PJ4",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.09125973925788783,
+      "GENERIC_DECEPTION_LOW": 0.0015042814163388105,
+      "GENERIC_DECEPTION_MED": 0.0009642829591915452,
+      "GENERIC_SUPPRESSION_HIGH": 0.17063951245853584,
+      "GENERIC_SUPPRESSION_LOW": 0.0015621383938903032,
+      "GENERIC_SUPPRESSION_MED": 0.0019478515775669212,
+      "NO_JAM": 0.7321221939365887
+    },
+    "jammer_mean_return": -0.028856288000000327,
+    "mean_episode_length": 51.852,
+    "mean_resource_used": 0.6404360000000001,
+    "radar": "PR2",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.6215189385173185,
+      "ANTI_SUPPRESSION": 0.2299043431304482,
+      "NORMAL": 0.14857671835223327
+    },
+    "radar_mean_return": 0.028856288000000327,
+    "success_rate": 0.506
+  },
+  {
+    "jammer": "PJ4",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.11043594463074557,
+      "GENERIC_DECEPTION_LOW": 0.0012102569274602254,
+      "GENERIC_DECEPTION_MED": 0.000907692695595169,
+      "GENERIC_SUPPRESSION_HIGH": 0.20158341948009378,
+      "GENERIC_SUPPRESSION_LOW": 0.0018405990771790928,
+      "GENERIC_SUPPRESSION_MED": 0.0015380348453140364,
+      "NO_JAM": 0.6824840523436121
+    },
+    "jammer_mean_return": 0.3430310453333333,
+    "mean_episode_length": 39.661,
+    "mean_resource_used": 0.581327,
+    "radar": "PR3",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.5769143491086962,
+      "ANTI_SUPPRESSION": 0.15519023726078515,
+      "NORMAL": 0.26789541363051866
+    },
+    "radar_mean_return": -0.3430310453333333,
+    "success_rate": 0.648
+  },
+  {
+    "jammer": "PJ4",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.08974543362577304,
+      "GENERIC_DECEPTION_LOW": 0.0012045160362433483,
+      "GENERIC_DECEPTION_MED": 0.000826981159211851,
+      "GENERIC_SUPPRESSION_HIGH": 0.17256939450596864,
+      "GENERIC_SUPPRESSION_LOW": 0.0019595857903063427,
+      "GENERIC_SUPPRESSION_MED": 0.001977563641593557,
+      "NO_JAM": 0.7317165252409032
+    },
+    "jammer_mean_return": -0.06552949866666699,
+    "mean_episode_length": 55.624,
+    "mean_resource_used": 0.6887400000000001,
+    "radar": "PR4",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.02142959873435927,
+      "ANTI_DECEPTION": 0.45615202071048466,
+      "ANTI_SUPPRESSION": 0.522418380555156
+    },
+    "radar_mean_return": 0.06552949866666699,
+    "success_rate": 0.471
+  },
+  {
+    "jammer": "PJ4",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.09169064879239372,
+      "GENERIC_DECEPTION_LOW": 0.001256784816582274,
+      "GENERIC_DECEPTION_MED": 0.0009653564533168191,
+      "GENERIC_SUPPRESSION_HIGH": 0.17576773159447742,
+      "GENERIC_SUPPRESSION_LOW": 0.002131069906378638,
+      "GENERIC_SUPPRESSION_MED": 0.0018760700885213654,
+      "NO_JAM": 0.7263123383483298
+    },
+    "jammer_mean_return": -0.07825752633333354,
+    "mean_episode_length": 54.902,
+    "mean_resource_used": 0.6931720000000001,
+    "radar": "PR5",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.39344650468106807,
+      "ANTI_SUPPRESSION": 0.6065534953189319
+    },
+    "radar_mean_return": 0.07825752633333354,
+    "success_rate": 0.482
+  },
+  {
+    "jammer": "PJ4",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.1056950639493334,
+      "GENERIC_DECEPTION_LOW": 0.001330737573621824,
+      "GENERIC_DECEPTION_MED": 0.0009610882476157618,
+      "GENERIC_SUPPRESSION_HIGH": 0.1912072746987358,
+      "GENERIC_SUPPRESSION_LOW": 0.0019221764952315236,
+      "GENERIC_SUPPRESSION_MED": 0.0016757436112274822,
+      "NO_JAM": 0.6972079154242342
+    },
+    "jammer_mean_return": 0.21179302933333322,
+    "mean_episode_length": 40.579,
+    "mean_resource_used": 0.5664890000000001,
+    "radar": "PR6",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.4982626481677715,
+      "ANTI_DECEPTION": 0.24379605214519826,
+      "ANTI_SUPPRESSION": 0.2579412996870302
+    },
+    "radar_mean_return": -0.21179302933333322,
+    "success_rate": 0.632
+  },
+  {
+    "jammer": "PJ4",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.08937080253629985,
+      "GENERIC_DECEPTION_LOW": 0.001350692229767756,
+      "GENERIC_DECEPTION_MED": 0.0009567403294188272,
+      "GENERIC_SUPPRESSION_HIGH": 0.16917420177841144,
+      "GENERIC_SUPPRESSION_LOW": 0.0017821633587213447,
+      "GENERIC_SUPPRESSION_MED": 0.0020635575732562937,
+      "NO_JAM": 0.7353018421941245
+    },
+    "jammer_mean_return": -0.1903030493333336,
+    "mean_episode_length": 53.306,
+    "mean_resource_used": 0.650641,
+    "radar": "PR7",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.26492327317750347,
+      "ANTI_DECEPTION": 0.4753686264210408,
+      "ANTI_SUPPRESSION": 0.25970810040145575
+    },
+    "radar_mean_return": 0.1903030493333336,
+    "success_rate": 0.49
+  },
+  {
+    "jammer": "PJ4",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_HIGH": 0.11340485478977026,
+      "GENERIC_DECEPTION_LOW": 0.0011920242739488513,
+      "GENERIC_DECEPTION_MED": 0.0008398352839185089,
+      "GENERIC_SUPPRESSION_HIGH": 0.20172301690507152,
+      "GENERIC_SUPPRESSION_LOW": 0.001652579107065453,
+      "GENERIC_SUPPRESSION_MED": 0.0015713047247507585,
+      "NO_JAM": 0.6796163849154746
+    },
+    "jammer_mean_return": 0.4041881560000001,
+    "mean_episode_length": 36.912,
+    "mean_resource_used": 0.545699,
+    "radar": "PR8",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.15523407022106633,
+      "ANTI_DECEPTION": 0.41271131339401823,
+      "ANTI_SUPPRESSION": 0.40141417425227566,
+      "NORMAL": 0.030640442132639792
+    },
+    "radar_mean_return": -0.4041881560000001,
+    "success_rate": 0.674
+  },
+  {
+    "jammer": "PJ5",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0010944131543122548,
+      "GENERIC_DECEPTION_MED": 0.07020259989856659,
+      "GENERIC_SUPPRESSION_HIGH": 0.25006005925846836,
+      "GENERIC_SUPPRESSION_LOW": 0.0020286682860422285,
+      "GENERIC_SUPPRESSION_MED": 0.002108747297333369,
+      "NO_JAM": 0.6745055121052772
+    },
+    "jammer_mean_return": 0.35146429166666654,
+    "mean_episode_length": 37.463,
+    "mean_resource_used": 0.5430310000000002,
+    "radar": "R0:NORMAL",
+    "radar_action_frequencies": {
+      "NORMAL": 1.0
+    },
+    "radar_mean_return": -0.35146429166666654,
+    "success_rate": 0.668
+  },
+  {
+    "jammer": "PJ5",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0010966286502067928,
+      "GENERIC_DECEPTION_MED": 0.0759493670886076,
+      "GENERIC_SUPPRESSION_HIGH": 0.27306053390149143,
+      "GENERIC_SUPPRESSION_LOW": 0.0019112670760746962,
+      "GENERIC_SUPPRESSION_MED": 0.0020052638175209925,
+      "NO_JAM": 0.6459769394660985
+    },
+    "jammer_mean_return": 0.4937346001666666,
+    "mean_episode_length": 31.916,
+    "mean_resource_used": 0.5039060000000001,
+    "radar": "R1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.1980511342273468,
+      "ANTI_DECEPTION": 0.5775786439403434,
+      "NORMAL": 0.2243702218323098
+    },
+    "radar_mean_return": -0.4937346001666666,
+    "success_rate": 0.729
+  },
+  {
+    "jammer": "PJ5",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0011477326865606998,
+      "GENERIC_DECEPTION_MED": 0.06487937979124259,
+      "GENERIC_SUPPRESSION_HIGH": 0.22211875785005847,
+      "GENERIC_SUPPRESSION_LOW": 0.00220884403828663,
+      "GENERIC_SUPPRESSION_MED": 0.00220884403828663,
+      "NO_JAM": 0.707436441595565
+    },
+    "jammer_mean_return": 0.043635208166666356,
+    "mean_episode_length": 46.178,
+    "mean_resource_used": 0.5991390000000001,
+    "radar": "R2",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.5537701935986834,
+      "ANTI_SUPPRESSION": 0.44622980640131665
+    },
+    "radar_mean_return": -0.043635208166666356,
+    "success_rate": 0.57
+  },
+  {
+    "jammer": "PJ5",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0009603469640644362,
+      "GENERIC_DECEPTION_MED": 0.076363073110285,
+      "GENERIC_SUPPRESSION_HIGH": 0.27261462205700127,
+      "GENERIC_SUPPRESSION_LOW": 0.00201363073110285,
+      "GENERIC_SUPPRESSION_MED": 0.0018587360594795538,
+      "NO_JAM": 0.646189591078067
+    },
+    "jammer_mean_return": 0.463444406,
+    "mean_episode_length": 32.28,
+    "mean_resource_used": 0.5091730000000002,
+    "radar": "R3",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.34405204460966543,
+      "ANTI_DECEPTION": 0.33798017348203224,
+      "ANTI_SUPPRESSION": 0.11369268897149938,
+      "NORMAL": 0.204275092936803
+    },
+    "radar_mean_return": -0.463444406,
+    "success_rate": 0.726
+  },
+  {
+    "jammer": "PJ5",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0010641225575635262,
+      "GENERIC_DECEPTION_MED": 0.06052655719658747,
+      "GENERIC_SUPPRESSION_HIGH": 0.2057425924227135,
+      "GENERIC_SUPPRESSION_LOW": 0.0022933675809558756,
+      "GENERIC_SUPPRESSION_MED": 0.0021832859370699937,
+      "NO_JAM": 0.7281900743051096
+    },
+    "jammer_mean_return": -0.15347426466666708,
+    "mean_episode_length": 54.505,
+    "mean_resource_used": 0.6562900000000002,
+    "radar": "PR1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.6473534538115769,
+      "ANTI_SUPPRESSION": 0.28747821300798093,
+      "NORMAL": 0.06516833318044216
+    },
+    "radar_mean_return": 0.15347426466666708,
+    "success_rate": 0.478
+  },
+  {
+    "jammer": "PJ5",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.001051619494020792,
+      "GENERIC_DECEPTION_MED": 0.07700859323357971,
+      "GENERIC_SUPPRESSION_HIGH": 0.26521843639204373,
+      "GENERIC_SUPPRESSION_LOW": 0.0019229613604951625,
+      "GENERIC_SUPPRESSION_MED": 0.0020131001742683735,
+      "NO_JAM": 0.6527852893455922
+    },
+    "jammer_mean_return": 0.396406981,
+    "mean_episode_length": 33.282,
+    "mean_resource_used": 0.5137320000000002,
+    "radar": "PR2",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.6553091761312421,
+      "ANTI_SUPPRESSION": 0.20882158524127156,
+      "NORMAL": 0.13586923862748632
+    },
+    "radar_mean_return": -0.396406981,
+    "success_rate": 0.714
+  },
+  {
+    "jammer": "PJ5",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0011311598036890405,
+      "GENERIC_DECEPTION_MED": 0.0628158581306672,
+      "GENERIC_SUPPRESSION_HIGH": 0.20764080202878984,
+      "GENERIC_SUPPRESSION_LOW": 0.002225830581452628,
+      "GENERIC_SUPPRESSION_MED": 0.002025140938862637,
+      "NO_JAM": 0.7241612085165386
+    },
+    "jammer_mean_return": -0.21674265466666698,
+    "mean_episode_length": 54.811,
+    "mean_resource_used": 0.6685220000000002,
+    "radar": "PR3",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.5868894929849847,
+      "ANTI_SUPPRESSION": 0.1280399919724143,
+      "NORMAL": 0.28507051504260095
+    },
+    "radar_mean_return": 0.21674265466666698,
+    "success_rate": 0.477
+  },
+  {
+    "jammer": "PJ5",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0010163824807756603,
+      "GENERIC_DECEPTION_MED": 0.051955867602808424,
+      "GENERIC_SUPPRESSION_HIGH": 0.1792711467736543,
+      "GENERIC_SUPPRESSION_LOW": 0.0025409562019391508,
+      "GENERIC_SUPPRESSION_MED": 0.0023002340354396525,
+      "NO_JAM": 0.7629154129053828
+    },
+    "jammer_mean_return": -0.7252706720000003,
+    "mean_episode_length": 74.775,
+    "mean_resource_used": 0.7847730000000003,
+    "radar": "PR4",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.021959210966232028,
+      "ANTI_DECEPTION": 0.47683049147442325,
+      "ANTI_SUPPRESSION": 0.5012102975593447
+    },
+    "radar_mean_return": 0.7252706720000003,
+    "success_rate": 0.25
+  },
+  {
+    "jammer": "PJ5",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0009826064001407914,
+      "GENERIC_DECEPTION_MED": 0.05542193412137389,
+      "GENERIC_SUPPRESSION_HIGH": 0.1935001319919045,
+      "GENERIC_SUPPRESSION_LOW": 0.002317191212272314,
+      "GENERIC_SUPPRESSION_MED": 0.002170533540609509,
+      "NO_JAM": 0.745607602733699
+    },
+    "jammer_mean_return": -0.4459986883333338,
+    "mean_episode_length": 68.186,
+    "mean_resource_used": 0.7695800000000003,
+    "radar": "PR5",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.40421787463702225,
+      "ANTI_SUPPRESSION": 0.5957821253629777
+    },
+    "radar_mean_return": 0.4459986883333338,
+    "success_rate": 0.332
+  },
+  {
+    "jammer": "PJ5",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0009511939123589609,
+      "GENERIC_DECEPTION_MED": 0.07734190501180792,
+      "GENERIC_SUPPRESSION_HIGH": 0.28106140120703227,
+      "GENERIC_SUPPRESSION_LOW": 0.0020663867751246393,
+      "GENERIC_SUPPRESSION_MED": 0.0019351876147992652,
+      "NO_JAM": 0.6366439254788769
+    },
+    "jammer_mean_return": 0.5308993896666667,
+    "mean_episode_length": 30.488,
+    "mean_resource_used": 0.4945310000000001,
+    "radar": "PR6",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.4993440041983731,
+      "ANTI_DECEPTION": 0.2492456048281291,
+      "ANTI_SUPPRESSION": 0.25141039097349777
+    },
+    "radar_mean_return": -0.5308993896666667,
+    "success_rate": 0.745
+  },
+  {
+    "jammer": "PJ5",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0009943546317680266,
+      "GENERIC_DECEPTION_MED": 0.0781691044393123,
+      "GENERIC_SUPPRESSION_HIGH": 0.27739286630741594,
+      "GENERIC_SUPPRESSION_LOW": 0.0018924813959455991,
+      "GENERIC_SUPPRESSION_MED": 0.0020207852193995382,
+      "NO_JAM": 0.6395304080061586
+    },
+    "jammer_mean_return": 0.50040223,
+    "mean_episode_length": 31.176,
+    "mean_resource_used": 0.5008640000000001,
+    "radar": "PR7",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.24762637926610212,
+      "ANTI_DECEPTION": 0.4992622530151399,
+      "ANTI_SUPPRESSION": 0.25311136771875803
+    },
+    "radar_mean_return": -0.50040223,
+    "success_rate": 0.738
+  },
+  {
+    "jammer": "PJ5",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.001172103926548154,
+      "GENERIC_DECEPTION_MED": 0.0716657829375157,
+      "GENERIC_SUPPRESSION_HIGH": 0.2429324923952781,
+      "GENERIC_SUPPRESSION_LOW": 0.002065135489632462,
+      "GENERIC_SUPPRESSION_MED": 0.0019255993079005387,
+      "NO_JAM": 0.6802388859431251
+    },
+    "jammer_mean_return": 0.27459699033333324,
+    "mean_episode_length": 35.833,
+    "mean_resource_used": 0.5083100000000002,
+    "radar": "PR8",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.15212234532414254,
+      "ANTI_DECEPTION": 0.41361314988976644,
+      "ANTI_SUPPRESSION": 0.40560377305835404,
+      "NORMAL": 0.028660731727737
+    },
+    "radar_mean_return": -0.27459699033333324,
+    "success_rate": 0.679
+  },
+  {
+    "jammer": "PJ6",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.19543094496365523,
+      "GENERIC_COMPOSITE_LOW": 0.0007476635514018691,
+      "GENERIC_COMPOSITE_MED": 0.0007476635514018691,
+      "GENERIC_DECEPTION_HIGH": 0.035555555555555556,
+      "GENERIC_DECEPTION_LOW": 0.0006230529595015577,
+      "GENERIC_DECEPTION_MED": 8.307372793354102e-05,
+      "GENERIC_SUPPRESSION_HIGH": 0.1046313603322949,
+      "GENERIC_SUPPRESSION_LOW": 0.0015784008307372793,
+      "GENERIC_SUPPRESSION_MED": 0.0015368639667705088,
+      "NO_JAM": 0.6590654205607477
+    },
+    "jammer_mean_return": 0.568983535,
+    "mean_episode_length": 24.075,
+    "mean_resource_used": 0.459517,
+    "radar": "R0:NORMAL",
+    "radar_action_frequencies": {
+      "NORMAL": 1.0
+    },
+    "radar_mean_return": -0.568983535,
+    "success_rate": 0.802
+  },
+  {
+    "jammer": "PJ6",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.17561375914654995,
+      "GENERIC_COMPOSITE_LOW": 0.0007522396225124803,
+      "GENERIC_COMPOSITE_MED": 0.0009573958831977022,
+      "GENERIC_DECEPTION_HIGH": 0.040757710456130754,
+      "GENERIC_DECEPTION_LOW": 0.00044450523148464746,
+      "GENERIC_DECEPTION_MED": 0.0001367708404568146,
+      "GENERIC_SUPPRESSION_HIGH": 0.10907474526430964,
+      "GENERIC_SUPPRESSION_LOW": 0.001675442795595979,
+      "GENERIC_SUPPRESSION_MED": 0.0017438282158243861,
+      "NO_JAM": 0.6688436025439376
+    },
+    "jammer_mean_return": 0.4932501326666666,
+    "mean_episode_length": 29.246,
+    "mean_resource_used": 0.534964,
+    "radar": "R1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.2001641250085482,
+      "ANTI_DECEPTION": 0.5692060452711482,
+      "NORMAL": 0.23062982972030363
+    },
+    "radar_mean_return": -0.4932501326666666,
+    "success_rate": 0.755
+  },
+  {
+    "jammer": "PJ6",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.11545889478997498,
+      "GENERIC_COMPOSITE_LOW": 0.0008559013299389896,
+      "GENERIC_COMPOSITE_MED": 0.0010753632094105253,
+      "GENERIC_DECEPTION_HIGH": 0.035925909669490406,
+      "GENERIC_DECEPTION_LOW": 0.0009217398937804503,
+      "GENERIC_DECEPTION_MED": 0.0003291928192073037,
+      "GENERIC_SUPPRESSION_HIGH": 0.07330026774349295,
+      "GENERIC_SUPPRESSION_LOW": 0.0016898564719308256,
+      "GENERIC_SUPPRESSION_MED": 0.001360663652723522,
+      "NO_JAM": 0.76908221042005
+    },
+    "jammer_mean_return": -0.038278140333333543,
+    "mean_episode_length": 45.566,
+    "mean_resource_used": 0.5721080000000002,
+    "radar": "R2",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.559013299389896,
+      "ANTI_SUPPRESSION": 0.44098670061010403
+    },
+    "radar_mean_return": 0.038278140333333543,
+    "success_rate": 0.561
+  },
+  {
+    "jammer": "PJ6",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.17610622497518907,
+      "GENERIC_COMPOSITE_LOW": 0.0008213271277505903,
+      "GENERIC_COMPOSITE_MED": 0.000855549091406865,
+      "GENERIC_DECEPTION_HIGH": 0.041100578351185794,
+      "GENERIC_DECEPTION_LOW": 0.0005475514185003936,
+      "GENERIC_DECEPTION_MED": 0.0001368878546250984,
+      "GENERIC_SUPPRESSION_HIGH": 0.11043427671879813,
+      "GENERIC_SUPPRESSION_LOW": 0.00171109818281373,
+      "GENERIC_SUPPRESSION_MED": 0.00171109818281373,
+      "NO_JAM": 0.6665754080969166
+    },
+    "jammer_mean_return": 0.4884667343333333,
+    "mean_episode_length": 29.221,
+    "mean_resource_used": 0.537744,
+    "radar": "R3",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.34605249649224873,
+      "ANTI_DECEPTION": 0.33318503815748945,
+      "ANTI_SUPPRESSION": 0.10865473460867185,
+      "NORMAL": 0.21210773074158995
+    },
+    "radar_mean_return": -0.4884667343333333,
+    "success_rate": 0.756
+  },
+  {
+    "jammer": "PJ6",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.12054813740850735,
+      "GENERIC_COMPOSITE_LOW": 0.0009120033673970489,
+      "GENERIC_COMPOSITE_MED": 0.0010990809812220846,
+      "GENERIC_DECEPTION_HIGH": 0.0358019783457662,
+      "GENERIC_DECEPTION_LOW": 0.000818464560484531,
+      "GENERIC_DECEPTION_MED": 0.0003273858241938124,
+      "GENERIC_SUPPRESSION_HIGH": 0.07532212426630498,
+      "GENERIC_SUPPRESSION_LOW": 0.0017304679278815798,
+      "GENERIC_SUPPRESSION_MED": 0.0013095432967752496,
+      "NO_JAM": 0.7621308140214672
+    },
+    "jammer_mean_return": 0.014717000333333162,
+    "mean_episode_length": 42.763,
+    "mean_resource_used": 0.554628,
+    "radar": "PR1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.6516848677595117,
+      "ANTI_SUPPRESSION": 0.28106073007038795,
+      "NORMAL": 0.06725440217010031
+    },
+    "radar_mean_return": -0.014717000333333162,
+    "success_rate": 0.592
+  },
+  {
+    "jammer": "PJ6",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.20905633987499453,
+      "GENERIC_COMPOSITE_LOW": 0.0006556230604484462,
+      "GENERIC_COMPOSITE_MED": 0.0010489968967175138,
+      "GENERIC_DECEPTION_HIGH": 0.038069845710039775,
+      "GENERIC_DECEPTION_LOW": 0.0003933738362690677,
+      "GENERIC_DECEPTION_MED": 0.00013112461208968922,
+      "GENERIC_SUPPRESSION_HIGH": 0.10695397526115652,
+      "GENERIC_SUPPRESSION_LOW": 0.00170461995716596,
+      "GENERIC_SUPPRESSION_MED": 0.0015297871410463744,
+      "NO_JAM": 0.6404563136500722
+    },
+    "jammer_mean_return": 0.6551799553333333,
+    "mean_episode_length": 22.879,
+    "mean_resource_used": 0.46159500000000003,
+    "radar": "PR2",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.6815857336422046,
+      "ANTI_SUPPRESSION": 0.19340880283229162,
+      "NORMAL": 0.12500546352550373
+    },
+    "radar_mean_return": -0.6551799553333333,
+    "success_rate": 0.817
+  },
+  {
+    "jammer": "PJ6",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.18202210530608914,
+      "GENERIC_COMPOSITE_LOW": 0.0007341245564664138,
+      "GENERIC_COMPOSITE_MED": 0.000938048044373751,
+      "GENERIC_DECEPTION_HIGH": 0.031077939557078185,
+      "GENERIC_DECEPTION_LOW": 0.0005709857661405441,
+      "GENERIC_DECEPTION_MED": 0.0001223540927444023,
+      "GENERIC_SUPPRESSION_HIGH": 0.09515069945756352,
+      "GENERIC_SUPPRESSION_LOW": 0.0016721726008401647,
+      "GENERIC_SUPPRESSION_MED": 0.0017537419960030997,
+      "NO_JAM": 0.6859578286227007
+    },
+    "jammer_mean_return": 0.49694274599999994,
+    "mean_episode_length": 24.519,
+    "mean_resource_used": 0.4317190000000001,
+    "radar": "PR3",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.5755536522696684,
+      "ANTI_SUPPRESSION": 0.16134426363228516,
+      "NORMAL": 0.2631020840980464
+    },
+    "radar_mean_return": -0.49694274599999994,
+    "success_rate": 0.79
+  },
+  {
+    "jammer": "PJ6",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.18044209514656415,
+      "GENERIC_COMPOSITE_LOW": 0.0008409418548774628,
+      "GENERIC_COMPOSITE_MED": 0.0008008970046452026,
+      "GENERIC_DECEPTION_HIGH": 0.031475252282556467,
+      "GENERIC_DECEPTION_LOW": 0.0005606279032516418,
+      "GENERIC_DECEPTION_MED": 0.0001201345506967804,
+      "GENERIC_SUPPRESSION_HIGH": 0.09566714720486945,
+      "GENERIC_SUPPRESSION_LOW": 0.0015617491590581452,
+      "GENERIC_SUPPRESSION_MED": 0.0016818837097549255,
+      "NO_JAM": 0.6868492711837257
+    },
+    "jammer_mean_return": 0.46253411199999994,
+    "mean_episode_length": 24.972,
+    "mean_resource_used": 0.438049,
+    "radar": "PR4",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.008329328848310107,
+      "ANTI_DECEPTION": 0.42239308024987987,
+      "ANTI_SUPPRESSION": 0.5692775909018101
+    },
+    "radar_mean_return": -0.46253411199999994,
+    "success_rate": 0.786
+  },
+  {
+    "jammer": "PJ6",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.17789649948170003,
+      "GENERIC_COMPOSITE_LOW": 0.0009169922653695878,
+      "GENERIC_COMPOSITE_MED": 0.0007973845785822502,
+      "GENERIC_DECEPTION_HIGH": 0.031855513914360895,
+      "GENERIC_DECEPTION_LOW": 0.0005980384339366876,
+      "GENERIC_DECEPTION_MED": 0.00015947691571645004,
+      "GENERIC_SUPPRESSION_HIGH": 0.09799856470775856,
+      "GENERIC_SUPPRESSION_LOW": 0.0015548999282353879,
+      "GENERIC_SUPPRESSION_MED": 0.0015548999282353879,
+      "NO_JAM": 0.6866677298461048
+    },
+    "jammer_mean_return": 0.4326065126666666,
+    "mean_episode_length": 25.082,
+    "mean_resource_used": 0.439201,
+    "radar": "PR5",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.3610557371820429,
+      "ANTI_SUPPRESSION": 0.6389442628179571
+    },
+    "radar_mean_return": -0.4326065126666666,
+    "success_rate": 0.785
+  },
+  {
+    "jammer": "PJ6",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.176398891966759,
+      "GENERIC_COMPOSITE_LOW": 0.0007386888273314866,
+      "GENERIC_COMPOSITE_MED": 0.0007017543859649122,
+      "GENERIC_DECEPTION_HIGH": 0.037192982456140354,
+      "GENERIC_DECEPTION_LOW": 0.0007017543859649122,
+      "GENERIC_DECEPTION_MED": 0.00011080332409972299,
+      "GENERIC_SUPPRESSION_HIGH": 0.11361034164358264,
+      "GENERIC_SUPPRESSION_LOW": 0.0017359187442289935,
+      "GENERIC_SUPPRESSION_MED": 0.0016989843028624191,
+      "NO_JAM": 0.6671098799630656
+    },
+    "jammer_mean_return": 0.4056435709999999,
+    "mean_episode_length": 27.075,
+    "mean_resource_used": 0.49833000000000005,
+    "radar": "PR6",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.49200369344413664,
+      "ANTI_DECEPTION": 0.2502677746999077,
+      "ANTI_SUPPRESSION": 0.2577285318559557
+    },
+    "radar_mean_return": -0.4056435709999999,
+    "success_rate": 0.774
+  },
+  {
+    "jammer": "PJ6",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.12027224341764402,
+      "GENERIC_COMPOSITE_LOW": 0.0008007159342470915,
+      "GENERIC_COMPOSITE_MED": 0.0010126701521360275,
+      "GENERIC_DECEPTION_HIGH": 0.03450143657858792,
+      "GENERIC_DECEPTION_LOW": 0.0007771654655927653,
+      "GENERIC_DECEPTION_MED": 0.00047100937308652445,
+      "GENERIC_SUPPRESSION_HIGH": 0.07604446328481937,
+      "GENERIC_SUPPRESSION_LOW": 0.001577881399839857,
+      "GENERIC_SUPPRESSION_MED": 0.0013188262446422684,
+      "NO_JAM": 0.7632235881494042
+    },
+    "jammer_mean_return": 0.10881068899999982,
+    "mean_episode_length": 42.462,
+    "mean_resource_used": 0.5489060000000001,
+    "radar": "PR7",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.2679807828175781,
+      "ANTI_DECEPTION": 0.47473034713390794,
+      "ANTI_SUPPRESSION": 0.257288870048514
+    },
+    "radar_mean_return": -0.10881068899999982,
+    "success_rate": 0.594
+  },
+  {
+    "jammer": "PJ6",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.09692777024528534,
+      "GENERIC_COMPOSITE_LOW": 0.0008474053987427585,
+      "GENERIC_COMPOSITE_MED": 0.0010322938493775421,
+      "GENERIC_DECEPTION_HIGH": 0.03833353876494515,
+      "GENERIC_DECEPTION_LOW": 0.0009090348822876865,
+      "GENERIC_DECEPTION_MED": 0.0004005916430420313,
+      "GENERIC_SUPPRESSION_HIGH": 0.06742265499815112,
+      "GENERIC_SUPPRESSION_LOW": 0.001694810797485517,
+      "GENERIC_SUPPRESSION_MED": 0.0015869592012818933,
+      "NO_JAM": 0.790844940219401
+    },
+    "jammer_mean_return": -0.34950815733333396,
+    "mean_episode_length": 64.904,
+    "mean_resource_used": 0.7275100000000001,
+    "radar": "PR8",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.10248983113521509,
+      "ANTI_DECEPTION": 0.4234253666954271,
+      "ANTI_SUPPRESSION": 0.45525699494638233,
+      "NORMAL": 0.01882780722297547
+    },
+    "radar_mean_return": 0.34950815733333396,
+    "success_rate": 0.354
+  },
+  {
+    "jammer": "PJ7",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0013059420362650058,
+      "GENERIC_DECEPTION_MED": 0.1671103521020644,
+      "GENERIC_SUPPRESSION_HIGH": 0.1834095132854488,
+      "GENERIC_SUPPRESSION_LOW": 0.0019589130543975087,
+      "GENERIC_SUPPRESSION_MED": 0.0024863127228891457,
+      "NO_JAM": 0.6437289667989352
+    },
+    "jammer_mean_return": 0.43270383666666656,
+    "mean_episode_length": 39.818,
+    "mean_resource_used": 0.5635060000000002,
+    "radar": "R0:NORMAL",
+    "radar_action_frequencies": {
+      "NORMAL": 1.0
+    },
+    "radar_mean_return": -0.43270383666666656,
+    "success_rate": 0.653
+  },
+  {
+    "jammer": "PJ7",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0011463781614960236,
+      "GENERIC_DECEPTION_MED": 0.16350218528337035,
+      "GENERIC_SUPPRESSION_HIGH": 0.17962312817940818,
+      "GENERIC_SUPPRESSION_LOW": 0.0019822789042535406,
+      "GENERIC_SUPPRESSION_MED": 0.002483819349908051,
+      "NO_JAM": 0.6512622101215638
+    },
+    "jammer_mean_return": 0.34682970599999985,
+    "mean_episode_length": 41.871,
+    "mean_resource_used": 0.5801560000000003,
+    "radar": "R1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.18253683933987724,
+      "ANTI_DECEPTION": 0.5918893745074156,
+      "NORMAL": 0.22557378615270712
+    },
+    "radar_mean_return": -0.34682970599999985,
+    "success_rate": 0.63
+  },
+  {
+    "jammer": "PJ7",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0013409440971278426,
+      "GENERIC_DECEPTION_MED": 0.1364682431820241,
+      "GENERIC_SUPPRESSION_HIGH": 0.15446226329618556,
+      "GENERIC_SUPPRESSION_LOW": 0.0022288665398206035,
+      "GENERIC_SUPPRESSION_MED": 0.002283229138352813,
+      "NO_JAM": 0.7032164537464891
+    },
+    "jammer_mean_return": -0.028134097000000236,
+    "mean_episode_length": 55.185,
+    "mean_resource_used": 0.6519310000000003,
+    "radar": "R2",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.561040137718583,
+      "ANTI_SUPPRESSION": 0.43895986228141703
+    },
+    "radar_mean_return": 0.028134097000000236,
+    "success_rate": 0.475
+  },
+  {
+    "jammer": "PJ7",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0011234924565506489,
+      "GENERIC_DECEPTION_MED": 0.15932957307286652,
+      "GENERIC_SUPPRESSION_HIGH": 0.17446232861007932,
+      "GENERIC_SUPPRESSION_LOW": 0.0019947723208144173,
+      "GENERIC_SUPPRESSION_MED": 0.00259091117531068,
+      "NO_JAM": 0.6604989223643785
+    },
+    "jammer_mean_return": 0.26832687199999994,
+    "mean_episode_length": 43.614,
+    "mean_resource_used": 0.5879750000000001,
+    "radar": "R3",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.33748337689732655,
+      "ANTI_DECEPTION": 0.3320264135369377,
+      "ANTI_SUPPRESSION": 0.11418351905351493,
+      "NORMAL": 0.21630669051222084
+    },
+    "radar_mean_return": -0.26832687199999994,
+    "success_rate": 0.609
+  },
+  {
+    "jammer": "PJ7",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0013787522292325446,
+      "GENERIC_DECEPTION_MED": 0.12378797188544367,
+      "GENERIC_SUPPRESSION_HIGH": 0.14392974358205823,
+      "GENERIC_SUPPRESSION_LOW": 0.0022329791538657517,
+      "GENERIC_SUPPRESSION_MED": 0.0023678570893341526,
+      "NO_JAM": 0.7263026960600656
+    },
+    "jammer_mean_return": -0.293088636666667,
+    "mean_episode_length": 66.727,
+    "mean_resource_used": 0.7287110000000002,
+    "radar": "PR1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.6508759572586809,
+      "ANTI_SUPPRESSION": 0.28057607864882284,
+      "NORMAL": 0.06854796409249629
+    },
+    "radar_mean_return": 0.293088636666667,
+    "success_rate": 0.346
+  },
+  {
+    "jammer": "PJ7",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0012373685295937306,
+      "GENERIC_DECEPTION_MED": 0.1605371095987718,
+      "GENERIC_SUPPRESSION_HIGH": 0.17568341697028025,
+      "GENERIC_SUPPRESSION_LOW": 0.001901881258449623,
+      "GENERIC_SUPPRESSION_MED": 0.002291423202951353,
+      "NO_JAM": 0.6583488004399533
+    },
+    "jammer_mean_return": 0.23064382699999986,
+    "mean_episode_length": 43.641,
+    "mean_resource_used": 0.5920780000000002,
+    "radar": "PR2",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.6467771132650489,
+      "ANTI_SUPPRESSION": 0.2150958960610435,
+      "NORMAL": 0.13812699067390757
+    },
+    "radar_mean_return": -0.23064382699999986,
+    "success_rate": 0.61
+  },
+  {
+    "jammer": "PJ7",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0013678255557621312,
+      "GENERIC_DECEPTION_MED": 0.11954529760165733,
+      "GENERIC_SUPPRESSION_HIGH": 0.1394252476693846,
+      "GENERIC_SUPPRESSION_LOW": 0.002177897001407665,
+      "GENERIC_SUPPRESSION_MED": 0.0023505351783485165,
+      "NO_JAM": 0.7351331969934397
+    },
+    "jammer_mean_return": -0.6342435193333338,
+    "mean_episode_length": 75.302,
+    "mean_resource_used": 0.7960040000000003,
+    "radar": "PR3",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.5942073251706462,
+      "ANTI_SUPPRESSION": 0.11572069798942923,
+      "NORMAL": 0.2900719768399246
+    },
+    "radar_mean_return": 0.6342435193333338,
+    "success_rate": 0.251
+  },
+  {
+    "jammer": "PJ7",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0014214275928209343,
+      "GENERIC_DECEPTION_MED": 0.13613166187148926,
+      "GENERIC_SUPPRESSION_HIGH": 0.1539251952322236,
+      "GENERIC_SUPPRESSION_LOW": 0.002106452938758734,
+      "GENERIC_SUPPRESSION_MED": 0.002243458007946294,
+      "NO_JAM": 0.7041718043567612
+    },
+    "jammer_mean_return": -0.12971688300000023,
+    "mean_episode_length": 58.392,
+    "mean_resource_used": 0.6875440000000004,
+    "radar": "PR4",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.022177695574736266,
+      "ANTI_DECEPTION": 0.454548568297027,
+      "ANTI_SUPPRESSION": 0.5232737361282368
+    },
+    "radar_mean_return": 0.12971688300000023,
+    "success_rate": 0.444
+  },
+  {
+    "jammer": "PJ7",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0013993469714133405,
+      "GENERIC_DECEPTION_MED": 0.1114546544945692,
+      "GENERIC_SUPPRESSION_HIGH": 0.13175184913706936,
+      "GENERIC_SUPPRESSION_LOW": 0.0022389551542613445,
+      "GENERIC_SUPPRESSION_MED": 0.00241220763643633,
+      "NO_JAM": 0.7507429866062504
+    },
+    "jammer_mean_return": -0.5925967083333339,
+    "mean_episode_length": 75.035,
+    "mean_resource_used": 0.7470570000000002,
+    "radar": "PR5",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.4120210568401413,
+      "ANTI_SUPPRESSION": 0.5879789431598588
+    },
+    "radar_mean_return": 0.5925967083333339,
+    "success_rate": 0.239
+  },
+  {
+    "jammer": "PJ7",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0011301989150090416,
+      "GENERIC_DECEPTION_MED": 0.16819871408479004,
+      "GENERIC_SUPPRESSION_HIGH": 0.18409684548925057,
+      "GENERIC_SUPPRESSION_LOW": 0.0020594735784609203,
+      "GENERIC_SUPPRESSION_MED": 0.002511553144464537,
+      "NO_JAM": 0.6420032147880249
+    },
+    "jammer_mean_return": 0.3888805659999999,
+    "mean_episode_length": 39.816,
+    "mean_resource_used": 0.5661120000000002,
+    "radar": "PR6",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.49748844685553545,
+      "ANTI_DECEPTION": 0.2475135623869801,
+      "ANTI_SUPPRESSION": 0.2549979907574844
+    },
+    "radar_mean_return": -0.3888805659999999,
+    "success_rate": 0.653
+  },
+  {
+    "jammer": "PJ7",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0011635458382941877,
+      "GENERIC_DECEPTION_MED": 0.17967312479705597,
+      "GENERIC_SUPPRESSION_HIGH": 0.19368979326766966,
+      "GENERIC_SUPPRESSION_LOW": 0.0017859075657538695,
+      "GENERIC_SUPPRESSION_MED": 0.0024082692932135513,
+      "NO_JAM": 0.6212793592380128
+    },
+    "jammer_mean_return": 0.4957454376666667,
+    "mean_episode_length": 36.956,
+    "mean_resource_used": 0.5552170000000001,
+    "radar": "PR7",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.24891763177833098,
+      "ANTI_DECEPTION": 0.4993505790669986,
+      "ANTI_SUPPRESSION": 0.2517317891546704
+    },
+    "radar_mean_return": -0.4957454376666667,
+    "success_rate": 0.689
+  },
+  {
+    "jammer": "PJ7",
+    "jammer_action_frequencies": {
+      "GENERIC_DECEPTION_LOW": 0.0012245378547038738,
+      "GENERIC_DECEPTION_MED": 0.15174849876368773,
+      "GENERIC_SUPPRESSION_HIGH": 0.16724361238667138,
+      "GENERIC_SUPPRESSION_LOW": 0.002095843635935476,
+      "GENERIC_SUPPRESSION_MED": 0.002519722124102202,
+      "NO_JAM": 0.6751677852348993
+    },
+    "jammer_mean_return": 0.252451992,
+    "mean_episode_length": 42.465,
+    "mean_resource_used": 0.5478680000000001,
+    "radar": "PR8",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.14656776168609442,
+      "ANTI_DECEPTION": 0.4156128576474744,
+      "ANTI_SUPPRESSION": 0.41005533969151065,
+      "NORMAL": 0.027764040974920523
+    },
+    "radar_mean_return": -0.252451992,
+    "success_rate": 0.612
+  },
+  {
+    "jammer": "PJ8",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.04082611227180875,
+      "GENERIC_COMPOSITE_LOW": 0.0009247525430694935,
+      "GENERIC_COMPOSITE_MED": 0.02411206630818235,
+      "GENERIC_SUPPRESSION_HIGH": 0.25468370038017607,
+      "GENERIC_SUPPRESSION_LOW": 0.0024317566873308903,
+      "GENERIC_SUPPRESSION_MED": 0.0013700037675103607,
+      "NO_JAM": 0.6756516080419221
+    },
+    "jammer_mean_return": 0.4560992383333333,
+    "mean_episode_length": 29.197,
+    "mean_resource_used": 0.47476000000000007,
+    "radar": "R0:NORMAL",
+    "radar_action_frequencies": {
+      "NORMAL": 1.0
+    },
+    "radar_mean_return": -0.4560992383333333,
+    "success_rate": 0.748
+  },
+  {
+    "jammer": "PJ8",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.0405941007134215,
+      "GENERIC_COMPOSITE_LOW": 0.0009178522257916476,
+      "GENERIC_COMPOSITE_MED": 0.02582502398931954,
+      "GENERIC_SUPPRESSION_HIGH": 0.289749259460136,
+      "GENERIC_SUPPRESSION_LOW": 0.002044307230172306,
+      "GENERIC_SUPPRESSION_MED": 0.001335057782969669,
+      "NO_JAM": 0.6395343985981893
+    },
+    "jammer_mean_return": 0.5597568946666668,
+    "mean_episode_length": 23.969,
+    "mean_resource_used": 0.432202,
+    "radar": "R1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.21511118528098794,
+      "ANTI_DECEPTION": 0.5613083566273103,
+      "NORMAL": 0.2235804580917018
+    },
+    "radar_mean_return": -0.5597568946666668,
+    "success_rate": 0.804
+  },
+  {
+    "jammer": "PJ8",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.03905796048808832,
+      "GENERIC_COMPOSITE_LOW": 0.0012710633352701918,
+      "GENERIC_COMPOSITE_MED": 0.021517286461359676,
+      "GENERIC_SUPPRESSION_HIGH": 0.1726648750726322,
+      "GENERIC_SUPPRESSION_LOW": 0.002251597908192911,
+      "GENERIC_SUPPRESSION_MED": 0.0017431725740848344,
+      "NO_JAM": 0.7614940441603719
+    },
+    "jammer_mean_return": -0.22202974066666703,
+    "mean_episode_length": 55.072,
+    "mean_resource_used": 0.662633,
+    "radar": "R2",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.559612870424172,
+      "ANTI_SUPPRESSION": 0.440387129575828
+    },
+    "radar_mean_return": 0.22202974066666703,
+    "success_rate": 0.466
+  },
+  {
+    "jammer": "PJ8",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.04019728729963008,
+      "GENERIC_COMPOSITE_LOW": 0.0007398273736128237,
+      "GENERIC_COMPOSITE_MED": 0.024907521578298397,
+      "GENERIC_SUPPRESSION_HIGH": 0.28734073160706947,
+      "GENERIC_SUPPRESSION_LOW": 0.002178380600082203,
+      "GENERIC_SUPPRESSION_MED": 0.0013563501849568433,
+      "NO_JAM": 0.6432799013563502
+    },
+    "jammer_mean_return": 0.5701734900000002,
+    "mean_episode_length": 24.33,
+    "mean_resource_used": 0.434197,
+    "radar": "R3",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.35215782983970406,
+      "ANTI_DECEPTION": 0.33394985614467737,
+      "ANTI_SUPPRESSION": 0.10916563912864775,
+      "NORMAL": 0.20472667488697083
+    },
+    "radar_mean_return": -0.5701734900000002,
+    "success_rate": 0.8
+  },
+  {
+    "jammer": "PJ8",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.038450106730795214,
+      "GENERIC_COMPOSITE_LOW": 0.0011348590883298658,
+      "GENERIC_COMPOSITE_MED": 0.02407522494528358,
+      "GENERIC_SUPPRESSION_HIGH": 0.2198924585911535,
+      "GENERIC_SUPPRESSION_LOW": 0.0021886568132075982,
+      "GENERIC_SUPPRESSION_MED": 0.0015942068145586208,
+      "NO_JAM": 0.7126644870166716
+    },
+    "jammer_mean_return": 0.1261566153333332,
+    "mean_episode_length": 37.009,
+    "mean_resource_used": 0.5334060000000002,
+    "radar": "PR1",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.6321435326542193,
+      "ANTI_SUPPRESSION": 0.30357480612823906,
+      "NORMAL": 0.06428166121754168
+    },
+    "radar_mean_return": -0.1261566153333332,
+    "success_rate": 0.663
+  },
+  {
+    "jammer": "PJ8",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.039740175905753246,
+      "GENERIC_COMPOSITE_LOW": 0.0006858710562414266,
+      "GENERIC_COMPOSITE_MED": 0.02533688372468329,
+      "GENERIC_SUPPRESSION_HIGH": 0.28374889050270313,
+      "GENERIC_SUPPRESSION_LOW": 0.002178649237472767,
+      "GENERIC_SUPPRESSION_MED": 0.001412087468732349,
+      "NO_JAM": 0.6468974421044138
+    },
+    "jammer_mean_return": 0.547431254,
+    "mean_episode_length": 24.786,
+    "mean_resource_used": 0.4377500000000001,
+    "radar": "PR2",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.6707415476478658,
+      "ANTI_SUPPRESSION": 0.20225127087872186,
+      "NORMAL": 0.12700718147341242
+    },
+    "radar_mean_return": -0.547431254,
+    "success_rate": 0.795
+  },
+  {
+    "jammer": "PJ8",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.03870654286331246,
+      "GENERIC_COMPOSITE_LOW": 0.0009717123731375512,
+      "GENERIC_COMPOSITE_MED": 0.02423882530770892,
+      "GENERIC_SUPPRESSION_HIGH": 0.22006586050529042,
+      "GENERIC_SUPPRESSION_LOW": 0.0022673288706542864,
+      "GENERIC_SUPPRESSION_MED": 0.0015925286115309868,
+      "NO_JAM": 0.7121572014683654
+    },
+    "jammer_mean_return": 0.17224047133333312,
+    "mean_episode_length": 37.048,
+    "mean_resource_used": 0.53505,
+    "radar": "PR3",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.5786547182034117,
+      "ANTI_SUPPRESSION": 0.14267976678903044,
+      "NORMAL": 0.27866551500755776
+    },
+    "radar_mean_return": -0.17224047133333312,
+    "success_rate": 0.663
+  },
+  {
+    "jammer": "PJ8",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.03592384718413164,
+      "GENERIC_COMPOSITE_LOW": 0.0013234262389182983,
+      "GENERIC_COMPOSITE_MED": 0.019978952739332867,
+      "GENERIC_SUPPRESSION_HIGH": 0.1508387014477964,
+      "GENERIC_SUPPRESSION_LOW": 0.0023120096944958222,
+      "GENERIC_SUPPRESSION_MED": 0.0015944894444798775,
+      "NO_JAM": 0.7880285732508451
+    },
+    "jammer_mean_return": -0.49930885666666713,
+    "mean_episode_length": 62.716,
+    "mean_resource_used": 0.6706500000000001,
+    "radar": "PR4",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.021126985139358376,
+      "ANTI_DECEPTION": 0.4768320683717074,
+      "ANTI_SUPPRESSION": 0.5020409464889343
+    },
+    "radar_mean_return": 0.49930885666666713,
+    "success_rate": 0.371
+  },
+  {
+    "jammer": "PJ8",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.04027758878759015,
+      "GENERIC_COMPOSITE_LOW": 0.0011339411257767498,
+      "GENERIC_COMPOSITE_MED": 0.024130267156529234,
+      "GENERIC_SUPPRESSION_HIGH": 0.2022724180160566,
+      "GENERIC_SUPPRESSION_LOW": 0.002403955186646709,
+      "GENERIC_SUPPRESSION_MED": 0.0015421599310563795,
+      "NO_JAM": 0.7282396697963441
+    },
+    "jammer_mean_return": -0.02849410800000024,
+    "mean_episode_length": 44.094,
+    "mean_resource_used": 0.6027550000000002,
+    "radar": "PR5",
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.3858574862793124,
+      "ANTI_SUPPRESSION": 0.6141425137206876
+    },
+    "radar_mean_return": 0.02849410800000024,
+    "success_rate": 0.59
+  },
+  {
+    "jammer": "PJ8",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.04400132750705238,
+      "GENERIC_COMPOSITE_LOW": 0.0011892250677581725,
+      "GENERIC_COMPOSITE_MED": 0.02314840422589745,
+      "GENERIC_SUPPRESSION_HIGH": 0.23090325792355773,
+      "GENERIC_SUPPRESSION_LOW": 0.0022678245478179103,
+      "GENERIC_SUPPRESSION_MED": 0.0015487582277780851,
+      "NO_JAM": 0.6969412025001382
+    },
+    "jammer_mean_return": 0.3577082726666666,
+    "mean_episode_length": 36.158,
+    "mean_resource_used": 0.551842,
+    "radar": "PR6",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.4978151446429559,
+      "ANTI_DECEPTION": 0.2458377122628464,
+      "ANTI_SUPPRESSION": 0.2563471430941977
+    },
+    "radar_mean_return": -0.3577082726666666,
+    "success_rate": 0.679
+  },
+  {
+    "jammer": "PJ8",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.040395341207349084,
+      "GENERIC_COMPOSITE_LOW": 0.0008612204724409449,
+      "GENERIC_COMPOSITE_MED": 0.02546751968503937,
+      "GENERIC_SUPPRESSION_HIGH": 0.29215879265091865,
+      "GENERIC_SUPPRESSION_LOW": 0.00213254593175853,
+      "GENERIC_SUPPRESSION_MED": 0.0012303149606299212,
+      "NO_JAM": 0.6377542650918635
+    },
+    "jammer_mean_return": 0.503426523,
+    "mean_episode_length": 24.384,
+    "mean_resource_used": 0.4417850000000001,
+    "radar": "PR7",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.2432742782152231,
+      "ANTI_DECEPTION": 0.500246062992126,
+      "ANTI_SUPPRESSION": 0.25647965879265094
+    },
+    "radar_mean_return": -0.503426523,
+    "success_rate": 0.801
+  },
+  {
+    "jammer": "PJ8",
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.03660501880131993,
+      "GENERIC_COMPOSITE_LOW": 0.0007290307727726191,
+      "GENERIC_COMPOSITE_MED": 0.024441715908218864,
+      "GENERIC_SUPPRESSION_HIGH": 0.2656741616146113,
+      "GENERIC_SUPPRESSION_LOW": 0.0021870923183178576,
+      "GENERIC_SUPPRESSION_MED": 0.001381321464200752,
+      "NO_JAM": 0.6689816591205586
+    },
+    "jammer_mean_return": 0.4742092313333333,
+    "mean_episode_length": 26.062,
+    "mean_resource_used": 0.43101300000000003,
+    "radar": "PR8",
+    "radar_action_frequencies": {
+      "ANTI_COMPOSITE": 0.17615685672626813,
+      "ANTI_DECEPTION": 0.40154247563502415,
+      "ANTI_SUPPRESSION": 0.3913360448162075,
+      "NORMAL": 0.03096462282250019
+    },
+    "radar_mean_return": -0.4742092313333333,
+    "success_rate": 0.777
+  }
+]
