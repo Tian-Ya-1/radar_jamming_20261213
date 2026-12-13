@@ -10,3 +10,4 @@ artifacts/
 reports/
 local_runs/debug/
 local_runs/standalone/
+.venv/

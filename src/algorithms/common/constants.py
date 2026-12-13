@@ -10,3 +10,6 @@ FROZEN_ENVIRONMENT_COMMIT = "b4c8a6c9b0356949b1563857410dff76c3b10e0d"
 
 # 论文第7章单雷达零和马尔可夫博弈所绑定的冻结环境标识
 SINGLE_RADAR_GAME_ENV_ID = "SingleRadarGameEnv:thesis_mdp:phase1-ae71c611"
+
+# 拓展研究：2v1 双干扰机协同对抗自适应雷达零和马尔可夫博弈环境标识
+DUAL_RADAR_GAME_ENV_ID = "DualRadarGameEnv:dual_jammer_mdp_v1:v0.1"

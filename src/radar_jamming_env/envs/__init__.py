@@ -4,6 +4,7 @@ from radar_jamming_env.envs.dual_jammer_env import (
     DualEnvState,
     DualJammerRadarEnv as BaseDualJammerRadarEnv,
 )
+from radar_jamming_env.envs.dual_radar_game_env import DualRadarGameEnv
 from radar_jamming_env.envs.reward_aligned_env import (
     RewardAlignedDualJammerRadarEnv,
     RewardAlignedRadarJammingEnv,
@@ -24,6 +25,7 @@ __all__ = [
     "BaseRadarJammingEnv",
     "DualEnvState",
     "DualJammerRadarEnv",
+    "DualRadarGameEnv",
     "EnvState",
     "RadarJammingEnv",
     "RewardAlignedDualJammerRadarEnv",

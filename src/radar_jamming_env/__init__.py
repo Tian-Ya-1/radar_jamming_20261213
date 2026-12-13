@@ -5,6 +5,7 @@ from gymnasium.envs.registration import register, registry
 from radar_jamming_env.envs import (
     DualEnvState,
     DualJammerRadarEnv,
+    DualRadarGameEnv,
     EnvState,
     RadarJammingEnv,
     SingleRadarGameEnv,
@@ -35,10 +36,17 @@ if "SingleRadarGame-v0" not in registry:
         entry_point="radar_jamming_env.envs:SingleRadarGameEnv",
     )
 
+if "DualRadarGame-v0" not in registry:
+    register(
+        id="DualRadarGame-v0",
+        entry_point="radar_jamming_env.envs:DualRadarGameEnv",
+    )
+
 __all__ = [
     "ActionSpec",
     "DualEnvState",
     "DualJammerRadarEnv",
+    "DualRadarGameEnv",
     "EnvState",
     "FlatObservationWrapper",
     "HybridActionWrapper",
