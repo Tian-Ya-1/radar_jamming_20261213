@@ -50,6 +50,7 @@ RUNNABLE_SCRIPTS = (
     "src/algorithms/game/psro_final_audit.py",
     "src/algorithms/game/dual_selfplay.py",
     "src/algorithms/game/dual_psro.py",
+    "src/algorithms/game/dual_psro_continuation.py",
     "src/algorithms/game/dual_psro_final_audit.py",
     "src/algorithms/plotting/result_plots.py",
     "src/algorithms/plotting/training_plots.py",

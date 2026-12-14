@@ -124,3 +124,54 @@ def test_dual_psro_and_final_closure_audit_smoke(tmp_path: Path) -> None:
     assert loaded["epsilon_total"] == pytest.approx(report["epsilon_total"])
     assert (audit_out / "checkpoints" / "J_PROBE_FINAL.pt").is_file()
     assert (audit_out / "checkpoints" / "R_PROBE_FINAL.pt").is_file()
+
+    # Phase-3.1 续训（晋升 J_PROBE_FINAL -> J_EXT1 + 续训 1 轮）+ 独立新鲜种子重审计
+    from algorithms.game.dual_psro_continuation import (
+        DUAL_CONTINUATION_ITERATION_SEEDS,
+        run_dual_psro_continuation,
+    )
+
+    cont_out = tmp_path / "dual_cont"
+    cont_manifest = run_dual_psro_continuation(
+        psro_root=psro_out,
+        audit_root=audit_out,
+        output_dir=cont_out,
+        device=torch.device("cpu"),
+        runtime=runtime,
+        iteration_seeds=DUAL_CONTINUATION_ITERATION_SEEDS[:1],
+        meta_game_seeds=range(2_100_200, 2_100_202),
+        full_report_seeds=range(2_100_600, 2_100_602),
+    )
+    assert cont_manifest["final_population"]["jammer"] == [
+        "J1",
+        "J2",
+        "J3",
+        "PJ1",
+        "J_EXT1",
+        "PJ9",
+    ]
+    assert cont_manifest["final_population"]["radar"] == [
+        "R0:NORMAL",
+        "R1",
+        "R2",
+        "R3",
+        "PR1",
+        "PR9",
+    ]
+    assert (cont_out / "promotion.json").is_file()
+    assert (cont_out / "cooperation_analysis.json").is_file()
+
+    cont_audit_out = tmp_path / "dual_cont_audit"
+    cont_report = run_dual_final_closure_audit(
+        frozen_root=cont_out,
+        output=cont_audit_out,
+        device=torch.device("cpu"),
+        runtime=runtime,
+        audit_seeds=range(
+            DUAL_GAME_FINAL_AUDIT_START, DUAL_GAME_FINAL_AUDIT_START + 2
+        ),
+        jammer_probe_seed=97999,
+        radar_probe_seed=98999,
+    )
+    assert (cont_audit_out / "final_closure_audit.json").is_file()
+    assert cont_report["epsilon_total"] >= 0.0

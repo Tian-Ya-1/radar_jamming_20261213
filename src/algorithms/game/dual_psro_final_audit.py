@@ -183,6 +183,8 @@ def run_dual_final_closure_audit(
     audit_seeds: Sequence[int] | range = range(
         DUAL_GAME_FINAL_AUDIT_START, DUAL_GAME_FINAL_AUDIT_STOP
     ),
+    jammer_probe_seed: int = JAMMER_PROBE_SEED,
+    radar_probe_seed: int = RADAR_PROBE_SEED,
 ) -> dict[str, object]:
     """执行 2v1 冻结种群的独立双边外部探针可利用度审计。"""
 
@@ -226,7 +228,7 @@ def run_dual_final_closure_audit(
     jammer_agent, jammer_path, jammer_metadata, _ = train_dual_br_against_meta(
         role="jammer",
         policy_id="J_PROBE_FINAL",
-        algorithm_seed=JAMMER_PROBE_SEED,
+        algorithm_seed=int(jammer_probe_seed),
         opponent_population=radar_population,
         opponent_strategy=radar_meta,
         checkpoint_path=checkpoint_dir / "J_PROBE_FINAL.pt",
@@ -236,7 +238,7 @@ def run_dual_final_closure_audit(
     radar_agent, radar_path, radar_metadata, _ = train_dual_br_against_meta(
         role="radar",
         policy_id="R_PROBE_FINAL",
-        algorithm_seed=RADAR_PROBE_SEED,
+        algorithm_seed=int(radar_probe_seed),
         opponent_population=jammer_population,
         opponent_strategy=jammer_meta,
         checkpoint_path=checkpoint_dir / "R_PROBE_FINAL.pt",
@@ -270,7 +272,7 @@ def run_dual_final_closure_audit(
         opponent_population=radar_population,
         opponent_strategy=radar_meta,
         episode_seeds=audit_seeds,
-        mixture_seed=JAMMER_PROBE_SEED + 910_000,
+        mixture_seed=int(jammer_probe_seed) + 910_000,
     )
     radar_eval = evaluate_dual_candidate_against_meta(
         role="radar",
@@ -278,7 +280,7 @@ def run_dual_final_closure_audit(
         opponent_population=jammer_population,
         opponent_strategy=jammer_meta,
         episode_seeds=audit_seeds,
-        mixture_seed=RADAR_PROBE_SEED + 910_000,
+        mixture_seed=int(radar_probe_seed) + 910_000,
     )
 
     epsilon_j = max(0.0, jammer_eval.jammer_mean_return - float(solution.value))
@@ -340,6 +342,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--frozen-root", type=Path, default=FROZEN_ROOT)
     parser.add_argument("--output", type=Path, default=OUTPUT_DIR)
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--jammer-probe-seed", type=int, default=JAMMER_PROBE_SEED)
+    parser.add_argument("--radar-probe-seed", type=int, default=RADAR_PROBE_SEED)
     args = parser.parse_args(effective_argv)
 
     device = torch.device(args.device)
@@ -360,6 +364,8 @@ def main(argv: list[str] | None = None) -> None:
             audit_seeds=range(
                 DUAL_GAME_FINAL_AUDIT_START, DUAL_GAME_FINAL_AUDIT_START + 2
             ),
+            jammer_probe_seed=args.jammer_probe_seed,
+            radar_probe_seed=args.radar_probe_seed,
         )
         print(
             "[DUAL-FINAL-CLOSURE] smoke "
@@ -372,6 +378,8 @@ def main(argv: list[str] | None = None) -> None:
         frozen_root=args.frozen_root,
         output=args.output,
         device=device,
+        jammer_probe_seed=args.jammer_probe_seed,
+        radar_probe_seed=args.radar_probe_seed,
     )
     print(
         "[DUAL-FINAL-CLOSURE] "

@@ -1,0 +1,523 @@
+"""拓展研究：2v1 MAPPO-PSRO Phase-3.1 有界续训模块（晋升强探针 + 2 轮 50k 步扩充）。
+
+不改动博弈环境或 MAPPO/PPO 核心：
+1. 加载冻结的 8 轮 2v1 PSRO 产物（``J1..J3, PJ1..PJ8`` 与 ``R0:NORMAL, R1..R3, PR1..PR8``），
+   精确导入历史 11×12 经验支付矩阵；
+2. 将最终闭合审计中发现的强干扰机团队探针 ``J_PROBE_FINAL`` 字节无损晋升为正式成员
+   ``J_EXT1`` 并补全其对现有雷达种群的支付行；
+3. 以每轮 ``50,000`` 步预算（确保双机 CTDE MAPPO 充分收敛至异构零重叠协同）续训 2 轮
+   PSRO（第 9、10 轮：``PJ9/PR9``、``PJ10/PR10``），导出可供 ``dual_psro_final_audit.py``
+   直接审计的冻结目录。
+
+VS Code 直接运行（无参数 -> CPU 快速 smoke 调试）：
+    python src/algorithms/game/dual_psro_continuation.py
+正式运行：
+    python src/algorithms/game/dual_psro_continuation.py --canonical --device cuda
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import shutil
+import sys
+from dataclasses import asdict
+from pathlib import Path
+from typing import Mapping, Sequence
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+import numpy as np
+import torch
+
+from algorithms.agents.dual_mappo import DualMAPPOAgent
+from algorithms.agents.ppo import PPOAgent
+from algorithms.agents.zero_sum_game import solve_zero_sum_game
+from algorithms.common.cli import resolve_cli_argv, validate_run_mode
+from algorithms.common.paths import DEFAULT_DEBUG_ROOT
+from algorithms.common.reporting import canonical_digest, file_sha256, write_json
+from algorithms.game.dual_psro import (
+    DUAL_FULL_GAME_VAL_START,
+    DUAL_FULL_GAME_VAL_STOP,
+    DUAL_META_GAME_START,
+    DUAL_META_GAME_STOP,
+    DualEmpiricalGame,
+    dual_payoff_snapshot,
+    dual_population_crossplay,
+    evaluate_dual_meta_mixture,
+    train_dual_br_against_meta,
+)
+from algorithms.game.dual_psro_final_audit import _load_dual_population
+from algorithms.game.dual_selfplay import (
+    ENVIRONMENT_ID,
+    SCENARIO_NAME,
+    DualSelfPlayRuntime,
+    FrozenDualMAPPOPolicy,
+    FrozenDualRadarPPOPolicy,
+    dual_summary_dict,
+    frozen_dual_policy_from_checkpoint,
+    write_dual_crossplay_csv,
+)
+from algorithms.game.population import (
+    PolicyPopulation,
+    PolicyPopulationView,
+    solution_record,
+    strategy_from_solution,
+)
+
+# ==================== 直接运行配置（VS Code 点击 ▶️ 时生效） ====================
+# 命令行显式传参时，以下默认值会被命令行参数覆盖。
+RUN_MODE = "smoke"  # "smoke"（快速调试）| "formal"（正式 2v1 Phase-3.1 续训）
+DEVICE = "cpu"      # "cpu" | "cuda"
+# ==============================================================================
+
+PROTOCOL_ID = "dual_radar_mappo_psro_continuation_v0.1"
+CONTINUATION_TOTAL_STEPS = 50_000
+PROMOTED_JAMMER_ID = "J_EXT1"
+PROMOTED_SOURCE_ID = "J_PROBE_FINAL"
+
+# 预冻结的 2 轮续训编号与种子：(轮次, 干扰机团队 MAPPO BR 种子, 雷达 PPO BR 种子)
+DUAL_CONTINUATION_ITERATION_SEEDS: tuple[tuple[int, int, int], ...] = (
+    (9, 93109, 94109),
+    (10, 93110, 94110),
+)
+
+
+def _default_cli_args() -> tuple[str, ...]:
+    mode = validate_run_mode(RUN_MODE, script_name="dual_psro_continuation.py")
+    if mode == "smoke":
+        return (
+            "--smoke",
+            "--device",
+            DEVICE,
+            "--psro-root",
+            str(DEFAULT_DEBUG_ROOT / "dual_psro"),
+            "--audit-root",
+            str(DEFAULT_DEBUG_ROOT / "dual_psro_final_audit"),
+            "--output",
+            str(DEFAULT_DEBUG_ROOT / "dual_psro_continuation"),
+        )
+    return (
+        "--canonical",
+        "--device",
+        DEVICE,
+        "--psro-root",
+        "local_runs/formal/dual_radar_game/phase3_source/psro",
+        "--audit-root",
+        "local_runs/formal/dual_radar_game/final_closure_audit",
+        "--output",
+        "local_runs/formal/dual_radar_game/continuation",
+    )
+
+
+def import_dual_empirical_game(
+    payoff_record: Mapping[str, object],
+    jammer_population: PolicyPopulation,
+    radar_population: PolicyPopulation,
+) -> tuple[DualEmpiricalGame, str]:
+    """无损导入冻结的历史经验支付矩阵，严格校验行列顺序、形状与有限性。"""
+
+    jammer_ids = tuple(str(v) for v in payoff_record.get("jammer_ids", ()))  # type: ignore[union-attr]
+    radar_ids = tuple(str(v) for v in payoff_record.get("radar_ids", ()))  # type: ignore[union-attr]
+    if jammer_ids != jammer_population.ids:
+        raise ValueError("historical jammer payoff order does not match population")
+    if radar_ids != radar_population.ids:
+        raise ValueError("historical radar payoff order does not match population")
+
+    matrix = np.asarray(payoff_record.get("matrix"), dtype=np.float64)
+    expected_shape = (len(jammer_population), len(radar_population))
+    if matrix.shape != expected_shape:
+        raise ValueError("historical payoff matrix shape mismatch")
+    if not np.all(np.isfinite(matrix)):
+        raise ValueError("historical payoff matrix contains non-finite values")
+
+    game = DualEmpiricalGame()
+    for i, jammer_id in enumerate(jammer_population.ids):
+        for j, radar_id in enumerate(radar_population.ids):
+            game.set_payoff(jammer_id, radar_id, float(matrix[i, j]))
+    return game, canonical_digest(dict(payoff_record))
+
+
+def _promote_jammer_probe(
+    *,
+    audit_root: Path,
+    source_solution_record: dict[str, object],
+    jammer_population: PolicyPopulation,
+    radar_population: PolicyPopulation,
+    checkpoints: dict[str, str],
+    game: DualEmpiricalGame,
+    inherited_matrix: np.ndarray,
+    checkpoint_dir: Path,
+    output: Path,
+    meta_game_seeds: Sequence[int] | range,
+    device: torch.device,
+) -> dict[str, object]:
+    """将冻结审计产出的强干扰机探针 ``J_PROBE_FINAL`` 无损晋升为正式成员 ``J_EXT1``。"""
+
+    source_probe_path = audit_root / "checkpoints" / f"{PROMOTED_SOURCE_ID}.pt"
+    if not source_probe_path.is_file():
+        raise FileNotFoundError(source_probe_path)
+
+    source_sha = file_sha256(source_probe_path)
+    source_probe = frozen_dual_policy_from_checkpoint(
+        source_probe_path, policy_id=PROMOTED_SOURCE_ID, role="jammer", device=device
+    )
+    promoted_path = checkpoint_dir / f"{PROMOTED_JAMMER_ID}.pt"
+    shutil.copyfile(source_probe_path, promoted_path)
+    promoted_sha = file_sha256(promoted_path)
+    if promoted_sha != source_sha:
+        raise RuntimeError("promoted J_EXT1 checkpoint bytes differ from source")
+
+    promoted = frozen_dual_policy_from_checkpoint(
+        promoted_path, policy_id=PROMOTED_JAMMER_ID, role="jammer", device=device
+    )
+    if promoted.checksum() != source_probe.checksum():
+        raise RuntimeError("promoted J_EXT1 model checksum differs from source")
+
+    jammer_population.add(promoted)  # type: ignore[arg-type]
+    checkpoints[PROMOTED_JAMMER_ID] = str(promoted_path)
+
+    new_cells = game.complete(jammer_population, radar_population, meta_game_seeds)
+    if new_cells != len(radar_population):
+        raise RuntimeError("promotion should evaluate only the new J_EXT1 row")
+    if not np.array_equal(
+        inherited_matrix,
+        game.matrix(jammer_population, radar_population)[:-1, :],
+    ):
+        raise RuntimeError("historical 2v1 payoff cells changed during promotion")
+
+    post_solution = solve_zero_sum_game(
+        game.matrix(jammer_population, radar_population)
+    )
+    promotion_record = {
+        "source_policy_id": PROMOTED_SOURCE_ID,
+        "promoted_policy_id": PROMOTED_JAMMER_ID,
+        "source_checkpoint": str(source_probe_path),
+        "promoted_checkpoint": str(promoted_path),
+        "source_checkpoint_sha256": source_sha,
+        "promoted_checkpoint_sha256": promoted_sha,
+        "model_checksum": promoted.checksum(),
+        "new_payoff_cells": int(new_cells),
+        "historical_payoff_unchanged": True,
+        "pre_promotion_solution": source_solution_record,
+        "post_promotion_solution": solution_record(
+            post_solution, jammer_population, radar_population
+        ),
+        "post_promotion_payoff": dual_payoff_snapshot(
+            game, jammer_population, radar_population
+        ),
+    }
+    write_json(output / "promotion.json", promotion_record, sort_keys=True)
+    return promotion_record
+
+
+def run_dual_psro_continuation(
+    *,
+    psro_root: str | Path,
+    audit_root: str | Path,
+    output_dir: str | Path,
+    device: torch.device,
+    runtime: DualSelfPlayRuntime | None = None,
+    iteration_seeds: Sequence[tuple[int, int, int]] = DUAL_CONTINUATION_ITERATION_SEEDS,
+    meta_game_seeds: Sequence[int] | range = range(
+        DUAL_META_GAME_START, DUAL_META_GAME_STOP
+    ),
+    full_report_seeds: Sequence[int] | range = range(
+        DUAL_FULL_GAME_VAL_START, DUAL_FULL_GAME_VAL_STOP
+    ),
+) -> dict[str, object]:
+    """执行 2v1 MAPPO-PSRO Phase-3.1 有界续训，导出更新后的冻结种群与协作统计。"""
+
+    runtime = runtime or DualSelfPlayRuntime(total_steps=CONTINUATION_TOTAL_STEPS)
+    psro_path = Path(psro_root).resolve()
+    audit_path = Path(audit_root).resolve()
+    output = Path(output_dir).resolve()
+    checkpoint_dir = output / "checkpoints"
+    checkpoint_dir.mkdir(parents=True, exist_ok=True)
+
+    source_manifest = json.loads(
+        (psro_path / "manifest.json").read_text(encoding="utf-8")
+    )
+    jammer_population, radar_population = _load_dual_population(
+        psro_path, source_manifest, device=device
+    )
+
+    # 复制继承的检查点路径映射，确保 continuation 目录可被 dual_psro_final_audit.py 独立加载
+    checkpoints: dict[str, str] = {}
+    source_ckpt_map = {
+        str(k): str(v) for k, v in dict(source_manifest.get("checkpoints", {})).items()
+    }
+    for policy_id in tuple(jammer_population.ids) + tuple(radar_population.ids):
+        if policy_id == "R0:NORMAL":
+            continue
+        if policy_id in source_ckpt_map and Path(source_ckpt_map[policy_id]).is_file():
+            checkpoints[policy_id] = source_ckpt_map[policy_id]
+        else:
+            candidate = psro_path / "checkpoints" / f"{policy_id}.pt"
+            if candidate.is_file():
+                checkpoints[policy_id] = str(candidate)
+            else:
+                phase2_cand = psro_path.parent / "phase2_source" / "checkpoints" / f"{policy_id}.pt"
+                if phase2_cand.is_file():
+                    checkpoints[policy_id] = str(phase2_cand)
+
+    game, payoff_digest = import_dual_empirical_game(
+        dict(source_manifest["final_payoff"]), jammer_population, radar_population
+    )
+    inherited_matrix = game.matrix(jammer_population, radar_population).copy()
+
+    promotion_record = _promote_jammer_probe(
+        audit_root=audit_path,
+        source_solution_record=dict(source_manifest["final_solution"]),
+        jammer_population=jammer_population,
+        radar_population=radar_population,
+        checkpoints=checkpoints,
+        game=game,
+        inherited_matrix=inherited_matrix,
+        checkpoint_dir=checkpoint_dir,
+        output=output,
+        meta_game_seeds=meta_game_seeds,
+        device=device,
+    )
+
+    iteration_records: list[dict[str, object]] = []
+    for iteration_index, jammer_seed, radar_seed in iteration_seeds:
+        pre_solution = solve_zero_sum_game(
+            game.matrix(jammer_population, radar_population)
+        )
+        jammer_meta = strategy_from_solution(
+            jammer_population, pre_solution.row_strategy
+        )
+        radar_meta = strategy_from_solution(
+            radar_population, pre_solution.column_strategy
+        )
+        common_pre_digest = hashlib.sha256(
+            (jammer_meta.digest() + radar_meta.digest()).encode("ascii")
+        ).hexdigest()
+
+        jammer_id = f"PJ{iteration_index}"
+        radar_id = f"PR{iteration_index}"
+        jammer_agent, jammer_path, jammer_metadata, _ = train_dual_br_against_meta(
+            role="jammer",
+            policy_id=jammer_id,
+            algorithm_seed=int(jammer_seed),
+            opponent_population=radar_population,
+            opponent_strategy=radar_meta,
+            checkpoint_path=checkpoint_dir / f"{jammer_id}.pt",
+            device=device,
+            runtime=runtime,
+        )
+        radar_agent, radar_path, radar_metadata, _ = train_dual_br_against_meta(
+            role="radar",
+            policy_id=radar_id,
+            algorithm_seed=int(radar_seed),
+            opponent_population=jammer_population,
+            opponent_strategy=jammer_meta,
+            checkpoint_path=checkpoint_dir / f"{radar_id}.pt",
+            device=device,
+            runtime=runtime,
+        )
+        assert isinstance(jammer_agent, DualMAPPOAgent)
+        assert isinstance(radar_agent, PPOAgent)
+        jammer_metadata["pre_expansion_solution_digest"] = common_pre_digest
+        radar_metadata["pre_expansion_solution_digest"] = common_pre_digest
+
+        jammer_population.add(
+            FrozenDualMAPPOPolicy(  # type: ignore[arg-type]
+                jammer_id,
+                jammer_agent,
+                resource_capacity=runtime.resource_capacity,
+            )
+        )
+        radar_population.add(
+            FrozenDualRadarPPOPolicy(  # type: ignore[arg-type]
+                radar_id,
+                radar_agent,
+                resource_capacity=runtime.resource_capacity,
+            )
+        )
+        checkpoints[jammer_id] = str(jammer_path)
+        checkpoints[radar_id] = str(radar_path)
+
+        new_cells = game.complete(
+            jammer_population, radar_population, meta_game_seeds
+        )
+        post_solution = solve_zero_sum_game(
+            game.matrix(jammer_population, radar_population)
+        )
+        record = {
+            "iteration": int(iteration_index),
+            "jammer_policy": jammer_id,
+            "radar_policy": radar_id,
+            "jammer_seed": int(jammer_seed),
+            "radar_seed": int(radar_seed),
+            "pre_expansion_solution_digest": common_pre_digest,
+            "pre_solution": solution_record(
+                pre_solution,
+                PolicyPopulationView(jammer_population, exclude_last=1),
+                PolicyPopulationView(radar_population, exclude_last=1),
+            ),
+            "jammer_br_metadata": jammer_metadata,
+            "radar_br_metadata": radar_metadata,
+            "new_payoff_cells": int(new_cells),
+            "post_solution": solution_record(
+                post_solution, jammer_population, radar_population
+            ),
+            "post_payoff": dual_payoff_snapshot(
+                game, jammer_population, radar_population
+            ),
+        }
+        iteration_records.append(record)
+        write_json(
+            output / f"iteration_{iteration_index}.json", record, sort_keys=True
+        )
+
+    final_solution = solve_zero_sum_game(
+        game.matrix(jammer_population, radar_population)
+    )
+    final_jammer_meta = strategy_from_solution(
+        jammer_population, final_solution.row_strategy
+    )
+    final_radar_meta = strategy_from_solution(
+        radar_population, final_solution.column_strategy
+    )
+
+    full_crossplay = dual_population_crossplay(
+        jammer_population=jammer_population,
+        radar_population=radar_population,
+        episode_seeds=full_report_seeds,
+    )
+    full_meta_summary = evaluate_dual_meta_mixture(
+        jammer_population=jammer_population,
+        jammer_strategy=final_jammer_meta,
+        radar_population=radar_population,
+        radar_strategy=final_radar_meta,
+        episode_seeds=full_report_seeds,
+    )
+    cooperation_analysis = {
+        "restricted_game_value": float(final_solution.value),
+        "jammer_support_size": int(final_solution.row_support_size),
+        "radar_support_size": int(final_solution.column_support_size),
+        "jammer_meta": final_jammer_meta.as_dict(),
+        "radar_meta": final_radar_meta.as_dict(),
+        "nash_mixture_summary": dual_summary_dict(full_meta_summary),
+    }
+
+    manifest = {
+        "protocol_id": PROTOCOL_ID,
+        "environment_id": ENVIRONMENT_ID,
+        "scenario": SCENARIO_NAME,
+        "psro_source_root": str(psro_path),
+        "audit_source_root": str(audit_path),
+        "inherited_payoff_digest": payoff_digest,
+        "runtime": asdict(runtime),
+        "promotion": promotion_record,
+        "final_population": {
+            "jammer": list(jammer_population.ids),
+            "radar": list(radar_population.ids),
+        },
+        "checkpoints": checkpoints,
+        "iterations": iteration_records,
+        "final_solution": solution_record(
+            final_solution, jammer_population, radar_population
+        ),
+        "final_payoff": dual_payoff_snapshot(
+            game, jammer_population, radar_population
+        ),
+        "cooperation_analysis": cooperation_analysis,
+        "full_game_val_meta_summary": dual_summary_dict(full_meta_summary),
+        "full_game_val_crossplay": full_crossplay,
+    }
+    write_json(output / "manifest.json", manifest, sort_keys=True)
+    write_json(
+        output / "cooperation_analysis.json", cooperation_analysis, sort_keys=True
+    )
+    write_json(output / "final_nash.json", manifest["final_solution"], sort_keys=True)
+    write_dual_crossplay_csv(
+        output / "full_game_val_crossplay.csv", full_crossplay
+    )
+    return manifest
+
+
+def main(argv: list[str] | None = None) -> None:
+    """命令行与 VS Code 直接运行入口。"""
+
+    effective_argv = resolve_cli_argv(
+        argv,
+        default_args=_default_cli_args(),
+        script_name="dual_psro_continuation.py",
+        mode=RUN_MODE,
+    )
+    parser = argparse.ArgumentParser(
+        description="2v1 MAPPO-PSRO Phase-3.1 晋升强探针并有界续训运行器。"
+    )
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--smoke", action="store_true")
+    mode.add_argument("--canonical", action="store_true")
+    parser.add_argument(
+        "--psro-root",
+        type=Path,
+        default=Path("local_runs/formal/dual_radar_game/phase3_source/psro"),
+    )
+    parser.add_argument(
+        "--audit-root",
+        type=Path,
+        default=Path("local_runs/formal/dual_radar_game/final_closure_audit"),
+    )
+    parser.add_argument("--output", type=Path, default=None)
+    parser.add_argument("--device", default="cpu")
+    args = parser.parse_args(effective_argv)
+
+    if args.output is None:
+        args.output = (
+            DEFAULT_DEBUG_ROOT / "dual_psro_continuation"
+            if args.smoke
+            else Path("local_runs/formal/dual_radar_game/continuation")
+        )
+    args.output.mkdir(parents=True, exist_ok=True)
+    device = torch.device(args.device)
+
+    if args.smoke:
+        runtime = DualSelfPlayRuntime(
+            total_steps=64,
+            rollout_steps=32,
+            evaluation_interval=64,
+            validation_episodes=2,
+            update_epochs=1,
+            minibatch_size=16,
+        )
+        manifest = run_dual_psro_continuation(
+            psro_root=args.psro_root,
+            audit_root=args.audit_root,
+            output_dir=args.output,
+            device=device,
+            runtime=runtime,
+            iteration_seeds=DUAL_CONTINUATION_ITERATION_SEEDS[:1],
+            meta_game_seeds=range(2_100_200, 2_100_202),
+            full_report_seeds=range(2_100_600, 2_100_602),
+        )
+        print(
+            "[DUAL-PSRO-CONT] smoke complete "
+            f"value={float(manifest['final_solution']['value']):.6f}",
+            flush=True,
+        )
+        return
+
+    manifest = run_dual_psro_continuation(
+        psro_root=args.psro_root,
+        audit_root=args.audit_root,
+        output_dir=args.output,
+        device=device,
+    )
+    print(
+        "[DUAL-PSRO-CONT] complete "
+        f"value={float(manifest['final_solution']['value']):.6f} "
+        f"hetero_rate={float(manifest['cooperation_analysis']['nash_mixture_summary']['heterogeneous_active_rate']):.4f}",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    main()
