@@ -175,3 +175,26 @@ def test_dual_psro_and_final_closure_audit_smoke(tmp_path: Path) -> None:
     )
     assert (cont_audit_out / "final_closure_audit.json").is_file()
     assert cont_report["epsilon_total"] >= 0.0
+
+    # Phase-3.2 接续续训（晋升 cont_audit 的 J_PROBE_FINAL -> J_EXT2 + 重估支付矩阵 + 第 11 轮）
+    from algorithms.game.dual_psro_continuation import (
+        DUAL_PHASE32_ITERATION_SEEDS,
+        PHASE32_PROMOTED_JAMMER_ID,
+    )
+
+    cont2_out = tmp_path / "dual_cont_v2"
+    cont2_manifest = run_dual_psro_continuation(
+        psro_root=cont_out,
+        audit_root=cont_audit_out,
+        output_dir=cont2_out,
+        device=torch.device("cpu"),
+        runtime=runtime,
+        iteration_seeds=DUAL_PHASE32_ITERATION_SEEDS[:1],
+        meta_game_seeds=range(2_100_200, 2_100_204),
+        full_report_seeds=range(2_100_600, 2_100_602),
+        promoted_policy_id=PHASE32_PROMOTED_JAMMER_ID,
+        recompute_payoff=True,
+    )
+    assert cont2_manifest["recomputed_payoff"] is True
+    assert cont2_manifest["final_population"]["jammer"][-2:] == ["J_EXT2", "PJ11"]
+    assert cont2_manifest["final_population"]["radar"][-1] == "PR11"

@@ -127,6 +127,8 @@ def _resolve_checkpoint_path(
         frozen_root / "checkpoints" / f"{policy_id}.pt",
         frozen_root / "phase2_source" / "checkpoints" / f"{policy_id}.pt",
         frozen_root.parent / "phase2_source" / "checkpoints" / f"{policy_id}.pt",
+        frozen_root.parent / "phase3_source" / "psro" / "checkpoints" / f"{policy_id}.pt",
+        frozen_root.parent / "phase3_source" / "phase2_source" / "checkpoints" / f"{policy_id}.pt",
         frozen_root / "smoke_phase2_checkpoints" / f"{policy_id}.pt",
     )
     for path in candidates:
