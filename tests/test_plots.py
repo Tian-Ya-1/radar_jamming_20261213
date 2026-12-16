@@ -43,9 +43,13 @@ def test_generate_all_plots_from_committed_formal_results() -> None:
 
 
 def test_generate_dual_game_plots_from_committed_formal_results() -> None:
+    import pytest
+
     from algorithms.plotting.dual_game_plots import generate_all as generate_dual_all
 
     input_root = ROOT / "local_runs" / "formal"
+    if not (input_root / "dual_radar_game").is_dir():
+        pytest.skip("local_runs/formal/dual_radar_game not present")
     with tempfile.TemporaryDirectory(prefix="dual-plots-test-", dir=ROOT) as temp_dir:
         output_dir = Path(temp_dir)
         generate_dual_all(input_root=input_root, output_dir=output_dir, dpi=72)
