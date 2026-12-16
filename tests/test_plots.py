@@ -40,3 +40,25 @@ def test_generate_all_plots_from_committed_formal_results() -> None:
             assert not (output_dir / f"{stem}.pdf").exists()
 
         assert (output_dir / "figures_manifest.json").is_file()
+
+
+def test_generate_dual_game_plots_from_committed_formal_results() -> None:
+    from algorithms.plotting.dual_game_plots import generate_all as generate_dual_all
+
+    input_root = ROOT / "local_runs" / "formal"
+    with tempfile.TemporaryDirectory(prefix="dual-plots-test-", dir=ROOT) as temp_dir:
+        output_dir = Path(temp_dir)
+        generate_dual_all(input_root=input_root, output_dir=output_dir, dpi=72)
+
+        expected_stems = {
+            "dual_selfplay_crossplay_heatmap",
+            "dual_psro_restricted_game_value",
+            "dual_psro_final_crossplay_heatmap",
+            "dual_psro_closure_progression",
+            "dual_cooperation_pattern_analysis",
+            "dual_vs_single_game_comparison",
+        }
+        for stem in expected_stems:
+            assert (output_dir / f"{stem}.png").is_file()
+
+        assert (output_dir / "dual_figures_manifest.json").is_file()

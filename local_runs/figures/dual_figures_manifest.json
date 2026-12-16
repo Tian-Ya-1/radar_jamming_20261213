@@ -1,0 +1,43 @@
+{
+  "generated_files": [
+    "/home/antigravity/Tian-Ya-1/radar_jamming_20261213/local_runs/figures/dual_selfplay_crossplay_heatmap.png",
+    "/home/antigravity/Tian-Ya-1/radar_jamming_20261213/local_runs/figures/dual_psro_restricted_game_value.png",
+    "/home/antigravity/Tian-Ya-1/radar_jamming_20261213/local_runs/figures/dual_psro_final_crossplay_heatmap.png",
+    "/home/antigravity/Tian-Ya-1/radar_jamming_20261213/local_runs/figures/dual_psro_closure_progression.png",
+    "/home/antigravity/Tian-Ya-1/radar_jamming_20261213/local_runs/figures/dual_cooperation_pattern_analysis.png",
+    "/home/antigravity/Tian-Ya-1/radar_jamming_20261213/local_runs/figures/dual_vs_single_game_comparison.png"
+  ],
+  "generator": "algorithms.plotting.dual_game_plots",
+  "input_root": "/home/antigravity/Tian-Ya-1/radar_jamming_20261213/local_runs/formal",
+  "output_dir": "/home/antigravity/Tian-Ya-1/radar_jamming_20261213/local_runs/figures",
+  "source_files": {
+    "/home/antigravity/Tian-Ya-1/radar_jamming_20261213/local_runs/formal/dual_radar_game/continuation_closure_audit/final_closure_audit.json": {
+      "sha256": "6bbc834b27e4735869c4ba29346e81246fab3f70bf00b12544456a7f512f8707",
+      "size_bytes": 10391
+    },
+    "/home/antigravity/Tian-Ya-1/radar_jamming_20261213/local_runs/formal/dual_radar_game/continuation_v2/full_game_val_crossplay.csv": {
+      "sha256": "e0a2d73421952a35c59df106f3dbf5d10dce1c5c6b8651b7aa3e1544a95a1225",
+      "size_bytes": 386966
+    },
+    "/home/antigravity/Tian-Ya-1/radar_jamming_20261213/local_runs/formal/dual_radar_game/continuation_v2_closure_audit/final_closure_audit.json": {
+      "sha256": "6af15c504160ca4177fbc0b4c81f7a7f7e25d4d986450c12ceb2faaedb7c5eba",
+      "size_bytes": 11292
+    },
+    "/home/antigravity/Tian-Ya-1/radar_jamming_20261213/local_runs/formal/dual_radar_game/final_closure_audit/final_closure_audit.json": {
+      "sha256": "8b2744e3b9aaaafc92f3bd101d96e0d8bb03a3d4e8f503444cf4d77ce3800603",
+      "size_bytes": 9746
+    },
+    "/home/antigravity/Tian-Ya-1/radar_jamming_20261213/local_runs/formal/dual_radar_game/phase3_source/phase2_source/game_val_crossplay.csv": {
+      "sha256": "6221ed7c9c2d8337f605dc8a974f3deb8f7eaab1ecf8e90259a364317872faa4",
+      "size_bytes": 15437
+    },
+    "/home/antigravity/Tian-Ya-1/radar_jamming_20261213/local_runs/formal/dual_radar_game/phase3_source/psro/iteration_1.json": {
+      "sha256": "bdeb619c3957c4bc3d16bfefa372f5fa9573e5c9d63f9f4d01aeaafda0f718da",
+      "size_bytes": 4505
+    },
+    "/home/antigravity/Tian-Ya-1/radar_jamming_20261213/local_runs/formal/single_radar_game/final_closure_audit/final_closure_audit.json": {
+      "sha256": "5049bdd1fb1013ae8cea21c71ebc9dafb8886e58f47b76356526b06be3a820ac",
+      "size_bytes": 7859
+    }
+  }
+}
