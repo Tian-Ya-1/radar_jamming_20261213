@@ -45,8 +45,8 @@ from algorithms.agents.ppo import (
     load_ppo_config,
 )
 from algorithms.common.budgets import (
-    GAME_SELFPLAY_EVALUATION_INTERVAL,
-    GAME_SELFPLAY_TOTAL_STEPS,
+    DUAL_GAME_EVALUATION_INTERVAL,
+    DUAL_GAME_TOTAL_STEPS,
 )
 from algorithms.common.callbacks import (
     ValidationEvent,
@@ -119,7 +119,7 @@ def _default_cli_args() -> tuple[str, ...]:
         "--device",
         DEVICE,
         "--output",
-        "local_runs/formal/dual_radar_game/phase3_source/phase2_source",
+        "local_runs/formal/dual_radar_game/dual_selfplay",
     )
 
 
@@ -127,9 +127,9 @@ def _default_cli_args() -> tuple[str, ...]:
 class DualSelfPlayRuntime:
     """2v1 博弈阶段单次近似最优响应（MAPPO/PPO）训练的步数与验证预算配置。"""
 
-    total_steps: int = GAME_SELFPLAY_TOTAL_STEPS
+    total_steps: int = DUAL_GAME_TOTAL_STEPS
     rollout_steps: int = 1_024
-    evaluation_interval: int = GAME_SELFPLAY_EVALUATION_INTERVAL
+    evaluation_interval: int = DUAL_GAME_EVALUATION_INTERVAL
     validation_episodes: int = 200
     update_epochs: int = 10
     minibatch_size: int = 256
@@ -1094,7 +1094,7 @@ def main(argv: Iterable[str] | None = None) -> None:
         args.output = (
             DEFAULT_DEBUG_ROOT / "dual_selfplay"
             if args.smoke
-            else Path("local_runs/formal/dual_radar_game/phase3_source/phase2_source")
+            else Path("local_runs/formal/dual_radar_game/dual_selfplay")
         )
     args.output.mkdir(parents=True, exist_ok=True)
     device = torch.device(args.device)

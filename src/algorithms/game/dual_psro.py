@@ -49,6 +49,7 @@ from algorithms.agents.ppo import (
     compute_gae as compute_single_gae,
 )
 from algorithms.agents.zero_sum_game import solve_zero_sum_game
+from algorithms.common.budgets import DUAL_GAME_META_EPISODES
 from algorithms.common.callbacks import (
     ValidationEvent,
     interval_log_means,
@@ -111,7 +112,7 @@ PROTOCOL_ID = "dual_radar_mappo_psro_v0.1"
 
 DUAL_CHECKPOINT_VAL_START = 2_100_000
 DUAL_META_GAME_START = 2_100_200
-DUAL_META_GAME_STOP = 2_100_400
+DUAL_META_GAME_STOP = DUAL_META_GAME_START + DUAL_GAME_META_EPISODES  # 400 回合（2_100_200..2_100_600）
 DUAL_PROBE_AUDIT_START = 2_111_000
 DUAL_PROBE_AUDIT_STOP = 2_111_200
 DUAL_FULL_GAME_VAL_START = 2_111_200
@@ -149,9 +150,9 @@ def _default_cli_args() -> tuple[str, ...]:
         "--device",
         DEVICE,
         "--initial-checkpoint-dir",
-        "local_runs/formal/dual_radar_game/phase3_source/phase2_source/checkpoints",
+        "local_runs/formal/dual_radar_game/dual_selfplay/checkpoints",
         "--output",
-        "local_runs/formal/dual_radar_game/phase3_source/psro",
+        "local_runs/formal/dual_radar_game/dual_psro",
     )
 
 
@@ -1155,6 +1156,7 @@ def run_dual_psro(
         "environment_id": ENVIRONMENT_ID,
         "scenario": SCENARIO_NAME,
         "phase2_source_checkpoint_dir": str(Path(initial_checkpoint_dir)),
+        "meta_game_episode_count": len(list(meta_game_seeds)),
         "runtime": asdict(runtime),
         "initial_population": initial_population_ids,
         "final_population": {
@@ -1269,7 +1271,7 @@ def main(argv: list[str] | None = None) -> None:
         args.output = (
             DEFAULT_DEBUG_ROOT / "dual_psro"
             if args.smoke
-            else Path("local_runs/formal/dual_radar_game/phase3_source/psro")
+            else Path("local_runs/formal/dual_radar_game/dual_psro")
         )
     args.output.mkdir(parents=True, exist_ok=True)
     device = torch.device(args.device)
@@ -1318,7 +1320,9 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     if args.initial_checkpoint_dir is None:
-        parser.error("--canonical requires --initial-checkpoint-dir")
+        args.initial_checkpoint_dir = Path(
+            "local_runs/formal/dual_radar_game/dual_selfplay/checkpoints"
+        )
     print(
         f"[DUAL-PSRO] start iterations={len(DUAL_PSRO_ITERATION_SEEDS)} device={device}",
         flush=True,

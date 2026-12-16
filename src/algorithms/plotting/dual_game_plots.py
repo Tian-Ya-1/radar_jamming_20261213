@@ -189,24 +189,38 @@ def _plot_psro_trajectory(
     fig, (ax_val, ax_eps) = plt.subplots(1, 2, figsize=(12.2, 4.7))
     tick_labels = ["0\n(Init)" if item == 0 else str(item) for item in iterations]
 
-    # 左图：(a) 受限博弈纳什值演化（含 Phase-3.1 与 Phase-3.2 分界）
+    # 左图：(a) 受限博弈纳什值演化（含可选续训分界）
     ax_val.plot(iterations, values, marker="o", linewidth=2.0, color="tab:blue")
-    if max(iterations) >= 9:
+    def _stage_tag(stage_dir: Path, promoted_label: str) -> str:
+        manifest_path = stage_dir / "manifest.json"
+        if not manifest_path.is_file():
+            return promoted_label
+        manifest = read_plot_json(manifest_path)
+        steps = int(dict(manifest.get("runtime", {})).get("total_steps", 0))
+        eps = int(manifest.get("meta_game_episode_count", 0))
+        step_text = f"{steps // 1000}k" if steps >= 1000 else str(steps)
+        if eps >= 1000:
+            return f"{promoted_label}\n({step_text}, {eps // 1000}k-ep)"
+        if eps > 0:
+            return f"{promoted_label}\n({step_text}, {eps}-ep)"
+        return f"{promoted_label}\n({step_text})"
+
+    if max(iterations) >= 9 and cont_dir is not None and cont_dir.is_dir():
         ax_val.axvline(8.5, color="gray", linestyle=":", linewidth=1.2)
         ax_val.text(
             8.58,
             min(values),
-            "+J_EXT1\n(50k)",
+            _stage_tag(cont_dir, "+J_EXT1"),
             fontsize=7.5,
             color="dimgray",
             va="bottom",
         )
-    if max(iterations) >= 11:
+    if max(iterations) >= 11 and cont_v2_dir is not None and cont_v2_dir.is_dir():
         ax_val.axvline(10.5, color="gray", linestyle=":", linewidth=1.2)
         ax_val.text(
             10.58,
             min(values),
-            "+J_EXT2\n(100k, 1k-ep)",
+            _stage_tag(cont_v2_dir, "+J_EXT2"),
             fontsize=7.5,
             color="dimgray",
             va="bottom",
@@ -331,26 +345,42 @@ def _plot_psro_trajectory(
     )
 
 
+def _stage_budget_label(prefix: str, stage_dir: Path | None) -> str:
+    if stage_dir is None or not (stage_dir / "manifest.json").is_file():
+        return prefix
+    manifest = read_plot_json(stage_dir / "manifest.json")
+    steps = int(dict(manifest.get("runtime", {})).get("total_steps", 0))
+    eps = int(manifest.get("meta_game_episode_count", 0))
+    step_text = f"{steps // 1000}k BR" if steps >= 1000 else f"{steps} BR"
+    if eps > 0:
+        eps_text = f"{eps // 1000}k-ep" if eps >= 1000 else f"{eps}-ep"
+        return f"{prefix}\n({step_text}, {eps_text})"
+    return f"{prefix}\n({step_text})"
+
+
 def _plot_closure_progression(
     *,
+    psro_dir: Path | None,
+    cont_dir: Path | None,
+    cont_v2_dir: Path | None,
     psro_audit_path: Path,
     cont_audit_path: Path | None,
     cont_v2_audit_path: Path | None,
     output_dir: Path,
     dpi: int,
 ) -> list[Path]:
-    """对比 8 轮初始、Phase-3.1 与 Phase-3.2 的 100k 独立闭合审计双侧及总可利用度。"""
+    """对比 8 轮初始与可选续训阶段的 100k 独立闭合审计双侧及总可利用度。"""
 
     stages: list[tuple[str, dict[str, object]]] = [
-        ("8-round PSRO\n(30k BR)", read_plot_json(psro_audit_path))
+        (_stage_budget_label("8-round PSRO", psro_dir), read_plot_json(psro_audit_path))
     ]
     if cont_audit_path is not None and cont_audit_path.is_file():
         stages.append(
-            ("Phase-3.1\n(+J_EXT1, 50k)", read_plot_json(cont_audit_path))
+            (_stage_budget_label("Phase-3.1 (+J_EXT1)", cont_dir), read_plot_json(cont_audit_path))
         )
     if cont_v2_audit_path is not None and cont_v2_audit_path.is_file():
         stages.append(
-            ("Phase-3.2\n(+J_EXT2, 100k, 1k-ep)", read_plot_json(cont_v2_audit_path))
+            (_stage_budget_label("Phase-3.2 (+J_EXT2)", cont_v2_dir), read_plot_json(cont_v2_audit_path))
         )
 
     labels = [item[0] for item in stages]
@@ -632,15 +662,41 @@ def generate_all(
 
     configure_matplotlib(dpi=dpi)
     dual_dir = input_root / "dual_radar_game"
-    phase2_dir = dual_dir / "phase3_source" / "phase2_source"
-    psro_dir = dual_dir / "phase3_source" / "psro"
+    if (dual_dir / "dual_selfplay").is_dir():
+        phase2_dir = dual_dir / "dual_selfplay"
+    else:
+        phase2_dir = dual_dir / "phase3_source" / "phase2_source"
+
+    if (dual_dir / "dual_psro").is_dir():
+        psro_dir = dual_dir / "dual_psro"
+    else:
+        psro_dir = dual_dir / "phase3_source" / "psro"
+
     psro_audit = dual_dir / "final_closure_audit" / "final_closure_audit.json"
-    cont_dir = dual_dir / "continuation"
-    cont_audit = dual_dir / "continuation_closure_audit" / "final_closure_audit.json"
-    cont_v2_dir = dual_dir / "continuation_v2"
-    cont_v2_audit = (
+    raw_cont_dir = dual_dir / "continuation"
+    raw_cont_audit = dual_dir / "continuation_closure_audit" / "final_closure_audit.json"
+    raw_cont_v2_dir = dual_dir / "continuation_v2"
+    raw_cont_v2_audit = (
         dual_dir / "continuation_v2_closure_audit" / "final_closure_audit.json"
     )
+
+    def _matches_psro_root(manifest_dir: Path, expected_parent: Path) -> bool:
+        manifest_path = manifest_dir / "manifest.json"
+        if not manifest_path.is_file():
+            return False
+        src = str(read_plot_json(manifest_path).get("psro_source_root", ""))
+        if not src:
+            return True
+        src_norm = src.replace("\\", "/").rstrip("/")
+        return src_norm.endswith(expected_parent.name)
+
+    cont_valid = _matches_psro_root(raw_cont_dir, psro_dir)
+    cont_dir = raw_cont_dir if cont_valid else (dual_dir / "__missing_continuation__")
+    cont_audit = raw_cont_audit if cont_valid else (dual_dir / "__missing_cont_audit__.json")
+    cont_v2_valid = cont_valid and _matches_psro_root(raw_cont_v2_dir, raw_cont_dir)
+    cont_v2_dir = raw_cont_v2_dir if cont_v2_valid else (dual_dir / "__missing_continuation_v2__")
+    cont_v2_audit = raw_cont_v2_audit if cont_v2_valid else (dual_dir / "__missing_cont_v2_audit__.json")
+
     single_audit = (
         input_root / "single_radar_game" / "final_closure_audit" / "final_closure_audit.json"
     )
@@ -658,6 +714,15 @@ def generate_all(
         used_sources.extend(required)
         generated.extend(fn())
 
+    latest_psro_dir = next(
+        (d for d in (cont_v2_dir, cont_dir, psro_dir) if (d / "full_game_val_crossplay.csv").is_file()),
+        psro_dir,
+    )
+    latest_audit = next(
+        (p for p in (cont_v2_audit, cont_audit, psro_audit) if p.is_file()),
+        psro_audit,
+    )
+
     # 1. Phase-2 2v1 自博弈交叉对战热力图
     phase2_csv = phase2_dir / "game_val_crossplay.csv"
     _run_if_ready(
@@ -671,9 +736,9 @@ def generate_all(
         ),
     )
 
-    # 2. 12 轮受限博弈值与可利用度演化曲线
+    # 2. 受限博弈值与可利用度演化曲线
     _run_if_ready(
-        [psro_dir / "iteration_1.json", cont_v2_audit],
+        [psro_dir / "iteration_1.json", latest_audit],
         lambda: _plot_psro_trajectory(
             psro_dir=psro_dir,
             cont_dir=cont_dir,
@@ -686,8 +751,8 @@ def generate_all(
         ),
     )
 
-    # 3. 终版 17x16 交叉对战热力图
-    final_crossplay_csv = cont_v2_dir / "full_game_val_crossplay.csv"
+    # 3. 终版全策略池交叉对战热力图
+    final_crossplay_csv = latest_psro_dir / "full_game_val_crossplay.csv"
     _run_if_ready(
         [final_crossplay_csv],
         lambda: _plot_crossplay_heatmap(
@@ -699,10 +764,13 @@ def generate_all(
         ),
     )
 
-    # 4. 三阶段 100k 闭合审计对比柱状图
+    # 4. 100k 闭合审计对比柱状图
     _run_if_ready(
-        [psro_audit, cont_audit, cont_v2_audit],
+        [psro_audit],
         lambda: _plot_closure_progression(
+            psro_dir=psro_dir,
+            cont_dir=cont_dir,
+            cont_v2_dir=cont_v2_dir,
             psro_audit_path=psro_audit,
             cont_audit_path=cont_audit,
             cont_v2_audit_path=cont_v2_audit,
@@ -713,18 +781,18 @@ def generate_all(
 
     # 5. 2v1 纳什均衡协同模式与分工涌现图
     _run_if_ready(
-        [cont_v2_audit],
+        [latest_audit],
         lambda: _plot_cooperation_patterns(
-            cont_v2_audit, output_dir, dpi=dpi
+            latest_audit, output_dir, dpi=dpi
         ),
     )
 
     # 6. 1v1 vs 2v1 等预算对比图
     _run_if_ready(
-        [single_audit, cont_v2_audit],
+        [single_audit, latest_audit],
         lambda: _plot_1v1_vs_2v1_comparison(
             single_audit_path=single_audit,
-            dual_audit_path=cont_v2_audit,
+            dual_audit_path=latest_audit,
             output_dir=output_dir,
             dpi=dpi,
         ),

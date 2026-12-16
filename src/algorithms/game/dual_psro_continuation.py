@@ -33,6 +33,7 @@ import torch
 from algorithms.agents.dual_mappo import DualMAPPOAgent
 from algorithms.agents.ppo import PPOAgent
 from algorithms.agents.zero_sum_game import solve_zero_sum_game
+from algorithms.common.budgets import DUAL_GAME_TOTAL_STEPS
 from algorithms.common.cli import resolve_cli_argv, validate_run_mode
 from algorithms.common.paths import DEFAULT_DEBUG_ROOT
 from algorithms.common.reporting import canonical_digest, file_sha256, write_json
@@ -70,20 +71,16 @@ from algorithms.game.population import (
 
 # ==================== 直接运行配置（VS Code 点击 ▶️ 时生效） ====================
 # 命令行显式传参时，以下默认值会被命令行参数覆盖。
-RUN_MODE = "smoke"  # "smoke"（快速调试）| "formal"（正式 2v1 Phase-3.2 续训）
+RUN_MODE = "smoke"  # "smoke"（快速调试）| "formal"（正式 2v1 Phase-3.1 统一预算续训）
 DEVICE = "cpu"      # "cpu" | "cuda"
 # ==============================================================================
 
 PROTOCOL_ID = "dual_radar_mappo_psro_continuation_v0.2"
-CONTINUATION_TOTAL_STEPS = 50_000
-PHASE32_TOTAL_STEPS = 100_000
+CONTINUATION_TOTAL_STEPS = DUAL_GAME_TOTAL_STEPS
+PHASE32_TOTAL_STEPS = DUAL_GAME_TOTAL_STEPS
 PROMOTED_JAMMER_ID = "J_EXT1"
 PROMOTED_SOURCE_ID = "J_PROBE_FINAL"
 PHASE32_PROMOTED_JAMMER_ID = "J_EXT2"
-
-# 与 DUAL_PROBE_AUDIT(2_111_000) / FULL_VAL(2_111_200) / FINAL_AUDIT(2_120_000) 严格隔离的 1000 回合元博弈区间
-DUAL_META_GAME_1000_START = 2_100_200
-DUAL_META_GAME_1000_STOP = 2_101_200
 
 # Phase-3.1（第 9、10 轮）与 Phase-3.2（第 11、12 轮）预冻结种子
 DUAL_CONTINUATION_ITERATION_SEEDS: tuple[tuple[int, int, int], ...] = (
@@ -113,7 +110,7 @@ def _default_cli_args() -> tuple[str, ...]:
     return (
         "--canonical",
         "--stage",
-        "phase32",
+        "phase31",
         "--device",
         DEVICE,
     )
@@ -498,8 +495,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument(
         "--stage",
         choices=("phase31", "phase32"),
-        default="phase32",
-        help="phase31: 从 8 轮 psro 晋升 J_EXT1 续训第 9-10 轮；phase32: 从 continuation 晋升 J_EXT2 + 1000 回合矩阵 + 100k 步续训第 11-12 轮。",
+        default="phase31",
+        help="phase31: 从 8 轮 psro 晋升 J_EXT1 续训第 9-10 轮；phase32: 从 continuation 晋升 J_EXT2 续训第 11-12 轮（统一 50k 步 + 400 回合矩阵）。",
     )
     parser.add_argument("--psro-root", type=Path, default=None)
     parser.add_argument("--audit-root", type=Path, default=None)
@@ -541,7 +538,7 @@ def main(argv: list[str] | None = None) -> None:
 
     if args.stage == "phase31":
         psro_root = args.psro_root or Path(
-            "local_runs/formal/dual_radar_game/phase3_source/psro"
+            "local_runs/formal/dual_radar_game/dual_psro"
         )
         audit_root = args.audit_root or Path(
             "local_runs/formal/dual_radar_game/final_closure_audit"
@@ -576,11 +573,9 @@ def main(argv: list[str] | None = None) -> None:
             device=device,
             runtime=DualSelfPlayRuntime(total_steps=PHASE32_TOTAL_STEPS),
             iteration_seeds=DUAL_PHASE32_ITERATION_SEEDS,
-            meta_game_seeds=range(
-                DUAL_META_GAME_1000_START, DUAL_META_GAME_1000_STOP
-            ),
+            meta_game_seeds=range(DUAL_META_GAME_START, DUAL_META_GAME_STOP),
             promoted_policy_id=PHASE32_PROMOTED_JAMMER_ID,
-            recompute_payoff=True,
+            recompute_payoff=False,
         )
 
     print(

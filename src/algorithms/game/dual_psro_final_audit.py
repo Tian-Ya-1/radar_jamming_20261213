@@ -56,7 +56,7 @@ from algorithms.game.population import MetaStrategy, PolicyPopulation
 # ==================== 直接运行配置（VS Code 点击 ▶️ 时生效） ====================
 # 命令行显式传参时，以下默认值会被命令行参数覆盖。
 RUN_MODE = "smoke"  # "smoke" | "formal"
-FROZEN_ROOT = Path("local_runs/formal/dual_radar_game/phase3_source/psro")
+FROZEN_ROOT = Path("local_runs/formal/dual_radar_game/dual_psro")
 OUTPUT_DIR = Path("local_runs/formal/dual_radar_game/final_closure_audit")
 PROBE_TOTAL_STEPS = GAME_CLOSURE_AUDIT_PROBE_TOTAL_STEPS
 DEVICE = "cpu"      # "cpu" | "cuda"
@@ -125,6 +125,8 @@ def _resolve_checkpoint_path(
 
     candidates = (
         frozen_root / "checkpoints" / f"{policy_id}.pt",
+        frozen_root.parent / "dual_psro" / "checkpoints" / f"{policy_id}.pt",
+        frozen_root.parent / "dual_selfplay" / "checkpoints" / f"{policy_id}.pt",
         frozen_root / "phase2_source" / "checkpoints" / f"{policy_id}.pt",
         frozen_root.parent / "phase2_source" / "checkpoints" / f"{policy_id}.pt",
         frozen_root.parent / "phase3_source" / "psro" / "checkpoints" / f"{policy_id}.pt",
