@@ -1,0 +1,652 @@
+{
+  "checkpoints": {
+    "J1": "local_runs\\formal\\dual_radar_game\\dual_selfplay\\checkpoints\\J1.pt",
+    "J2": "local_runs\\formal\\dual_radar_game\\dual_selfplay\\checkpoints\\J2.pt",
+    "J3": "local_runs\\formal\\dual_radar_game\\dual_selfplay\\checkpoints\\J3.pt",
+    "R1": "local_runs\\formal\\dual_radar_game\\dual_selfplay\\checkpoints\\R1.pt",
+    "R2": "local_runs\\formal\\dual_radar_game\\dual_selfplay\\checkpoints\\R2.pt",
+    "R3": "local_runs\\formal\\dual_radar_game\\dual_selfplay\\checkpoints\\R3.pt"
+  },
+  "crossplay": [
+    {
+      "both_no_jam_rate": 0.6115592017329585,
+      "heterogeneous_active_rate": 0.056275061068350465,
+      "homogeneous_active_rate": 0.08448172558418214,
+      "jammer": "J1",
+      "jammer_1_action_frequencies": {
+        "GENERIC_COMPOSITE_LOW": 0.0019357514863806056,
+        "GENERIC_DECEPTION_HIGH": 0.12020094944001475,
+        "GENERIC_SUPPRESSION_HIGH": 0.14684057703830022,
+        "GENERIC_SUPPRESSION_LOW": 0.004148038899387012,
+        "GENERIC_SUPPRESSION_MED": 0.0005069825321473015,
+        "NO_JAM": 0.7263677006037701
+      },
+      "jammer_2_action_frequencies": {
+        "GENERIC_DECEPTION_HIGH": 0.13365903120247039,
+        "GENERIC_DECEPTION_LOW": 0.11983223487118035,
+        "GENERIC_DECEPTION_MED": 0.0017974835230677051,
+        "GENERIC_SUPPRESSION_LOW": 0.0002765359266258008,
+        "NO_JAM": 0.7444347144766558
+      },
+      "jammer_mean_return": 0.5999309463333334,
+      "mean_episode_length": 21.697,
+      "mean_resource_used": 0.43895500000000004,
+      "pattern_pair_frequencies": {
+        "GENERIC_COMPOSITE|GENERIC_DECEPTION": 0.0019357514863806056,
+        "GENERIC_DECEPTION|GENERIC_DECEPTION": 0.08448172558418214,
+        "GENERIC_DECEPTION|NO_JAM": 0.0357192238558326,
+        "GENERIC_SUPPRESSION|GENERIC_DECEPTION": 0.05433930958196986,
+        "GENERIC_SUPPRESSION|NO_JAM": 0.09715628888786468,
+        "NO_JAM|GENERIC_DECEPTION": 0.11453196294418583,
+        "NO_JAM|GENERIC_SUPPRESSION": 0.0002765359266258008,
+        "NO_JAM|NO_JAM": 0.6115592017329585
+      },
+      "radar": "R0",
+      "radar_action_frequencies": {
+        "NORMAL": 1.0
+      },
+      "radar_mean_return": -0.5999309463333334,
+      "single_active_rate": 0.24768401161450893,
+      "success_rate": 0.836
+    },
+    {
+      "both_no_jam_rate": 0.7506383441082197,
+      "heterogeneous_active_rate": 0.028503648974122164,
+      "homogeneous_active_rate": 0.03993046123757266,
+      "jammer": "J1",
+      "jammer_1_action_frequencies": {
+        "GENERIC_COMPOSITE_LOW": 0.001865232429691603,
+        "GENERIC_DECEPTION_HIGH": 0.06647833251842596,
+        "GENERIC_SUPPRESSION_HIGH": 0.06952065337462197,
+        "GENERIC_SUPPRESSION_LOW": 0.002535267380163344,
+        "GENERIC_SUPPRESSION_MED": 0.000796798319479908,
+        "NO_JAM": 0.8588037159776172
+      },
+      "jammer_2_action_frequencies": {
+        "GENERIC_DECEPTION_HIGH": 0.08811865051339164,
+        "GENERIC_DECEPTION_LOW": 0.08632585429456185,
+        "GENERIC_DECEPTION_MED": 0.001955777693268865,
+        "GENERIC_SUPPRESSION_LOW": 0.000199199579869977,
+        "NO_JAM": 0.8234005179189077
+      },
+      "jammer_mean_return": -0.2760594831380003,
+      "mean_episode_length": 55.221,
+      "mean_resource_used": 0.6432030000000002,
+      "pattern_pair_frequencies": {
+        "GENERIC_COMPOSITE|GENERIC_DECEPTION": 0.0016479237971061733,
+        "GENERIC_COMPOSITE|NO_JAM": 0.00021730863258542945,
+        "GENERIC_DECEPTION|GENERIC_DECEPTION": 0.03993046123757266,
+        "GENERIC_DECEPTION|NO_JAM": 0.0265478712808533,
+        "GENERIC_SUPPRESSION|GENERIC_DECEPTION": 0.02685572517701599,
+        "GENERIC_SUPPRESSION|NO_JAM": 0.04599699389724923,
+        "NO_JAM|GENERIC_DECEPTION": 0.10796617228952754,
+        "NO_JAM|GENERIC_SUPPRESSION": 0.000199199579869977,
+        "NO_JAM|NO_JAM": 0.7506383441082197
+      },
+      "radar": "R1",
+      "radar_action_frequencies": {
+        "ANTI_DECEPTION": 0.3361764546096594,
+        "ANTI_SUPPRESSION": 0.5926549682186125,
+        "NORMAL": 0.07116857717172814
+      },
+      "radar_mean_return": 0.2760594831380003,
+      "single_active_rate": 0.18092754568008548,
+      "success_rate": 0.458
+    },
+    {
+      "both_no_jam_rate": 0.587909594263411,
+      "heterogeneous_active_rate": 0.059498956158663886,
+      "homogeneous_active_rate": 0.08659344649178542,
+      "jammer": "J1",
+      "jammer_1_action_frequencies": {
+        "GENERIC_COMPOSITE_LOW": 0.002133067078151947,
+        "GENERIC_DECEPTION_HIGH": 0.12861940637197058,
+        "GENERIC_SUPPRESSION_HIGH": 0.1524008350730689,
+        "GENERIC_SUPPRESSION_LOW": 0.004719978215485159,
+        "GENERIC_SUPPRESSION_MED": 0.0006353816828537714,
+        "NO_JAM": 0.7114913315784697
+      },
+      "jammer_2_action_frequencies": {
+        "GENERIC_DECEPTION_HIGH": 0.13815013161477716,
+        "GENERIC_DECEPTION_LOW": 0.12979940092584188,
+        "GENERIC_DECEPTION_MED": 0.0015884542071344285,
+        "GENERIC_SUPPRESSION_LOW": 0.0001361532177543796,
+        "NO_JAM": 0.7303258600344922
+      },
+      "jammer_mean_return": 0.5606993323476668,
+      "mean_episode_length": 22.034,
+      "mean_resource_used": 0.4679540000000001,
+      "pattern_pair_frequencies": {
+        "GENERIC_COMPOSITE|GENERIC_DECEPTION": 0.002133067078151947,
+        "GENERIC_DECEPTION|GENERIC_DECEPTION": 0.08659344649178542,
+        "GENERIC_DECEPTION|NO_JAM": 0.04202595988018517,
+        "GENERIC_SUPPRESSION|GENERIC_DECEPTION": 0.057365889080511934,
+        "GENERIC_SUPPRESSION|NO_JAM": 0.10039030589089588,
+        "NO_JAM|GENERIC_DECEPTION": 0.12344558409730416,
+        "NO_JAM|GENERIC_SUPPRESSION": 0.0001361532177543796,
+        "NO_JAM|NO_JAM": 0.587909594263411
+      },
+      "radar": "R2",
+      "radar_action_frequencies": {
+        "ANTI_COMPOSITE": 0.6101479531632931,
+        "ANTI_DECEPTION": 0.29685939911046566,
+        "ANTI_SUPPRESSION": 0.09299264772624126
+      },
+      "radar_mean_return": -0.5606993323476668,
+      "single_active_rate": 0.2659980030861396,
+      "success_rate": 0.843
+    },
+    {
+      "both_no_jam_rate": 0.7371304429961273,
+      "heterogeneous_active_rate": 0.03265797676395579,
+      "homogeneous_active_rate": 0.04859733635590819,
+      "jammer": "J1",
+      "jammer_1_action_frequencies": {
+        "GENERIC_COMPOSITE_LOW": 0.0016057428922263152,
+        "GENERIC_DECEPTION_HIGH": 0.07464343062246151,
+        "GENERIC_SUPPRESSION_HIGH": 0.08250684802115803,
+        "GENERIC_SUPPRESSION_LOW": 0.002408614338339473,
+        "GENERIC_SUPPRESSION_MED": 0.0006848021158023991,
+        "NO_JAM": 0.8381505620100123
+      },
+      "jammer_2_action_frequencies": {
+        "GENERIC_DECEPTION_HIGH": 0.0933692264097478,
+        "GENERIC_DECEPTION_LOW": 0.08671011618022102,
+        "GENERIC_DECEPTION_MED": 0.002030792481345046,
+        "GENERIC_SUPPRESSION_LOW": 0.00016529706243506188,
+        "NO_JAM": 0.817724567866251
+      },
+      "jammer_mean_return": 0.03320370692199983,
+      "mean_episode_length": 42.348,
+      "mean_resource_used": 0.5438520000000001,
+      "pattern_pair_frequencies": {
+        "GENERIC_COMPOSITE|GENERIC_DECEPTION": 0.0015585151601020118,
+        "GENERIC_COMPOSITE|NO_JAM": 4.722773212430339e-05,
+        "GENERIC_DECEPTION|GENERIC_DECEPTION": 0.04859733635590819,
+        "GENERIC_DECEPTION|NO_JAM": 0.02604609426655332,
+        "GENERIC_SUPPRESSION|GENERIC_DECEPTION": 0.03109946160385378,
+        "GENERIC_SUPPRESSION|NO_JAM": 0.05450080287144611,
+        "NO_JAM|GENERIC_DECEPTION": 0.10085482195144989,
+        "NO_JAM|GENERIC_SUPPRESSION": 0.00016529706243506188,
+        "NO_JAM|NO_JAM": 0.7371304429961273
+      },
+      "radar": "R3",
+      "radar_action_frequencies": {
+        "ANTI_DECEPTION": 0.645390573344668,
+        "ANTI_SUPPRESSION": 0.33864645319731745,
+        "NORMAL": 0.015962973458014545
+      },
+      "radar_mean_return": -0.03320370692199983,
+      "single_active_rate": 0.18161424388400868,
+      "success_rate": 0.594
+    },
+    {
+      "both_no_jam_rate": 0.7608526337364214,
+      "heterogeneous_active_rate": 0.10161918425906948,
+      "homogeneous_active_rate": 0.09280590284894445,
+      "jammer": "J2",
+      "jammer_1_action_frequencies": {
+        "GENERIC_COMPOSITE_HIGH": 0.0741955318712851,
+        "GENERIC_COMPOSITE_LOW": 0.000901824144291863,
+        "GENERIC_COMPOSITE_MED": 0.04144291863086698,
+        "GENERIC_DECEPTION_HIGH": 0.000819840131174421,
+        "GENERIC_DECEPTION_LOW": 0.0021315843410534946,
+        "GENERIC_DECEPTION_MED": 0.0028694404591104736,
+        "GENERIC_SUPPRESSION_HIGH": 0.0720639475302316,
+        "NO_JAM": 0.805574912891986
+      },
+      "jammer_2_action_frequencies": {
+        "GENERIC_COMPOSITE_HIGH": 0.026685796269727405,
+        "GENERIC_COMPOSITE_LOW": 0.08973150235704037,
+        "GENERIC_DECEPTION_LOW": 0.0009838081574093053,
+        "GENERIC_DECEPTION_MED": 0.1088747694199631,
+        "GENERIC_SUPPRESSION_LOW": 0.0021725763476122158,
+        "GENERIC_SUPPRESSION_MED": 0.010698913711826194,
+        "NO_JAM": 0.7608526337364214
+      },
+      "jammer_mean_return": 0.30345402680666655,
+      "mean_episode_length": 24.395,
+      "mean_resource_used": 0.440613,
+      "pattern_pair_frequencies": {
+        "GENERIC_COMPOSITE|GENERIC_COMPOSITE": 0.0905513424882148,
+        "GENERIC_COMPOSITE|GENERIC_DECEPTION": 0.01717565074810412,
+        "GENERIC_COMPOSITE|GENERIC_SUPPRESSION": 0.008813281410125025,
+        "GENERIC_DECEPTION|GENERIC_COMPOSITE": 0.0035663045706087314,
+        "GENERIC_DECEPTION|GENERIC_DECEPTION": 0.0022545603607296576,
+        "GENERIC_SUPPRESSION|GENERIC_COMPOSITE": 0.0010657921705267473,
+        "GENERIC_SUPPRESSION|GENERIC_DECEPTION": 0.07099815535970486,
+        "NO_JAM|GENERIC_COMPOSITE": 0.021233859397417502,
+        "NO_JAM|GENERIC_DECEPTION": 0.019430211108833778,
+        "NO_JAM|GENERIC_SUPPRESSION": 0.004058208649313384,
+        "NO_JAM|NO_JAM": 0.7608526337364214
+      },
+      "radar": "R0",
+      "radar_action_frequencies": {
+        "NORMAL": 1.0
+      },
+      "radar_mean_return": -0.30345402680666655,
+      "single_active_rate": 0.04472227915556466,
+      "success_rate": 0.776
+    },
+    {
+      "both_no_jam_rate": 0.763544536271809,
+      "heterogeneous_active_rate": 0.09955616773798592,
+      "homogeneous_active_rate": 0.08983777165595347,
+      "jammer": "J2",
+      "jammer_1_action_frequencies": {
+        "GENERIC_COMPOSITE_HIGH": 0.07246709519436792,
+        "GENERIC_COMPOSITE_LOW": 0.0008034894398530762,
+        "GENERIC_COMPOSITE_MED": 0.04059534741352923,
+        "GENERIC_DECEPTION_HIGH": 0.0007652280379553107,
+        "GENERIC_DECEPTION_LOW": 0.0021808999081726357,
+        "GENERIC_DECEPTION_MED": 0.0032139577594123047,
+        "GENERIC_SUPPRESSION_HIGH": 0.06936792164064891,
+        "NO_JAM": 0.8106060606060606
+      },
+      "jammer_2_action_frequencies": {
+        "GENERIC_COMPOSITE_HIGH": 0.027127333945515763,
+        "GENERIC_COMPOSITE_LOW": 0.08712121212121213,
+        "GENERIC_DECEPTION_LOW": 0.0009182736455463728,
+        "GENERIC_DECEPTION_MED": 0.1093510866238139,
+        "GENERIC_SUPPRESSION_LOW": 0.0019895928986838076,
+        "GENERIC_SUPPRESSION_MED": 0.009947964493419038,
+        "NO_JAM": 0.763544536271809
+      },
+      "jammer_mean_return": 0.2582467961230999,
+      "mean_episode_length": 26.136,
+      "mean_resource_used": 0.463367,
+      "pattern_pair_frequencies": {
+        "GENERIC_COMPOSITE|GENERIC_COMPOSITE": 0.087465564738292,
+        "GENERIC_COMPOSITE|GENERIC_DECEPTION": 0.018403734312825222,
+        "GENERIC_COMPOSITE|GENERIC_SUPPRESSION": 0.007996632996632997,
+        "GENERIC_DECEPTION|GENERIC_COMPOSITE": 0.003787878787878788,
+        "GENERIC_DECEPTION|GENERIC_DECEPTION": 0.0023722069176614633,
+        "GENERIC_SUPPRESSION|GENERIC_COMPOSITE": 0.0011095806550352005,
+        "GENERIC_SUPPRESSION|GENERIC_DECEPTION": 0.06825834098561372,
+        "NO_JAM|GENERIC_COMPOSITE": 0.021885521885521887,
+        "NO_JAM|GENERIC_DECEPTION": 0.02123507805325987,
+        "NO_JAM|GENERIC_SUPPRESSION": 0.00394092439546985,
+        "NO_JAM|NO_JAM": 0.763544536271809
+      },
+      "radar": "R1",
+      "radar_action_frequencies": {
+        "ANTI_DECEPTION": 0.32552800734618914,
+        "ANTI_SUPPRESSION": 0.6095806550352005,
+        "NORMAL": 0.06489133761861035
+      },
+      "radar_mean_return": -0.2582467961230999,
+      "single_active_rate": 0.047061524334251606,
+      "success_rate": 0.759
+    },
+    {
+      "both_no_jam_rate": 0.8067658253205128,
+      "heterogeneous_active_rate": 0.07697315705128205,
+      "homogeneous_active_rate": 0.07108874198717949,
+      "jammer": "J2",
+      "jammer_1_action_frequencies": {
+        "GENERIC_COMPOSITE_HIGH": 0.06229967948717949,
+        "GENERIC_COMPOSITE_LOW": 0.0007512019230769231,
+        "GENERIC_COMPOSITE_MED": 0.029096554487179488,
+        "GENERIC_DECEPTION_HIGH": 0.0007762419871794871,
+        "GENERIC_DECEPTION_LOW": 0.0017778445512820513,
+        "GENERIC_DECEPTION_MED": 0.0029296875,
+        "GENERIC_SUPPRESSION_HIGH": 0.050380608974358976,
+        "GENERIC_SUPPRESSION_LOW": 5.0080128205128203e-05,
+        "NO_JAM": 0.8519381009615384
+      },
+      "jammer_2_action_frequencies": {
+        "GENERIC_COMPOSITE_HIGH": 0.0244140625,
+        "GENERIC_COMPOSITE_LOW": 0.06810897435897435,
+        "GENERIC_DECEPTION_LOW": 0.0009765625,
+        "GENERIC_DECEPTION_MED": 0.09364983974358974,
+        "GENERIC_SUPPRESSION_LOW": 0.002253605769230769,
+        "GENERIC_SUPPRESSION_MED": 0.0038311298076923075,
+        "NO_JAM": 0.8067658253205128
+      },
+      "jammer_mean_return": -0.06429698414055024,
+      "mean_episode_length": 39.936,
+      "mean_resource_used": 0.569576,
+      "pattern_pair_frequencies": {
+        "GENERIC_COMPOSITE|GENERIC_COMPOSITE": 0.06868489583333333,
+        "GENERIC_COMPOSITE|GENERIC_DECEPTION": 0.021409254807692308,
+        "GENERIC_COMPOSITE|GENERIC_SUPPRESSION": 0.0020532852564102565,
+        "GENERIC_DECEPTION|GENERIC_COMPOSITE": 0.0030799278846153845,
+        "GENERIC_DECEPTION|GENERIC_DECEPTION": 0.002403846153846154,
+        "GENERIC_SUPPRESSION|GENERIC_COMPOSITE": 0.0008764022435897436,
+        "GENERIC_SUPPRESSION|GENERIC_DECEPTION": 0.04955428685897436,
+        "NO_JAM|GENERIC_COMPOSITE": 0.019881810897435896,
+        "NO_JAM|GENERIC_DECEPTION": 0.021259014423076924,
+        "NO_JAM|GENERIC_SUPPRESSION": 0.004031450320512821,
+        "NO_JAM|NO_JAM": 0.8067658253205128
+      },
+      "radar": "R2",
+      "radar_action_frequencies": {
+        "ANTI_COMPOSITE": 0.696464342948718,
+        "ANTI_DECEPTION": 0.2617437900641026,
+        "ANTI_SUPPRESSION": 0.04179186698717949
+      },
+      "radar_mean_return": 0.06429698414055024,
+      "single_active_rate": 0.04517227564102564,
+      "success_rate": 0.612
+    },
+    {
+      "both_no_jam_rate": 0.7596899224806202,
+      "heterogeneous_active_rate": 0.10308859937497464,
+      "homogeneous_active_rate": 0.09083160842566662,
+      "jammer": "J2",
+      "jammer_1_action_frequencies": {
+        "GENERIC_COMPOSITE_HIGH": 0.07439425301351515,
+        "GENERIC_COMPOSITE_LOW": 0.0008523073176671132,
+        "GENERIC_COMPOSITE_MED": 0.04074840699703722,
+        "GENERIC_DECEPTION_HIGH": 0.0007711351921750071,
+        "GENERIC_DECEPTION_LOW": 0.0021916473882868624,
+        "GENERIC_DECEPTION_MED": 0.0030845407687000283,
+        "GENERIC_SUPPRESSION_HIGH": 0.07187791712325987,
+        "NO_JAM": 0.8060797921993588
+      },
+      "jammer_2_action_frequencies": {
+        "GENERIC_COMPOSITE_HIGH": 0.026908559600633142,
+        "GENERIC_COMPOSITE_LOW": 0.08815292828442713,
+        "GENERIC_DECEPTION_LOW": 0.0009334794431592191,
+        "GENERIC_DECEPTION_MED": 0.11047526279475628,
+        "GENERIC_SUPPRESSION_LOW": 0.0020698892000487034,
+        "GENERIC_SUPPRESSION_MED": 0.011769958196355372,
+        "NO_JAM": 0.7596899224806202
+      },
+      "jammer_mean_return": 0.30795344611259984,
+      "mean_episode_length": 24.639,
+      "mean_resource_used": 0.445763,
+      "pattern_pair_frequencies": {
+        "GENERIC_COMPOSITE|GENERIC_COMPOSITE": 0.08847761678639555,
+        "GENERIC_COMPOSITE|GENERIC_DECEPTION": 0.017654937294533057,
+        "GENERIC_COMPOSITE|GENERIC_SUPPRESSION": 0.009862413247290881,
+        "GENERIC_DECEPTION|GENERIC_COMPOSITE": 0.0036933317098908234,
+        "GENERIC_DECEPTION|GENERIC_DECEPTION": 0.002353991639271074,
+        "GENERIC_SUPPRESSION|GENERIC_COMPOSITE": 0.001176995819635537,
+        "GENERIC_SUPPRESSION|GENERIC_DECEPTION": 0.07070092130362433,
+        "NO_JAM|GENERIC_COMPOSITE": 0.021713543569138356,
+        "NO_JAM|GENERIC_DECEPTION": 0.020698892000487034,
+        "NO_JAM|GENERIC_SUPPRESSION": 0.003977434149113194,
+        "NO_JAM|NO_JAM": 0.7596899224806202
+      },
+      "radar": "R3",
+      "radar_action_frequencies": {
+        "ANTI_DECEPTION": 0.6333049230894111,
+        "ANTI_SUPPRESSION": 0.34887779536507163,
+        "NORMAL": 0.01781728154551727
+      },
+      "radar_mean_return": -0.30795344611259984,
+      "single_active_rate": 0.04638986971873858,
+      "success_rate": 0.774
+    },
+    {
+      "both_no_jam_rate": 0.6274967433782024,
+      "heterogeneous_active_rate": 0.13031914893617022,
+      "homogeneous_active_rate": 0.04928354320451585,
+      "jammer": "J3",
+      "jammer_1_action_frequencies": {
+        "GENERIC_DECEPTION_HIGH": 0.20277898393399912,
+        "GENERIC_DECEPTION_LOW": 0.0011398176291793312,
+        "GENERIC_SUPPRESSION_LOW": 0.14611376465479808,
+        "NO_JAM": 0.6499674337820235
+      },
+      "jammer_2_action_frequencies": {
+        "GENERIC_COMPOSITE_MED": 0.08239253148067738,
+        "GENERIC_DECEPTION_HIGH": 0.026487190620929222,
+        "GENERIC_DECEPTION_LOW": 0.0060790273556231,
+        "GENERIC_SUPPRESSION_HIGH": 0.08711463308727746,
+        "NO_JAM": 0.7979266174554929
+      },
+      "jammer_mean_return": 0.4828488612833334,
+      "mean_episode_length": 18.424,
+      "mean_resource_used": 0.38328900000000005,
+      "pattern_pair_frequencies": {
+        "GENERIC_DECEPTION|GENERIC_COMPOSITE": 0.055199739470256186,
+        "GENERIC_DECEPTION|GENERIC_DECEPTION": 0.01698871037776813,
+        "GENERIC_DECEPTION|GENERIC_SUPPRESSION": 0.04586409031697786,
+        "GENERIC_DECEPTION|NO_JAM": 0.0858662613981763,
+        "GENERIC_SUPPRESSION|GENERIC_COMPOSITE": 0.026107251411202778,
+        "GENERIC_SUPPRESSION|GENERIC_DECEPTION": 0.0031480677377333914,
+        "GENERIC_SUPPRESSION|GENERIC_SUPPRESSION": 0.03229483282674772,
+        "GENERIC_SUPPRESSION|NO_JAM": 0.0845636126791142,
+        "NO_JAM|GENERIC_COMPOSITE": 0.0010855405992184109,
+        "NO_JAM|GENERIC_DECEPTION": 0.012429439861050804,
+        "NO_JAM|GENERIC_SUPPRESSION": 0.008955709943551889,
+        "NO_JAM|NO_JAM": 0.6274967433782024
+      },
+      "radar": "R0",
+      "radar_action_frequencies": {
+        "NORMAL": 1.0
+      },
+      "radar_mean_return": -0.4828488612833334,
+      "single_active_rate": 0.1929005644811116,
+      "success_rate": 0.855
+    },
+    {
+      "both_no_jam_rate": 0.755853431582124,
+      "heterogeneous_active_rate": 0.07620149385106757,
+      "homogeneous_active_rate": 0.04235092925584086,
+      "jammer": "J3",
+      "jammer_1_action_frequencies": {
+        "GENERIC_DECEPTION_HIGH": 0.1188542112013681,
+        "GENERIC_DECEPTION_LOW": 0.0011568543620954154,
+        "GENERIC_SUPPRESSION_LOW": 0.09855896184895506,
+        "NO_JAM": 0.7814299725875814
+      },
+      "jammer_2_action_frequencies": {
+        "GENERIC_COMPOSITE_MED": 0.04139526695671856,
+        "GENERIC_DECEPTION_HIGH": 0.028443527902824235,
+        "GENERIC_DECEPTION_LOW": 0.007393808314262003,
+        "GENERIC_SUPPRESSION_HIGH": 0.06689636093856097,
+        "NO_JAM": 0.8558710358876342
+      },
+      "jammer_mean_return": -0.039014968969266844,
+      "mean_episode_length": 39.763,
+      "mean_resource_used": 0.538823,
+      "pattern_pair_frequencies": {
+        "GENERIC_DECEPTION|GENERIC_COMPOSITE": 0.02394185549380077,
+        "GENERIC_DECEPTION|GENERIC_DECEPTION": 0.01627140809295073,
+        "GENERIC_DECEPTION|GENERIC_SUPPRESSION": 0.032039836028468674,
+        "GENERIC_DECEPTION|NO_JAM": 0.047757965948243344,
+        "GENERIC_SUPPRESSION|GENERIC_COMPOSITE": 0.01690013328974172,
+        "GENERIC_SUPPRESSION|GENERIC_DECEPTION": 0.003319669039056409,
+        "GENERIC_SUPPRESSION|GENERIC_SUPPRESSION": 0.026079521162890123,
+        "GENERIC_SUPPRESSION|NO_JAM": 0.052259638357266804,
+        "NO_JAM|GENERIC_COMPOSITE": 0.0005532781731760683,
+        "NO_JAM|GENERIC_DECEPTION": 0.016246259085079092,
+        "NO_JAM|GENERIC_SUPPRESSION": 0.008777003747202174,
+        "NO_JAM|NO_JAM": 0.755853431582124
+      },
+      "radar": "R1",
+      "radar_action_frequencies": {
+        "ANTI_DECEPTION": 0.334330910645575,
+        "ANTI_SUPPRESSION": 0.5946734401327868,
+        "NORMAL": 0.0709956492216382
+      },
+      "radar_mean_return": 0.039014968969266844,
+      "single_active_rate": 0.1255941453109675,
+      "success_rate": 0.622
+    },
+    {
+      "both_no_jam_rate": 0.6085005903187721,
+      "heterogeneous_active_rate": 0.1359504132231405,
+      "homogeneous_active_rate": 0.051180637544273905,
+      "jammer": "J3",
+      "jammer_1_action_frequencies": {
+        "GENERIC_DECEPTION_HIGH": 0.2126918536009445,
+        "GENERIC_DECEPTION_LOW": 0.0011806375442739079,
+        "GENERIC_SUPPRESSION_LOW": 0.1550767414403778,
+        "NO_JAM": 0.6310507674144038
+      },
+      "jammer_2_action_frequencies": {
+        "GENERIC_COMPOSITE_MED": 0.0884297520661157,
+        "GENERIC_DECEPTION_HIGH": 0.02650531286894923,
+        "GENERIC_DECEPTION_LOW": 0.0059031877213695395,
+        "GENERIC_SUPPRESSION_HIGH": 0.08884297520661157,
+        "NO_JAM": 0.790318772136954
+      },
+      "jammer_mean_return": 0.5072815347373167,
+      "mean_episode_length": 16.94,
+      "mean_resource_used": 0.36866600000000005,
+      "pattern_pair_frequencies": {
+        "GENERIC_DECEPTION|GENERIC_COMPOSITE": 0.05814639905548996,
+        "GENERIC_DECEPTION|GENERIC_DECEPTION": 0.01765053128689492,
+        "GENERIC_DECEPTION|GENERIC_SUPPRESSION": 0.045985832349468715,
+        "GENERIC_DECEPTION|NO_JAM": 0.09208972845336481,
+        "GENERIC_SUPPRESSION|GENERIC_COMPOSITE": 0.02910271546635183,
+        "GENERIC_SUPPRESSION|GENERIC_DECEPTION": 0.002715466351829988,
+        "GENERIC_SUPPRESSION|GENERIC_SUPPRESSION": 0.03353010625737898,
+        "GENERIC_SUPPRESSION|NO_JAM": 0.089728453364817,
+        "NO_JAM|GENERIC_COMPOSITE": 0.0011806375442739079,
+        "NO_JAM|GENERIC_DECEPTION": 0.012042502951593861,
+        "NO_JAM|GENERIC_SUPPRESSION": 0.009327036599763873,
+        "NO_JAM|NO_JAM": 0.6085005903187721
+      },
+      "radar": "R2",
+      "radar_action_frequencies": {
+        "ANTI_COMPOSITE": 0.6154073199527745,
+        "ANTI_DECEPTION": 0.2519480519480519,
+        "ANTI_SUPPRESSION": 0.13264462809917354
+      },
+      "radar_mean_return": -0.5072815347373167,
+      "single_active_rate": 0.20436835891381347,
+      "success_rate": 0.871
+    },
+    {
+      "both_no_jam_rate": 0.756261850114759,
+      "heterogeneous_active_rate": 0.07571599640754416,
+      "homogeneous_active_rate": 0.04231114659215647,
+      "jammer": "J3",
+      "jammer_1_action_frequencies": {
+        "GENERIC_DECEPTION_HIGH": 0.11977347570102784,
+        "GENERIC_DECEPTION_LOW": 0.0011475900608721684,
+        "GENERIC_SUPPRESSION_LOW": 0.09687156970362239,
+        "NO_JAM": 0.7822073645344776
+      },
+      "jammer_2_action_frequencies": {
+        "GENERIC_COMPOSITE_MED": 0.041213451751322225,
+        "GENERIC_DECEPTION_HIGH": 0.02863985630176629,
+        "GENERIC_DECEPTION_LOW": 0.007309649735555334,
+        "GENERIC_SUPPRESSION_HIGH": 0.06680969963077538,
+        "NO_JAM": 0.8560273425805808
+      },
+      "jammer_mean_return": -0.021659785731466888,
+      "mean_episode_length": 40.084,
+      "mean_resource_used": 0.543065,
+      "pattern_pair_frequencies": {
+        "GENERIC_DECEPTION|GENERIC_COMPOSITE": 0.02467318630875162,
+        "GENERIC_DECEPTION|GENERIC_DECEPTION": 0.01636563217243788,
+        "GENERIC_DECEPTION|GENERIC_SUPPRESSION": 0.03175830755413631,
+        "GENERIC_DECEPTION|NO_JAM": 0.048123939726574194,
+        "GENERIC_SUPPRESSION|GENERIC_COMPOSITE": 0.015941522802115558,
+        "GENERIC_SUPPRESSION|GENERIC_DECEPTION": 0.0033429797425406646,
+        "GENERIC_SUPPRESSION|GENERIC_SUPPRESSION": 0.025945514419718593,
+        "GENERIC_SUPPRESSION|NO_JAM": 0.05164155273924758,
+        "NO_JAM|GENERIC_COMPOSITE": 0.0005987426404550444,
+        "NO_JAM|GENERIC_DECEPTION": 0.01624089412234308,
+        "NO_JAM|GENERIC_SUPPRESSION": 0.009105877656920468,
+        "NO_JAM|NO_JAM": 0.756261850114759
+      },
+      "radar": "R3",
+      "radar_action_frequencies": {
+        "ANTI_DECEPTION": 0.6437730765392675,
+        "ANTI_SUPPRESSION": 0.3405847719788444,
+        "NORMAL": 0.015642151481888036
+      },
+      "radar_mean_return": 0.021659785731466888,
+      "single_active_rate": 0.12571100688554038,
+      "success_rate": 0.619
+    }
+  ],
+  "environment_id": "DualRadarGameEnv:dual_jammer_mdp_v1:v0.1",
+  "jammer_ids": [
+    "J1",
+    "J2",
+    "J3"
+  ],
+  "protocol_id": "dual_radar_selfplay_v0.1",
+  "radar_ids": [
+    "R0",
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "runtime": {
+    "evaluation_interval": 5000,
+    "minibatch_size": 256,
+    "resource_capacity": 0.5,
+    "rollout_steps": 1024,
+    "total_steps": 50000,
+    "update_epochs": 10,
+    "validation_episodes": 200
+  },
+  "scenario": "dual_jammer_mdp_v1",
+  "stages": [
+    {
+      "algorithm_seed": 91001,
+      "checkpoint_path": "local_runs\\formal\\dual_radar_game\\dual_selfplay\\checkpoints\\J1.pt",
+      "checkpoint_sha256": "cb4ec8eec606411915d1e6abcbcc87c0b3a1daf0d3f7a0d9b412e244bb250f40",
+      "generation": 1,
+      "opponent_id": "R0",
+      "policy_id": "J1",
+      "role": "jammer",
+      "selected_step": 45000,
+      "validation_own_mean_return": 0.6784454439999998
+    },
+    {
+      "algorithm_seed": 92001,
+      "checkpoint_path": "local_runs\\formal\\dual_radar_game\\dual_selfplay\\checkpoints\\R1.pt",
+      "checkpoint_sha256": "3f5af7bbfaf9db885ab27f3502ee9f4fc8290ebf4ae117b6be567252b9c5f607",
+      "generation": 1,
+      "opponent_id": "J1",
+      "policy_id": "R1",
+      "role": "radar",
+      "selected_step": 20000,
+      "validation_own_mean_return": 0.290835498761667
+    },
+    {
+      "algorithm_seed": 91002,
+      "checkpoint_path": "local_runs\\formal\\dual_radar_game\\dual_selfplay\\checkpoints\\J2.pt",
+      "checkpoint_sha256": "6182eb41a8f3844725649a190d9b95733e20f2bf2516d94695786170e6db637d",
+      "generation": 2,
+      "opponent_id": "R1",
+      "policy_id": "J2",
+      "role": "jammer",
+      "selected_step": 30000,
+      "validation_own_mean_return": 0.277065630541
+    },
+    {
+      "algorithm_seed": 92002,
+      "checkpoint_path": "local_runs\\formal\\dual_radar_game\\dual_selfplay\\checkpoints\\R2.pt",
+      "checkpoint_sha256": "e1dbfe15ae846c1bba26f0e9faec70dcdff41fc0dc814b2db5667c6bab52c4bd",
+      "generation": 2,
+      "opponent_id": "J2",
+      "policy_id": "R2",
+      "role": "radar",
+      "selected_step": 10000,
+      "validation_own_mean_return": 0.02025962791733356
+    },
+    {
+      "algorithm_seed": 91003,
+      "checkpoint_path": "local_runs\\formal\\dual_radar_game\\dual_selfplay\\checkpoints\\J3.pt",
+      "checkpoint_sha256": "6aa0a49d07fc4ffff1613b7bb76e7b6897899255651e94de2e1daeb39a171202",
+      "generation": 3,
+      "opponent_id": "R2",
+      "policy_id": "J3",
+      "role": "jammer",
+      "selected_step": 35000,
+      "validation_own_mean_return": 0.499529037311
+    },
+    {
+      "algorithm_seed": 92003,
+      "checkpoint_path": "local_runs\\formal\\dual_radar_game\\dual_selfplay\\checkpoints\\R3.pt",
+      "checkpoint_sha256": "08d8321a76f29421efc8b8b194035aebd6e4cbd6d95993fe53c209c47be09b86",
+      "generation": 3,
+      "opponent_id": "J3",
+      "policy_id": "R3",
+      "role": "radar",
+      "selected_step": 15000,
+      "validation_own_mean_return": 0.025593621618500203
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "iteration": 4,
+  "jammer_br_metadata": {
+    "algorithm_seed": 93104,
+    "environment_id": "DualRadarGameEnv:dual_jammer_mdp_v1:v0.1",
+    "fresh_policy_initialization": true,
+    "global_step": 35000,
+    "heterogeneous_active_rate": 0.13170657775083358,
+    "opponent_checksums": {
+      "PR1": "94d79733974c67637b01f5c40d93de5c56536c4831e8c36d7ed4d7a2fa0bc2c6",
+      "PR2": "894e737e6b5aac215e1f9a0b9cbf6b0f53ad7f34f1caab5d8b72a3d47185ee3e",
+      "PR3": "18ba215a13f13f3123cebdb4a346ac05b48e7adcb2c0dff30247d05abd201023",
+      "R0:NORMAL": "ba7de037141c9b6792755b865328acbe33ae9096ff2c22ca0e2c0dd2ad94dd23",
+      "R1": "53f86acd0ee698eb4204e63cce1d92952fbd5264be46ee945b4151cd7e538b4b",
+      "R2": "02d63d69be370be5a9b20934631e948dca0d6c3c341e0250baa07ba04e15e3e2",
+      "R3": "4b449e9ed84008ce2af66fc8bdb2b80f3812f4431a8b6894602a533e5f5ea025"
+    },
+    "opponent_meta_digest": "42a03a94b1b0d5f36a4c4b3b056d2d05f5c0d40aec6edb4ac484fc1e4205d223",
+    "opponent_policy_ids": [
+      "R0:NORMAL",
+      "R1",
+      "R2",
+      "R3",
+      "PR1",
+      "PR2",
+      "PR3"
+    ],
+    "opponent_weights": {
+      "PR1": 0.005834511963858047,
+      "PR2": 0.343620820674795,
+      "PR3": 0.1273238465160509,
+      "R0:NORMAL": 0.0,
+      "R1": 0.5232208208452961,
+      "R2": 0.0,
+      "R3": 0.0
+    },
+    "policy_id": "PJ4",
+    "pre_expansion_solution_digest": "f42e6b76b7ea4e604ec51a14d5f5111c3a18e064868279e801db84573ec9c83c",
+    "protocol_id": "dual_radar_mappo_psro_v0.1",
+    "resource_capacity": 0.5,
+    "role": "jammer",
+    "validation_jammer_mean_return": 0.21546562047666648,
+    "validation_own_mean_return": 0.21546562047666648,
+    "validation_success_rate": 0.695
+  },
+  "jammer_policy": "PJ4",
+  "jammer_seed": 93104,
+  "new_payoff_cells": 14,
+  "post_payoff": {
+    "jammer_ids": [
+      "J1",
+      "J2",
+      "J3",
+      "PJ1",
+      "PJ2",
+      "PJ3",
+      "PJ4"
+    ],
+    "matrix": [
+      [
+        0.5508045929166667,
+        -0.28263415401333364,
+        0.5305959030416667,
+        -0.016706949553333485,
+        0.6421347865727083,
+        0.34739063508124984,
+        0.6622455170833335,
+        -0.10946998520250024
+      ],
+      [
+        0.2620855534833332,
+        0.2029953247215832,
+        -0.0997524546325419,
+        0.2384195631722499,
+        -0.15531248592537514,
+        0.08209165026316656,
+        0.25165365838366655,
+        0.22223604468466657
+      ],
+      [
+        0.45168285962499993,
+        -0.05768109811025017,
+        0.4886536338383334,
+        -0.03209203773895853,
+        0.49077560098125006,
+        0.37686756394666676,
+        0.49772368170241665,
+        -0.05180524682295851
+      ],
+      [
+        0.33252660323333333,
+        0.14622436081133333,
+        0.3332268923105417,
+        0.17131966255149997,
+        0.2773002108685417,
+        -0.022593655777750143,
+        0.3609673438848333,
+        0.15765008878616665
+      ],
+      [
+        0.24003684302499992,
+        0.26513195035487497,
+        0.1212683221168749,
+        0.17358545639929163,
+        0.07124283620924983,
+        0.2416917236780416,
+        -0.4447981582937085,
+        0.19700158467087495
+      ],
+      [
+        0.2725874116666665,
+        0.1907999324870833,
+        0.34230745424416653,
+        0.26303248669062496,
+        0.3296429871541666,
+        0.10932909704333316,
+        0.20603809343833313,
+        0.21229232189708325
+      ],
+      [
+        0.35987634641666644,
+        0.05530591175916646,
+        0.25650231397249984,
+        0.05920937265916652,
+        0.2811245314891665,
+        0.20838187737916644,
+        0.3583809303711666,
+        0.05116082508749981
+      ]
+    ],
+    "radar_ids": [
+      "R0:NORMAL",
+      "R1",
+      "R2",
+      "R3",
+      "PR1",
+      "PR2",
+      "PR3",
+      "PR4"
+    ]
+  },
+  "post_solution": {
+    "column_deviation_gain": 0.0,
+    "dual_value": 0.1655551198805382,
+    "jammer_meta": {
+      "J1": 0.0,
+      "J2": 0.3089845662838479,
+      "J3": 0.16380855098295707,
+      "PJ1": 0.0,
+      "PJ2": 0.1572716215360951,
+      "PJ3": 0.3699352611971,
+      "PJ4": 0.0
+    },
+    "jammer_support_size": 4,
+    "primal_dual_gap": 0.0,
+    "primal_value": 0.1655551198805382,
+    "radar_meta": {
+      "PR1": 0.005834511963858099,
+      "PR2": 0.3436208206747949,
+      "PR3": 0.1273238465160509,
+      "PR4": 0.0,
+      "R0:NORMAL": 0.0,
+      "R1": 0.5232208208452962,
+      "R2": 0.0,
+      "R3": 0.0
+    },
+    "radar_support_size": 4,
+    "row_deviation_gain": 5.551115123125783e-17,
+    "value": 0.1655551198805382
+  },
+  "pre_expansion_solution_digest": "f42e6b76b7ea4e604ec51a14d5f5111c3a18e064868279e801db84573ec9c83c",
+  "pre_solution": {
+    "column_deviation_gain": 8.326672684688674e-17,
+    "dual_value": 0.16555511988053825,
+    "jammer_meta": {
+      "J1": 0.0,
+      "J2": 0.30898456628384785,
+      "J3": 0.1638085509829572,
+      "PJ1": 0.0,
+      "PJ2": 0.1572716215360951,
+      "PJ3": 0.3699352611970998
+    },
+    "jammer_support_size": 4,
+    "primal_dual_gap": 2.7755575615628914e-17,
+    "primal_value": 0.16555511988053828,
+    "radar_meta": {
+      "PR1": 0.005834511963858047,
+      "PR2": 0.343620820674795,
+      "PR3": 0.1273238465160509,
+      "R0:NORMAL": 0.0,
+      "R1": 0.5232208208452961,
+      "R2": 0.0,
+      "R3": 0.0
+    },
+    "radar_support_size": 4,
+    "row_deviation_gain": 0.0,
+    "value": 0.16555511988053828
+  },
+  "radar_br_metadata": {
+    "algorithm_seed": 94104,
+    "environment_id": "DualRadarGameEnv:dual_jammer_mdp_v1:v0.1",
+    "fresh_policy_initialization": true,
+    "global_step": 15000,
+    "heterogeneous_active_rate": 0.08196207490988873,
+    "opponent_checksums": {
+      "J1": "68cf46f6cdfd5cfa6b6b3db62d194ff75ddeb06d5fe1e4f381aa6817a51f9b15",
+      "J2": "ff4dfd80e519026729cf814fc5eb5e86b1f46b3531173b4e9385021e281ce93b",
+      "J3": "53bff95d27ea454386a5e7f3248e6d57b47f3bdba214db6260276f71a74824a4",
+      "PJ1": "5aa19a29bd2cf6a8d1418f33b6dd3e1c5a3c68788888a3da3e5f9cf432986139",
+      "PJ2": "7a7a568f77ab51cd83d46bb5d5b296bea244c9447a06614c4fcb38445131a230",
+      "PJ3": "600d2942d86c7dc6424301342dada3ab819f224a452ce2bf1a0bdf048e0653c3"
+    },
+    "opponent_meta_digest": "f2fa104de97c5a6d88bb48e200e5d84b141c84c6fbbbe81b1a69f55e8a1679f8",
+    "opponent_policy_ids": [
+      "J1",
+      "J2",
+      "J3",
+      "PJ1",
+      "PJ2",
+      "PJ3"
+    ],
+    "opponent_weights": {
+      "J1": 0.0,
+      "J2": 0.30898456628384785,
+      "J3": 0.1638085509829572,
+      "PJ1": 0.0,
+      "PJ2": 0.1572716215360951,
+      "PJ3": 0.3699352611970998
+    },
+    "policy_id": "PR4",
+    "pre_expansion_solution_digest": "f42e6b76b7ea4e604ec51a14d5f5111c3a18e064868279e801db84573ec9c83c",
+    "protocol_id": "dual_radar_mappo_psro_v0.1",
+    "resource_capacity": 0.5,
+    "role": "radar",
+    "validation_jammer_mean_return": 0.18501817832124995,
+    "validation_own_mean_return": -0.18501817832124995,
+    "validation_success_rate": 0.7
+  },
+  "radar_policy": "PR4",
+  "radar_seed": 94104
+}

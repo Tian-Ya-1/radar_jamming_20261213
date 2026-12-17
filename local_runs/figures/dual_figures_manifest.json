@@ -1,0 +1,41 @@
+{
+  "generated_files": [
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\figures\\dual_selfplay_crossplay_heatmap.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\figures\\dual_selfplay_checkpoint_selection.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\figures\\dual_psro_restricted_game_value.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\figures\\dual_psro_br_checkpoint_selection.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\figures\\dual_psro_final_crossplay_heatmap.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\figures\\dual_psro_closure_progression.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\figures\\dual_cooperation_pattern_analysis.png",
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\figures\\dual_vs_single_game_comparison.png"
+  ],
+  "generator": "algorithms.plotting.dual_game_plots",
+  "input_root": "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\formal",
+  "output_dir": "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\figures",
+  "source_files": {
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\formal\\dual_radar_game\\dual_psro\\full_game_val_crossplay.csv": {
+      "sha256": "3be9f4e8d3e1b0a10773bbde87b5407f3e3661c7a7aabc83847b8f8716a8097c",
+      "size_bytes": 199420
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\formal\\dual_radar_game\\dual_psro\\iteration_1.json": {
+      "sha256": "a39f1a54647af23c998e92f6314512a78673bedf370d00c95ea2109e42496bd1",
+      "size_bytes": 4867
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\formal\\dual_radar_game\\dual_selfplay\\game_val_crossplay.csv": {
+      "sha256": "b9d73a61a6628c9a24b0e9026e4cf95fde1cb7eacb7daaea2b39c7223e084f96",
+      "size_bytes": 17127
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\formal\\dual_radar_game\\dual_selfplay\\manifest.json": {
+      "sha256": "08eeb1922447e35adaeeceaa48b107ed6373dd5ca74804ab288b4d7c36a124e1",
+      "size_bytes": 28631
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\formal\\dual_radar_game\\final_closure_audit\\final_closure_audit.json": {
+      "sha256": "aad687eccb077eb9ba627442668751be017f2f91032417b8a56048ea4e48b1aa",
+      "size_bytes": 10113
+    },
+    "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\formal\\single_radar_game\\final_closure_audit\\final_closure_audit.json": {
+      "sha256": "c6230aa3d591070a9e000e0a4037f5e2d9807e422ef120af8683afdde41451eb",
+      "size_bytes": 8052
+    }
+  }
+}
