@@ -104,7 +104,7 @@ from algorithms.game.selfplay import (
 
 # ==================== 直接运行配置（VS Code 点击 ▶️ 时生效） ====================
 # 命令行显式传参时，以下默认值会被命令行参数覆盖。
-RUN_MODE = "smoke"  # "smoke"（快速调试 -> local_runs/debug/dual_psro）| "formal"（正式 8 轮 -> local_runs/formal/dual_radar_game/psro）
+RUN_MODE = "smoke"  # "smoke"（快速调试 -> local_runs/debug/dual_psro）| "formal"（正式 12 轮 -> local_runs/formal/dual_radar_game/dual_psro）
 DEVICE = "cpu"      # "cpu" | "cuda"（正式全量实验建议改为 "cuda"）
 # ==============================================================================
 
@@ -118,7 +118,7 @@ DUAL_PROBE_AUDIT_STOP = 2_111_200
 DUAL_FULL_GAME_VAL_START = 2_111_200
 DUAL_FULL_GAME_VAL_STOP = 2_112_200
 
-# 预冻结的 8 轮 2v1 PSRO 扩充随机种子：(干扰机团队 MAPPO BR 种子, 雷达 PPO BR 种子)
+# 预冻结的 12 轮 2v1 PSRO 扩充随机种子：(干扰机团队 MAPPO BR 种子, 雷达 PPO BR 种子)
 DUAL_PSRO_ITERATION_SEEDS: tuple[tuple[int, int], ...] = (
     (93101, 94101),
     (93102, 94102),
@@ -128,6 +128,10 @@ DUAL_PSRO_ITERATION_SEEDS: tuple[tuple[int, int], ...] = (
     (93106, 94106),
     (93107, 94107),
     (93108, 94108),
+    (93109, 94109),
+    (93110, 94110),
+    (93111, 94111),
+    (93112, 94112),
 )
 DUAL_JAMMER_PROBE_SEED = 93999
 DUAL_RADAR_PROBE_SEED = 94999

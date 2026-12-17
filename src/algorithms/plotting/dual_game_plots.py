@@ -162,11 +162,14 @@ def _plot_psro_trajectory(
     eps_iters: list[int] = []
     eps_totals: list[float] = []
 
+    psro_last_iter = 0
     for stage_idx, stage_dir in enumerate(stage_dirs):
         paths = sorted(stage_dir.glob("iteration_*.json"), key=psro_iteration_number)
         for idx, path in enumerate(paths):
             payload = read_plot_json(path)
             iteration = int(payload["iteration"])
+            if stage_idx == 0:
+                psro_last_iter = max(psro_last_iter, iteration)
             pre_value = float(dict(payload["pre_solution"])["value"])  # type: ignore[arg-type]
             post_value = float(dict(payload["post_solution"])["value"])  # type: ignore[arg-type]
             if stage_idx == 0 and idx == 0:
@@ -178,10 +181,10 @@ def _plot_psro_trajectory(
             eps_totals.append(_iteration_exploitability(payload))
 
     dev_exploit_path = psro_dir / "exploitability.json"
-    if dev_exploit_path.is_file():
+    if dev_exploit_path.is_file() and psro_last_iter > 0:
         dev_payload = read_plot_json(dev_exploit_path)
-        if 8 not in eps_iters:
-            eps_iters.append(8)
+        if psro_last_iter not in eps_iters:
+            eps_iters.append(psro_last_iter)
             eps_totals.append(float(dev_payload["epsilon_total"]))
 
     sorted_eps = sorted(zip(eps_iters, eps_totals), key=lambda pair: pair[0])
@@ -207,22 +210,24 @@ def _plot_psro_trajectory(
             return f"{promoted_label}\n({step_text}, {eps}-ep)"
         return f"{promoted_label}\n({step_text})"
 
-    if max(iterations) >= 9 and cont_dir is not None and cont_dir.is_dir():
+    has_cont = cont_dir is not None and cont_dir.is_dir()
+    has_cont_v2 = cont_v2_dir is not None and cont_v2_dir.is_dir()
+    if max(iterations) >= 9 and has_cont:
         ax_val.axvline(8.5, color="gray", linestyle=":", linewidth=1.2)
         ax_val.text(
             8.58,
             min(values),
-            _stage_tag(cont_dir, "+J_EXT1"),
+            _stage_tag(cont_dir, "+J_EXT1"),  # type: ignore[arg-type]
             fontsize=7.5,
             color="dimgray",
             va="bottom",
         )
-    if max(iterations) >= 11 and cont_v2_dir is not None and cont_v2_dir.is_dir():
+    if max(iterations) >= 11 and has_cont_v2:
         ax_val.axvline(10.5, color="gray", linestyle=":", linewidth=1.2)
         ax_val.text(
             10.58,
             min(values),
-            _stage_tag(cont_v2_dir, "+J_EXT2"),
+            _stage_tag(cont_v2_dir, "+J_EXT2"),  # type: ignore[arg-type]
             fontsize=7.5,
             color="dimgray",
             va="bottom",
@@ -255,7 +260,7 @@ def _plot_psro_trajectory(
             fontsize=7.5,
         )
 
-    # 右图：(b) 近似可利用度曲线 + 3 次 100k 独立闭合审计点
+    # 右图：(b) 近似可利用度曲线 + 100k 独立闭合审计点
     ax_eps.plot(
         eps_iters,
         eps_totals,
@@ -267,7 +272,7 @@ def _plot_psro_trajectory(
     threshold = 0.20
     audit_points: list[tuple[int, float, bool, str]] = []
     for iter_x, path, tag in (
-        (8, psro_audit_path, "8-round audit"),
+        (psro_last_iter or max(iterations), psro_audit_path, "PSRO audit"),
         (10, cont_audit_path, "Phase-3.1 audit"),
         (12, cont_v2_audit_path, "Phase-3.2 audit"),
     ):
@@ -290,9 +295,9 @@ def _plot_psro_trajectory(
         linewidth=1.6,
         label=f"Acceptance threshold ({threshold:.2f})",
     )
-    if max(iterations) >= 9:
+    if max(iterations) >= 9 and has_cont:
         ax_eps.axvline(8.5, color="gray", linestyle=":", linewidth=1.2)
-    if max(iterations) >= 11:
+    if max(iterations) >= 11 and has_cont_v2:
         ax_eps.axvline(10.5, color="gray", linestyle=":", linewidth=1.2)
 
     plotted_fail = False
@@ -371,10 +376,16 @@ def _plot_closure_progression(
     output_dir: Path,
     dpi: int,
 ) -> list[Path]:
-    """对比 8 轮初始与可选续训阶段的 100k 独立闭合审计双侧及总可利用度。"""
+    """对比主 PSRO 与可选续训阶段的 100k 独立闭合审计双侧及总可利用度。"""
 
+    n_rounds = (
+        len(list(psro_dir.glob("iteration_*.json")))
+        if psro_dir is not None and psro_dir.is_dir()
+        else 8
+    )
+    psro_prefix = f"{n_rounds}-round PSRO" if n_rounds > 0 else "PSRO"
     stages: list[tuple[str, dict[str, object]]] = [
-        (_stage_budget_label("8-round PSRO", psro_dir), read_plot_json(psro_audit_path))
+        (_stage_budget_label(psro_prefix, psro_dir), read_plot_json(psro_audit_path))
     ]
     if cont_audit_path is not None and cont_audit_path.is_file():
         stages.append(
