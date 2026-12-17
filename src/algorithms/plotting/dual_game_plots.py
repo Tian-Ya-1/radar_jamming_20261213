@@ -3,13 +3,15 @@
 VS Code 直接运行（默认读取 ``local_runs/formal`` -> 输出至 ``local_runs/figures``）：
     python src/algorithms/plotting/dual_game_plots.py
 
-生成 6 张 300-DPI 出版级插图：
+生成 8 张 300-DPI 出版级插图：
 1. ``dual_selfplay_crossplay_heatmap.png``：Phase-2 2v1 交替自博弈交叉对战收益热力图；
-2. ``dual_psro_restricted_game_value.png``：12 轮受限纳什博弈价值与可利用度演化双子图（含 Phase-3.1/3.2 跃迁）；
-3. ``dual_psro_final_crossplay_heatmap.png``：最终 17×16 冻结策略种群 1000 回合交叉对战热力图；
-4. ``dual_psro_closure_progression.png``：三阶段（8 轮 / Phase-3.1 / Phase-3.2）100k 步闭合审计对比图；
-5. ``dual_cooperation_pattern_analysis.png``：2v1 纳什均衡下双机联合干扰样式热力图与协同分工柱状图；
-6. ``dual_vs_single_game_comparison.png``：等总预算下 1v1 PPO-PSRO 与 2v1 MAPPO-PSRO 纳什均衡性能对比图。
+2. ``dual_selfplay_checkpoint_selection.png``：Phase-2 2v1 交替自博弈各阶段最优 checkpoint 选中步数与验证收益；
+3. ``dual_psro_restricted_game_value.png``：受限纳什博弈价值与可利用度演化双子图（含可选续训分界）；
+4. ``dual_psro_br_checkpoint_selection.png``：2v1 PSRO 各轮干扰机/雷达近似最优响应（BR）checkpoint 选中步数与收益；
+5. ``dual_psro_final_crossplay_heatmap.png``：最终冻结策略种群 1000 回合交叉对战热力图；
+6. ``dual_psro_closure_progression.png``：100k 步独立闭合审计对比图；
+7. ``dual_cooperation_pattern_analysis.png``：2v1 纳什均衡下双机联合干扰样式热力图与协同分工柱状图；
+8. ``dual_vs_single_game_comparison.png``：等总预算下 1v1 PPO-PSRO 与 2v1 MAPPO-PSRO 纳什均衡性能对比图。
 """
 
 from __future__ import annotations
@@ -626,6 +628,111 @@ def _plot_1v1_vs_2v1_comparison(
     )
 
 
+def _plot_dual_selfplay_checkpoint_selection(
+    manifest_path: Path,
+    output_dir: Path,
+    *,
+    dpi: int,
+) -> list[Path]:
+    """绘制 2v1 交替自博弈各阶段（J1..R3）最优 checkpoint 的选中步数及验证自身收益。"""
+
+    payload = read_plot_json(manifest_path)
+    stages = list(payload["stages"])  # type: ignore[arg-type]
+    labels: list[str] = []
+    steps: list[float] = []
+    own_returns: list[float] = []
+    for raw in stages:
+        record = dict(raw)  # type: ignore[arg-type]
+        labels.append(str(record["policy_id"]))
+        step_val = record.get("selected_step", record.get("global_step", 0))
+        steps.append(float(step_val))
+        own_returns.append(float(record["validation_own_mean_return"]))
+
+    fig, ax = plt.subplots(figsize=(7.2, 4.4))
+    x = list(range(len(labels)))
+    ax.plot(x, steps, marker="o", linewidth=1.6, color="tab:blue")
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels)
+    upper = max(max(steps, default=1.0) * 1.18, 1.0)
+    ax.set_ylim(0.0, upper)
+    ax.set_title("2v1 Self-Play selected checkpoints")
+    ax.set_xlabel("Newly trained policy")
+    ax.set_ylabel("Selected environment step")
+    for idx, (step, own_return) in enumerate(zip(steps, own_returns, strict=True)):
+        ax.text(idx, step, f"  V={own_return:.3f}", va="bottom", fontsize=8)
+    return save_figure(
+        fig,
+        output_dir,
+        "dual_selfplay_checkpoint_selection",
+        dpi=dpi,
+        log_tag="DUAL_PLOTS",
+    )
+
+
+def _plot_dual_psro_br_checkpoint_selection(
+    *,
+    psro_dir: Path,
+    cont_dir: Path | None,
+    cont_v2_dir: Path | None,
+    output_dir: Path,
+    dpi: int,
+) -> list[Path]:
+    """绘制 2v1 PSRO 各轮干扰机/雷达近似最优响应（BR）被选中 checkpoint 的步数与收益。"""
+
+    stage_dirs = [psro_dir]
+    if cont_dir is not None and cont_dir.is_dir():
+        stage_dirs.append(cont_dir)
+    if cont_v2_dir is not None and cont_v2_dir.is_dir():
+        stage_dirs.append(cont_v2_dir)
+
+    iterations: list[int] = []
+    jammer_steps: list[float] = []
+    radar_steps: list[float] = []
+    jammer_returns: list[float] = []
+    radar_returns: list[float] = []
+    for stage_dir in stage_dirs:
+        paths = sorted(stage_dir.glob("iteration_*.json"), key=psro_iteration_number)
+        for path in paths:
+            payload = read_plot_json(path)
+            jammer = dict(payload["jammer_br_metadata"])  # type: ignore[arg-type]
+            radar = dict(payload["radar_br_metadata"])  # type: ignore[arg-type]
+            iterations.append(int(payload["iteration"]))
+            jammer_steps.append(float(jammer["global_step"]))
+            radar_steps.append(float(radar["global_step"]))
+            jammer_returns.append(float(jammer["validation_own_mean_return"]))
+            radar_returns.append(float(radar["validation_own_mean_return"]))
+
+    fig, ax = plt.subplots(figsize=(7.6, 4.7))
+    ax.plot(iterations, jammer_steps, marker="o", linewidth=1.6, label="Jammer team BR")
+    ax.plot(iterations, radar_steps, marker="s", linewidth=1.6, label="Radar BR")
+    ax.set_xticks(iterations)
+    upper = max(max(jammer_steps + radar_steps, default=1.0) * 1.23, 1.0)
+    ax.set_ylim(0.0, upper)
+    ax.set_title("2v1 MAPPO-PSRO approximate-BR checkpoint selection")
+    ax.set_xlabel("PSRO iteration")
+    ax.set_ylabel("Selected environment step")
+    for iteration, step, own_return in zip(
+        iterations, jammer_steps, jammer_returns, strict=True
+    ):
+        ax.text(
+            iteration, step, f" J:{own_return:.2f}", va="bottom", ha="left", fontsize=7
+        )
+    for iteration, step, own_return in zip(
+        iterations, radar_steps, radar_returns, strict=True
+    ):
+        ax.text(
+            iteration, step, f" R:{own_return:.2f}", va="top", ha="right", fontsize=7
+        )
+    ax.legend(frameon=False)
+    return save_figure(
+        fig,
+        output_dir,
+        "dual_psro_br_checkpoint_selection",
+        dpi=dpi,
+        log_tag="DUAL_PLOTS",
+    )
+
+
 def _write_manifest(
     *,
     input_root: Path,
@@ -723,7 +830,7 @@ def generate_all(
         psro_audit,
     )
 
-    # 1. Phase-2 2v1 自博弈交叉对战热力图
+    # 1. Phase-2 2v1 自博弈交叉对战热力图 & checkpoint 选中图
     phase2_csv = phase2_dir / "game_val_crossplay.csv"
     _run_if_ready(
         [phase2_csv],
@@ -735,8 +842,17 @@ def generate_all(
             dpi=dpi,
         ),
     )
+    phase2_manifest = phase2_dir / "manifest.json"
+    _run_if_ready(
+        [phase2_manifest],
+        lambda: _plot_dual_selfplay_checkpoint_selection(
+            phase2_manifest,
+            output_dir,
+            dpi=dpi,
+        ),
+    )
 
-    # 2. 受限博弈值与可利用度演化曲线
+    # 2. 受限博弈值与可利用度演化曲线 & BR checkpoint 选中图
     _run_if_ready(
         [psro_dir / "iteration_1.json", latest_audit],
         lambda: _plot_psro_trajectory(
@@ -746,6 +862,16 @@ def generate_all(
             psro_audit_path=psro_audit,
             cont_audit_path=cont_audit,
             cont_v2_audit_path=cont_v2_audit,
+            output_dir=output_dir,
+            dpi=dpi,
+        ),
+    )
+    _run_if_ready(
+        [psro_dir / "iteration_1.json"],
+        lambda: _plot_dual_psro_br_checkpoint_selection(
+            psro_dir=psro_dir,
+            cont_dir=cont_dir,
+            cont_v2_dir=cont_v2_dir,
             output_dir=output_dir,
             dpi=dpi,
         ),
