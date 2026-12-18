@@ -104,3 +104,31 @@ def build_dual_observation_space(
             "time": spaces.Box(0.0, 1.0, shape=(1,), dtype=np.float32),
         }
     )
+
+
+def build_team_observation_space(
+    *,
+    n_modes: int,
+    fully_observable: bool,
+) -> spaces.Dict:
+    """Build the 2v2 networked radar team-game observation space.
+
+    Exposes the mode and threat of both networked radars, their fused network
+    threat, the remaining resource of both cooperative jammers, and normalized
+    episode time.
+    """
+    if not fully_observable:
+        raise ValueError("TeamRadarGameEnv v0.1 currently requires fully_observable=True")
+    return spaces.Dict(
+        {
+            "mode_1": spaces.Box(0.0, 1.0, shape=(n_modes,), dtype=np.float32),
+            "mode_2": spaces.Box(0.0, 1.0, shape=(n_modes,), dtype=np.float32),
+            "threat_1": spaces.Box(0.0, 1.0, shape=(1,), dtype=np.float32),
+            "threat_2": spaces.Box(0.0, 1.0, shape=(1,), dtype=np.float32),
+            "network_threat": spaces.Box(0.0, 1.0, shape=(1,), dtype=np.float32),
+            "resource_1": spaces.Box(0.0, 1.0, shape=(1,), dtype=np.float32),
+            "resource_2": spaces.Box(0.0, 1.0, shape=(1,), dtype=np.float32),
+            "time": spaces.Box(0.0, 1.0, shape=(1,), dtype=np.float32),
+        }
+    )
+

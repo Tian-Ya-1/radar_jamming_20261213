@@ -50,3 +50,10 @@ DUAL_GAME_TOTAL_STEPS = 75_000                             # 75,000 步（2v1 10
 DUAL_GAME_EVALUATION_INTERVAL = DUAL_MAPPO_VALIDATION_INTERVAL_STEPS  # 5,000 步（每轮 15 个验证点）
 DUAL_GAME_META_EPISODES = 800                              # 经验支付矩阵每格统一评估 800 回合（抑制 LP 向下偏差与支撑集坍缩）
 
+# ==================== 拓展研究：2v2 组网雷达团队零和博弈 MAPPO-PSRO 统一预算 ====================
+TEAM_GAME_TOTAL_STEPS = 75_000                             # 75,000 步（2v2 双侧 CTDE MAPPO 单轮 BR 统一训练预算）
+TEAM_GAME_EVALUATION_INTERVAL = DUAL_MAPPO_VALIDATION_INTERVAL_STEPS  # 5,000 步（每轮 15 个验证点）
+TEAM_GAME_META_EPISODES = 800                              # 经验支付矩阵每格统一评估 800 回合（低方差经验博弈）
+TEAM_GAME_AUDIT_PROBE_TOTAL_STEPS = GAME_CLOSURE_AUDIT_PROBE_TOTAL_STEPS  # 100,000 步独立闭合审计外部探针
+
+

@@ -9,6 +9,9 @@ from radar_jamming_env.envs import (
     EnvState,
     RadarJammingEnv,
     SingleRadarGameEnv,
+    TeamEnvState,
+    TeamJammerActionSpec,
+    TeamRadarGameEnv,
 )
 from radar_jamming_env.scenario import ScenarioConfig, load_scenario
 from radar_jamming_env.spaces import ActionSpec
@@ -42,6 +45,12 @@ if "DualRadarGame-v0" not in registry:
         entry_point="radar_jamming_env.envs:DualRadarGameEnv",
     )
 
+if "TeamRadarGame-v0" not in registry:
+    register(
+        id="TeamRadarGame-v0",
+        entry_point="radar_jamming_env.envs:TeamRadarGameEnv",
+    )
+
 __all__ = [
     "ActionSpec",
     "DualEnvState",
@@ -54,5 +63,8 @@ __all__ = [
     "RadarJammingEnv",
     "ScenarioConfig",
     "SingleRadarGameEnv",
+    "TeamEnvState",
+    "TeamJammerActionSpec",
+    "TeamRadarGameEnv",
     "load_scenario",
 ]

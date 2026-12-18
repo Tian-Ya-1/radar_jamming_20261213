@@ -52,8 +52,12 @@ RUNNABLE_SCRIPTS = (
     "src/algorithms/game/dual_psro.py",
     "src/algorithms/game/dual_psro_continuation.py",
     "src/algorithms/game/dual_psro_final_audit.py",
+    "src/algorithms/game/team_selfplay.py",
+    "src/algorithms/game/team_psro.py",
+    "src/algorithms/game/team_psro_final_audit.py",
     "src/algorithms/plotting/result_plots.py",
     "src/algorithms/plotting/dual_game_plots.py",
+    "src/algorithms/plotting/team_game_plots.py",
     "src/algorithms/plotting/training_plots.py",
     "src/algorithms/plotting/loss_plots.py",
 )
@@ -313,6 +317,10 @@ def test_centralized_budgets_are_consistent() -> None:
     assert budgets.DUAL_GAME_TOTAL_STEPS == 75_000
     assert budgets.DUAL_GAME_EVALUATION_INTERVAL == 5_000
     assert budgets.DUAL_GAME_META_EPISODES == 800
+    assert budgets.TEAM_GAME_TOTAL_STEPS == 75_000
+    assert budgets.TEAM_GAME_EVALUATION_INTERVAL == 5_000
+    assert budgets.TEAM_GAME_META_EPISODES == 800
+    assert budgets.TEAM_GAME_AUDIT_PROBE_TOTAL_STEPS == 100_000
 
     from algorithms.common.config import linear_lr_schedule
 

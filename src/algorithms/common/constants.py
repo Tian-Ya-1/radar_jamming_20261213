@@ -13,3 +13,7 @@ SINGLE_RADAR_GAME_ENV_ID = "SingleRadarGameEnv:thesis_mdp:phase1-ae71c611"
 
 # 拓展研究：2v1 双干扰机协同对抗自适应雷达零和马尔可夫博弈环境标识
 DUAL_RADAR_GAME_ENV_ID = "DualRadarGameEnv:dual_jammer_mdp_v1:v0.1"
+
+# 拓展研究：2v2 双干扰机协同对抗双组网雷达零和团队博弈环境标识
+TEAM_RADAR_GAME_ENV_ID = "TeamRadarGameEnv:team_radar_mdp_v1:v0.1"
+

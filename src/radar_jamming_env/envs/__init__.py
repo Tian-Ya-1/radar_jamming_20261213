@@ -14,6 +14,11 @@ from radar_jamming_env.envs.single_radar_env import (
     RadarJammingEnv as BaseRadarJammingEnv,
 )
 from radar_jamming_env.envs.single_radar_game_env import SingleRadarGameEnv
+from radar_jamming_env.envs.team_radar_game_env import (
+    TeamEnvState,
+    TeamJammerActionSpec,
+    TeamRadarGameEnv,
+)
 
 # The reward-aligned branch makes the aligned environments the public defaults.
 # Base classes remain exported for regression tests and historical reproduction.
@@ -31,4 +36,7 @@ __all__ = [
     "RewardAlignedDualJammerRadarEnv",
     "RewardAlignedRadarJammingEnv",
     "SingleRadarGameEnv",
+    "TeamEnvState",
+    "TeamJammerActionSpec",
+    "TeamRadarGameEnv",
 ]

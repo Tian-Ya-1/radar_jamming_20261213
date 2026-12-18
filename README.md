@@ -20,15 +20,15 @@
 
 ```text
 protocols/                            论文实验协议（YAML，未改动）
-src/radar_jamming_env/                雷达仿真环境（含拓展 2v1 零和博弈环境 DualRadarGameEnv）
+src/radar_jamming_env/                雷达仿真环境（含 2v1 DualRadarGameEnv 与 2v2 组网雷达 TeamRadarGameEnv）
 src/algorithms/
   common/                             公共基础设施（冻结常量、集中预算 budgets.py、统一 YAML 协议校验、路径、种子、回调、直跑CLI、bootstrap、报告）
   agents/                             纯算法与网络定义（TabularQ/DQN/PPO/LSTM/Hybrid/QMIX/MAPPO/LP）
   trainers/                           各算法独立可运行训练器（含公共底座 on_policy_common.py / dual_common.py，使单算法文件聚焦核心训练循环）
-  game/                               第 7 章 1v1 零和博弈（population / selfplay / psro / continuation / final_a / audit）与拓展 2v1 协同博弈（dual_selfplay / dual_psro / dual_psro_final_audit / dual_psro_continuation）
+  game/                               第 7 章 1v1 零和博弈、2v1 协同博弈（dual_*）与 2v2 组网雷达团队博弈（team_selfplay / team_psro / team_psro_final_audit）
   pipelines/                          第 4/5 章整章 6 算法正式对比套件（formal_suite.py）
-  plotting/                           只读论文结果主图、训练曲线、损失图与 2v1 博弈插图脚本（result_plots / training_plots / loss_plots / dual_game_plots / plot_utils）
-tests/                                目录规范测试（test_layout.py）、环境与算法回归测试（test_algorithms_smoke.py / test_dual_radar_game_env.py / test_dual_game_algorithms_smoke.py / test_plots.py）
+  plotting/                           只读论文结果主图、训练曲线、损失图、2v1 插图（dual_game_plots）与 2v2 团队博弈插图（team_game_plots）
+tests/                                目录规范测试（test_layout.py）、环境与算法回归测试（含 2v1 与 2v2 博弈及绘图回归测试）
 local_runs/                           本地正式实验产物与出版级插图输出目录（历史冻结结果保留于 tag code-v1.0..code_v8.0 / thesis-v1.0..thesis_v3.0）
 ```
 
@@ -61,6 +61,10 @@ python -m pip install -e . --no-deps
 | 13 | 拓展研究（2v1）：Phase-3 12 轮 MAPPO-PSRO | `src/algorithms/game/dual_psro.py` | `RUN_MODE="formal"`, `DEVICE="cuda"` | `local_runs/formal/dual_radar_game/dual_psro` |
 | 14 | 拓展研究（2v1）：最终 100k 独立闭合审计 | `src/algorithms/game/dual_psro_final_audit.py` | `RUN_MODE="formal"`, `DEVICE="cuda"` | `local_runs/formal/dual_radar_game/final_closure_audit` |
 | 15 | 拓展研究（2v1）：生成全部 8 张 2v1 博弈研究插图 | `src/algorithms/plotting/dual_game_plots.py` | `INPUT_ROOT`, `OUTPUT_DIR`, `DPI=300` | `local_runs/figures` |
+| 16 | 拓展研究（2v2）：Phase-2 交替自博弈（双侧 MAPPO vs MAPPO） | `src/algorithms/game/team_selfplay.py` | `RUN_MODE="formal"`, `DEVICE="cuda"` | `local_runs/formal/team_radar_game/team_selfplay` |
+| 17 | 拓展研究（2v2）：Phase-3 12 轮双侧 CTDE MAPPO-PSRO | `src/algorithms/game/team_psro.py` | `RUN_MODE="formal"`, `DEVICE="cuda"` | `local_runs/formal/team_radar_game/team_psro` |
+| 18 | 拓展研究（2v2）：最终 100k 双侧独立闭合审计 | `src/algorithms/game/team_psro_final_audit.py` | `RUN_MODE="formal"`, `DEVICE="cuda"` | `local_runs/formal/team_radar_game/final_closure_audit` |
+| 19 | 拓展研究（2v2）：生成全部 8 张 2v2 团队博弈研究插图 | `src/algorithms/plotting/team_game_plots.py` | `INPUT_ROOT`, `OUTPUT_DIR`, `DPI=300` | `local_runs/figures` |
 
 > 正式实验不得根据最终 holdout / closure audit 结果反向更换 seed、增加预算或调参。
 
@@ -111,6 +115,24 @@ python src/algorithms/plotting/dual_game_plots.py
   7. `dual_cooperation_pattern_analysis.png`
   8. `dual_vs_single_game_comparison.png`
 
+## 拓展研究：`TeamRadarGameEnv`（2v2 组网雷达团队对抗博弈，双侧 CTDE MAPPO-PSRO）
+
+本模块进一步将 2v1 扩展为 **2v2 团队对抗零和马尔可夫博弈** `TeamRadarGameEnv`（Gymnasium ID：`TeamRadarGame-v0`，配置 `team_radar_mdp_v1.yaml`）：
+
+- **显式目标分配与组网协同机制**：
+  - 蓝方 2 架干扰机：每架具备按目标数等比配给的初始能量 `[0.78, 1.0]`（总预算 `[1.56, 2.0]`），每步在 `19` 个离散动作（`NO_JAM` + 目标雷达 `R1/R2` × 3 样式 × 3 强度）中独立决策（蓝方联合动作空间 `19 × 19 = 361`）；支持“异构集火”、“同构集火”、“分兵牵制”、“单机掩护”与“双机静默”五类战术分工。
+  - 红方 2 部组网雷达：各自维护独立模式与威胁度，每步各自选择 4 种 ECCM 之一（红方联合动作空间 `4 × 4 = 16`），通过组网数据链提供同伴高阶引导（Networked Cueing：`SEARCH=0, ACQUIRE=0.04, TRACK=0.10, HIGH_THREAT=0.16`），联合防空威胁按概率并集融合 `threat_net = 1 - (1 - threat_1)(1 - threat_2)`，蓝方需同时压制两部雷达至 `< 0.10` 方可获胜。
+- **双侧对称 CTDE MAPPO-PSRO 与专属种子分区**：
+  - 蓝方与红方均采用独立双 Actor + 14 维中心化 Critic 的 `DualMAPPOAgent`，训练/评估统一预算为 `75,000` 步/轮 + `800` 回合/格经验支付矩阵 + `100,000` 步 1000 回合独立闭合审计；种子分区 `3_000_000..3_121_000` 与 1v1 / 2v1 严格隔离。
+- **命令行一键运行（GPU）**：
+
+```bat
+python src/algorithms/game/team_selfplay.py --canonical --device cuda
+python src/algorithms/game/team_psro.py --canonical --device cuda
+python src/algorithms/game/team_psro_final_audit.py --canonical --device cuda
+python src/algorithms/plotting/team_game_plots.py
+```
+
 ## 单算法独立调试（第 4/5 章各算法单独打断点）
 
 如果只想单独运行或断点调试某一个单干扰机算法，直接打开下列对应 `.py` 文件点击 ▶️（默认 `smoke` 几秒跑完；改 `RUN_MODE = "formal"` 则单跑完整预算至 `local_runs/standalone/`）：
@@ -135,7 +157,7 @@ pytest tests/test_layout.py -v
 :: 在 RadarWork 环境中运行全算法 --smoke 训练/保存/重载/确定性回归测试
 pytest tests/test_algorithms_smoke.py -v
 
-:: 运行 2v1 博弈环境、MAPPO-PSRO 全链路 smoke 与论文图表生成回归测试
-pytest tests/test_dual_radar_game_env.py tests/test_dual_game_algorithms_smoke.py tests/test_plots.py -v
+:: 运行 2v1 与 2v2 博弈环境、MAPPO-PSRO 全链路 smoke 与论文图表生成回归测试
+pytest tests/test_dual_radar_game_env.py tests/test_dual_game_algorithms_smoke.py tests/test_team_radar_game_env.py tests/test_team_game_algorithms_smoke.py tests/test_plots.py -v
 ```
 
