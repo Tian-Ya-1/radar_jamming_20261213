@@ -215,20 +215,30 @@ class DualEmpiricalGame:
         radar_population: PolicyPopulation,
         episode_seeds: Sequence[int] | range,
     ) -> int:
+        missing = [
+            (jammer_id, radar_id)
+            for jammer_id in jammer_population.ids
+            for radar_id in radar_population.ids
+            if self.get_payoff(jammer_id, radar_id) is None
+        ]
+        total_missing = len(missing)
         added = 0
-        for jammer_id in jammer_population.ids:
-            for radar_id in radar_population.ids:
-                if self.get_payoff(jammer_id, radar_id) is not None:
-                    continue
-                summary = evaluate_dual_match(
-                    jammer_population[jammer_id],  # type: ignore[arg-type]
-                    radar_population[radar_id],  # type: ignore[arg-type]
-                    episode_seeds,
-                    deterministic=True,
-                    policy_seed=99301,
+        for jammer_id, radar_id in missing:
+            summary = evaluate_dual_match(
+                jammer_population[jammer_id],  # type: ignore[arg-type]
+                radar_population[radar_id],  # type: ignore[arg-type]
+                episode_seeds,
+                deterministic=True,
+                policy_seed=99301,
+            )
+            self.set_payoff(jammer_id, radar_id, summary.jammer_mean_return)
+            added += 1
+            if total_missing >= 10 and (added % 10 == 0 or added == total_missing):
+                print(
+                    f"[DUAL-PSRO][PAYOFF] {added}/{total_missing} "
+                    f"({100.0 * added / total_missing:5.1f}%)",
+                    flush=True,
                 )
-                self.set_payoff(jammer_id, radar_id, summary.jammer_mean_return)
-                added += 1
         return added
 
 
@@ -487,6 +497,7 @@ def dual_population_crossplay(
     """对 2v1 干扰机种群与雷达种群的全部策略组合做确定性交叉对战评估。"""
 
     rows: list[dict[str, object]] = []
+    total_cells = len(jammer_population.ids) * len(radar_population.ids)
     for jammer_id in jammer_population.ids:
         for radar_id in radar_population.ids:
             summary = evaluate_dual_match(
@@ -498,6 +509,12 @@ def dual_population_crossplay(
             )
             rows.append(
                 {"jammer": jammer_id, "radar": radar_id, **dual_summary_dict(summary)}
+            )
+        if total_cells >= 10:
+            print(
+                f"[DUAL-PSRO][CROSSPLAY] {len(rows)}/{total_cells} "
+                f"({100.0 * len(rows) / total_cells:5.1f}%) jammer={jammer_id} done",
+                flush=True,
             )
     return rows
 
