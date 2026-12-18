@@ -14,24 +14,24 @@
   "output_dir": "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\figures",
   "source_files": {
     "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\formal\\dual_radar_game\\dual_psro\\full_game_val_crossplay.csv": {
-      "sha256": "8c838e9ed75094626aeb0591e49cc4dea70e95e789c8143f2de6b2f080fc6819",
-      "size_bytes": 372492
+      "sha256": "05032ec0cd4481d7175eb93afadc5d4a8fe9a842589eb019b7d8c091f1fb1578",
+      "size_bytes": 358864
     },
     "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\formal\\dual_radar_game\\dual_psro\\iteration_1.json": {
-      "sha256": "a39f1a54647af23c998e92f6314512a78673bedf370d00c95ea2109e42496bd1",
-      "size_bytes": 4867
+      "sha256": "47343de696c750a5aa349851c2c66ca8081ee1ab8e48d32eefe531992df4e058",
+      "size_bytes": 5013
     },
     "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\formal\\dual_radar_game\\dual_selfplay\\game_val_crossplay.csv": {
-      "sha256": "b9d73a61a6628c9a24b0e9026e4cf95fde1cb7eacb7daaea2b39c7223e084f96",
-      "size_bytes": 17127
+      "sha256": "925f791dbed6d61b4bce8ac6f7a9a6cfd09d5dedfecc6b3bf642e6a42f9af749",
+      "size_bytes": 16052
     },
     "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\formal\\dual_radar_game\\dual_selfplay\\manifest.json": {
-      "sha256": "08eeb1922447e35adaeeceaa48b107ed6373dd5ca74804ab288b4d7c36a124e1",
-      "size_bytes": 28631
+      "sha256": "e6b66d2ddf014e968c28d83383d380bb47a1d02cfc91b4b3f01525f6d529f373",
+      "size_bytes": 27424
     },
     "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\formal\\dual_radar_game\\final_closure_audit\\final_closure_audit.json": {
-      "sha256": "6fddd0a371c023afd95e076a3237b7e9172b60d9892c89cffc4273616c6719fe",
-      "size_bytes": 10928
+      "sha256": "e19f9dba6fb03e781e186a9816c6137e4ed8a5950262674ac1f4df036045028d",
+      "size_bytes": 11315
     },
     "D:\\RadarWork\\\u5e72\u6270\u51b3\u7b5620261213\\dual-radar-game\\local_runs\\formal\\single_radar_game\\final_closure_audit\\final_closure_audit.json": {
       "sha256": "c6230aa3d591070a9e000e0a4037f5e2d9807e422ef120af8683afdde41451eb",

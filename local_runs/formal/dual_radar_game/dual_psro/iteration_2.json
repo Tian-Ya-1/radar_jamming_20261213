@@ -4,16 +4,16 @@
     "algorithm_seed": 93102,
     "environment_id": "DualRadarGameEnv:dual_jammer_mdp_v1:v0.1",
     "fresh_policy_initialization": true,
-    "global_step": 30000,
-    "heterogeneous_active_rate": 0.0661582459485224,
+    "global_step": 40000,
+    "heterogeneous_active_rate": 0.08613817537643932,
     "opponent_checksums": {
-      "PR1": "94d79733974c67637b01f5c40d93de5c56536c4831e8c36d7ed4d7a2fa0bc2c6",
+      "PR1": "1c485995c8afe0474d0c48175f84cad05b3e089c6ab61a5b61b0e3b373cadf6b",
       "R0:NORMAL": "ba7de037141c9b6792755b865328acbe33ae9096ff2c22ca0e2c0dd2ad94dd23",
-      "R1": "53f86acd0ee698eb4204e63cce1d92952fbd5264be46ee945b4151cd7e538b4b",
-      "R2": "02d63d69be370be5a9b20934631e948dca0d6c3c341e0250baa07ba04e15e3e2",
-      "R3": "4b449e9ed84008ce2af66fc8bdb2b80f3812f4431a8b6894602a533e5f5ea025"
+      "R1": "2f9676e9b1cacc0cf20f82739b3bb6395144d310427f16fad517016738648e4f",
+      "R2": "4c0ed274fa0efca4b0e1f448532f375f9718071cf974559ddaada9b5520989c3",
+      "R3": "d1e324c187e0fa2e8b6b7d28b4a867b347860fd32a057b5eaf057cfe2636ad69"
     },
-    "opponent_meta_digest": "f061d519a59dd83c34869721dda0ec778770eb22ed6709f67acf25a03f77e90f",
+    "opponent_meta_digest": "34a549e48f0c0d9d5dccb5d13d2a730fa05e7e8f496cc6bd75841828ba09757d",
     "opponent_policy_ids": [
       "R0:NORMAL",
       "R1",
@@ -22,20 +22,20 @@
       "PR1"
     ],
     "opponent_weights": {
-      "PR1": 0.11600502523636154,
+      "PR1": 0.14311819455857633,
       "R0:NORMAL": 0.0,
-      "R1": 0.8839949747636384,
-      "R2": 0.0,
+      "R1": 0.3998090039620042,
+      "R2": 0.45707280147941953,
       "R3": 0.0
     },
     "policy_id": "PJ2",
-    "pre_expansion_solution_digest": "6a76ad968343b7cb2a2214962d0848b63ce725000a29e33f2fd105001509c96d",
+    "pre_expansion_solution_digest": "355c4185a0705441a4d0c73ba463eb589318b336fafd8fbe2c98f2f48930f1b0",
     "protocol_id": "dual_radar_mappo_psro_v0.1",
     "resource_capacity": 0.5,
     "role": "jammer",
-    "validation_jammer_mean_return": 0.2821995553386666,
-    "validation_own_mean_return": 0.2821995553386666,
-    "validation_success_rate": 0.76
+    "validation_jammer_mean_return": 0.38453559503541657,
+    "validation_own_mean_return": 0.38453559503541657,
+    "validation_success_rate": 0.81
   },
   "jammer_policy": "PJ2",
   "jammer_seed": 93102,
@@ -50,44 +50,44 @@
     ],
     "matrix": [
       [
-        0.5508045929166667,
-        -0.28263415401333364,
-        0.5305959030416667,
-        -0.016706949553333485,
-        0.6421347865727083,
-        0.34739063508124984
+        0.6299920749125001,
+        -0.19014506003633355,
+        0.5855020843338958,
+        0.24534826678724989,
+        0.32495180964933323,
+        0.19479939530699994
       ],
       [
-        0.2620855534833332,
-        0.2029953247215832,
-        -0.0997524546325419,
-        0.2384195631722499,
-        -0.15531248592537514,
-        0.08209165026316656
+        0.35854459495416646,
+        0.3997535535419166,
+        -0.0012438701098907413,
+        0.4002165221922081,
+        0.3922069600031874,
+        -0.0025085677652502292
       ],
       [
-        0.45168285962499993,
-        -0.05768109811025017,
-        0.4886536338383334,
-        -0.03209203773895853,
-        0.49077560098125006,
-        0.37686756394666676
+        0.44001945419166666,
+        0.10153648641141658,
+        0.5185439508887083,
+        -0.28895293996558347,
+        -0.2760351381600418,
+        0.13277693519166653
       ],
       [
-        0.33252660323333333,
-        0.14622436081133333,
-        0.3332268923105417,
-        0.17131966255149997,
-        0.2773002108685417,
-        -0.022593655777750143
+        0.4106274808562499,
+        0.3101105249629999,
+        0.15542419197014049,
+        0.3237405614967082,
+        0.3009871414355833,
+        -0.06270465224870861
       ],
       [
-        0.24003684302499992,
-        0.26513195035487497,
-        0.1212683221168749,
-        0.17358545639929163,
-        0.07124283620924983,
-        0.2416917236780416
+        0.40880046816666654,
+        0.2062821117436666,
+        0.4355678059361457,
+        0.04486239178824995,
+        0.17233703077020826,
+        0.3232406222878332
       ]
     ],
     "radar_ids": [
@@ -100,67 +100,67 @@
     ]
   },
   "post_solution": {
-    "column_deviation_gain": 0.0,
-    "dual_value": 0.16366980742806536,
+    "column_deviation_gain": 2.7755575615628914e-17,
+    "dual_value": 0.19540362382705803,
     "jammer_meta": {
-      "J1": 0.04836199220590187,
-      "J2": 0.0,
+      "J1": 0.1836306651154546,
+      "J2": 0.3200353330273857,
       "J3": 0.0,
-      "PJ1": 0.31456044352743573,
-      "PJ2": 0.6370775642666624
+      "PJ1": 0.0,
+      "PJ2": 0.4963340018571597
     },
     "jammer_support_size": 3,
-    "primal_dual_gap": 0.0,
-    "primal_value": 0.16366980742806536,
+    "primal_dual_gap": 8.326672684688674e-17,
+    "primal_value": 0.19540362382705795,
     "radar_meta": {
-      "PR1": 0.1935259541063252,
-      "PR2": 0.14521870955448435,
+      "PR1": 0.0,
+      "PR2": 0.508503527048612,
       "R0:NORMAL": 0.0,
-      "R1": 0.0,
+      "R1": 0.05566184837081897,
       "R2": 0.0,
-      "R3": 0.6612553363391905
+      "R3": 0.435834624580569
     },
     "radar_support_size": 3,
-    "row_deviation_gain": 5.551115123125783e-17,
-    "value": 0.16366980742806536
+    "row_deviation_gain": 2.7755575615628914e-17,
+    "value": 0.195403623827058
   },
-  "pre_expansion_solution_digest": "6a76ad968343b7cb2a2214962d0848b63ce725000a29e33f2fd105001509c96d",
+  "pre_expansion_solution_digest": "355c4185a0705441a4d0c73ba463eb589318b336fafd8fbe2c98f2f48930f1b0",
   "pre_solution": {
     "column_deviation_gain": 0.0,
-    "dual_value": 0.16142981810509732,
+    "dual_value": 0.23810188721266592,
     "jammer_meta": {
-      "J1": 0.0,
-      "J2": 0.26783863169564204,
-      "J3": 0.0,
-      "PJ1": 0.732161368304358
+      "J1": 0.09682845762641694,
+      "J2": 0.0,
+      "J3": 0.11300381005960358,
+      "PJ1": 0.7901677323139795
     },
-    "jammer_support_size": 2,
-    "primal_dual_gap": 0.0,
-    "primal_value": 0.16142981810509732,
+    "jammer_support_size": 3,
+    "primal_dual_gap": 5.551115123125783e-17,
+    "primal_value": 0.23810188721266598,
     "radar_meta": {
-      "PR1": 0.11600502523636154,
+      "PR1": 0.14311819455857633,
       "R0:NORMAL": 0.0,
-      "R1": 0.8839949747636384,
-      "R2": 0.0,
+      "R1": 0.3998090039620042,
+      "R2": 0.45707280147941953,
       "R3": 0.0
     },
-    "radar_support_size": 2,
-    "row_deviation_gain": 0.0,
-    "value": 0.16142981810509732
+    "radar_support_size": 3,
+    "row_deviation_gain": 1.3877787807814457e-16,
+    "value": 0.23810188721266595
   },
   "radar_br_metadata": {
     "algorithm_seed": 94102,
     "environment_id": "DualRadarGameEnv:dual_jammer_mdp_v1:v0.1",
     "fresh_policy_initialization": true,
-    "global_step": 35000,
-    "heterogeneous_active_rate": 0.10117611580217128,
+    "global_step": 50000,
+    "heterogeneous_active_rate": 0.10575373993095512,
     "opponent_checksums": {
-      "J1": "68cf46f6cdfd5cfa6b6b3db62d194ff75ddeb06d5fe1e4f381aa6817a51f9b15",
-      "J2": "ff4dfd80e519026729cf814fc5eb5e86b1f46b3531173b4e9385021e281ce93b",
-      "J3": "53bff95d27ea454386a5e7f3248e6d57b47f3bdba214db6260276f71a74824a4",
-      "PJ1": "5aa19a29bd2cf6a8d1418f33b6dd3e1c5a3c68788888a3da3e5f9cf432986139"
+      "J1": "7d9e82f8b8b729cdb200e9e7d1529fbfaeb1fe4de3cc7f832eadc5eb4db5d8d5",
+      "J2": "a502da6e59c9285edc84112de6c4bdd32e710e9e5e2a9cdc2008aa24ee65f8c9",
+      "J3": "e03b8ed0338ac228b92a2eba39515b5970aea62f9cb0db0bb563c135d6b4aa02",
+      "PJ1": "18ad81fed01de4d43044f49077841e5a898e110f2abe6b69a07472cbcefb484a"
     },
-    "opponent_meta_digest": "bf8a190fea50e45f8e45b86fb5c3694a9ba5d8d02a728fe7998dcdd5aeb00723",
+    "opponent_meta_digest": "e4a3ae89b1d3ae9e8119cfd7993080de71631c7e9b58e6939b939518c4c9b235",
     "opponent_policy_ids": [
       "J1",
       "J2",
@@ -168,19 +168,19 @@
       "PJ1"
     ],
     "opponent_weights": {
-      "J1": 0.0,
-      "J2": 0.26783863169564204,
-      "J3": 0.0,
-      "PJ1": 0.732161368304358
+      "J1": 0.09682845762641694,
+      "J2": 0.0,
+      "J3": 0.11300381005960358,
+      "PJ1": 0.7901677323139795
     },
     "policy_id": "PR2",
-    "pre_expansion_solution_digest": "6a76ad968343b7cb2a2214962d0848b63ce725000a29e33f2fd105001509c96d",
+    "pre_expansion_solution_digest": "355c4185a0705441a4d0c73ba463eb589318b336fafd8fbe2c98f2f48930f1b0",
     "protocol_id": "dual_radar_mappo_psro_v0.1",
     "resource_capacity": 0.5,
     "role": "radar",
-    "validation_jammer_mean_return": 0.04111112139133321,
-    "validation_own_mean_return": -0.04111112139133321,
-    "validation_success_rate": 0.68
+    "validation_jammer_mean_return": -0.06488130011916693,
+    "validation_own_mean_return": 0.06488130011916693,
+    "validation_success_rate": 0.58
   },
   "radar_policy": "PR2",
   "radar_seed": 94102
