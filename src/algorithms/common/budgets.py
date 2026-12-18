@@ -46,7 +46,7 @@ GAME_SELFPLAY_EVALUATION_INTERVAL = 5_000      # 验证间隔（共 6 个验证�
 GAME_CLOSURE_AUDIT_PROBE_TOTAL_STEPS = 100_000 # 最终闭合审计外部探针预算（充分收敛，更严格检验种群）
 
 # ==================== 拓展研究：2v1 双干扰机零和博弈 MAPPO-PSRO 统一预算 ====================
-DUAL_GAME_TOTAL_STEPS = DUAL_MAPPO_TOTAL_STEPS             # 50,000 步（对齐第 6 章 Dual-MAPPO，Phase-2 与 Phase-3 各轮统一）
-DUAL_GAME_EVALUATION_INTERVAL = DUAL_MAPPO_VALIDATION_INTERVAL_STEPS  # 5,000 步（每轮 10 个验证点）
-DUAL_GAME_META_EPISODES = 400                              # 经验支付矩阵每格统一评估 400 回合
+DUAL_GAME_TOTAL_STEPS = 75_000                             # 75,000 步（2v1 100 维联合空间统一训练预算，仍严格低于 100k 审计探针）
+DUAL_GAME_EVALUATION_INTERVAL = DUAL_MAPPO_VALIDATION_INTERVAL_STEPS  # 5,000 步（每轮 15 个验证点）
+DUAL_GAME_META_EPISODES = 800                              # 经验支付矩阵每格统一评估 800 回合（抑制 LP 向下偏差与支撑集坍缩）
 

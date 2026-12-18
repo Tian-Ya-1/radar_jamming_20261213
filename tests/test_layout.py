@@ -310,9 +310,9 @@ def test_centralized_budgets_are_consistent() -> None:
     assert budgets.DUAL_MAPPO_TOTAL_STEPS == 50_000
     assert budgets.GAME_SELFPLAY_TOTAL_STEPS == 30_000
     assert budgets.GAME_SELFPLAY_EVALUATION_INTERVAL == 5_000
-    assert budgets.DUAL_GAME_TOTAL_STEPS == budgets.DUAL_MAPPO_TOTAL_STEPS == 50_000
+    assert budgets.DUAL_GAME_TOTAL_STEPS == 75_000
     assert budgets.DUAL_GAME_EVALUATION_INTERVAL == 5_000
-    assert budgets.DUAL_GAME_META_EPISODES == 400
+    assert budgets.DUAL_GAME_META_EPISODES == 800
 
     from algorithms.common.config import linear_lr_schedule
 
