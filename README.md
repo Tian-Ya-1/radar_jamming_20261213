@@ -133,6 +133,33 @@ python src/algorithms/game/team_psro_final_audit.py --canonical --device cuda
 python src/algorithms/plotting/team_game_plots.py
 ```
 
+### 已冻结正式实验结果（2v2 强组网防空场景，1000 回合独立闭合审计）
+- **一次通过闭合审计**（`local_runs/formal/team_radar_game/final_closure_audit/final_closure_audit.json`）：
+  - `closure_passed = true`；`epsilon_jammer = 0.000000`、`epsilon_radar = 0.113711`、**`epsilon_total = 0.113711`**（满足单侧 `<= 0.15`、总量 `<= 0.20` 阈值）；开发探针 `epsilon_total = 0.028498`。
+  - 12 轮扩充形成 `15 × 16` 种群与 **`6 × 6` 受限纳什均衡**（`restricted_game_value = -0.603798`，`primal_dual_gap = 2.22e-16`）。
+- **1v1 / 2v1 / 2v2 三代博弈架构跨场景终审对比（1000 回合独立审计集）**：
+
+| 指标 | 1v1 PPO-PSRO（第 7 章） | 2v1 MAPPO-PSRO（第 8 章） | 2v2 Team MAPPO-PSRO（第 9 章） |
+| :--- | :---: | :---: | :---: |
+| 纳什混合平均回报 | `0.2259` | `0.2903` | **`-0.6653`** |
+| 干扰成功率 | `64.2%` | `75.9%` | **`0.4%`** |
+| 平均回合长度（步） | `39.09` | `27.43` | **`95.66`** |
+| 平均总资源消耗 | `0.5435` | `0.4817` | **`1.7541`**（预算 `[1.56, 2.0]`） |
+| 100k 探针总可利用度 $\varepsilon_{\text{total}}$ | `0.0354`（PASS） | `0.0147`（PASS） | **`0.1137`**（PASS） |
+
+- **2v2 双边涌现战术与非对称组网防空机理**：
+  - **蓝方（干扰机团队）**：双机静默省电 `73.31%`、**分兵双压制 `14.00%`**、单机轮替 `11.36%`、同构集火 `0.70%`、异构集火 `0.63%`——面对并集威胁判据，蓝方放弃集火而以分兵牵制为主导，在对抗无反制 `R0` 时即以 `-0.3345` 超越人工模式匹配分兵启发式（`-0.3900`）。
+  - **红方（组网雷达团队）**：**异构 ECCM 协同 `58.53%`**（超过同构 `26.88%` 的 2 倍）、单机常规 `14.41%`、双机常规 `0.18%`，平均数据链引导强度 `mean_cue_strength = 0.0785`；两部雷达自发分化（`R1` 侧重抗复合 `37.99%` / 抗压制 `32.82%`，`R2` 侧重抗欺骗 `38.26%`）。双雷达并集终止判据（`threat_net < 0.10`）与组网数据链引导共同塑造了显著的红方防御不对称优势。
+- **生成的 8 张 300-DPI 插图**（输出至 `local_runs/figures/`，溯源清单见 `team_figures_manifest.json`）：
+  1. `team_selfplay_crossplay_heatmap.png`
+  2. `team_selfplay_checkpoint_selection.png`
+  3. `team_psro_restricted_game_value.png`
+  4. `team_psro_br_checkpoint_selection.png`
+  5. `team_psro_final_crossplay_heatmap.png`
+  6. `team_psro_closure_progression.png`
+  7. `team_cooperation_tactics_analysis.png`
+  8. `team_vs_dual_single_comparison.png`
+
 ## 单算法独立调试（第 4/5 章各算法单独打断点）
 
 如果只想单独运行或断点调试某一个单干扰机算法，直接打开下列对应 `.py` 文件点击 ▶️（默认 `smoke` 几秒跑完；改 `RUN_MODE = "formal"` 则单跑完整预算至 `local_runs/standalone/`）：
