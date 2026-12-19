@@ -3,11 +3,17 @@
 from __future__ import annotations
 
 from pathlib import Path
+import sys
+import tempfile
 
 import gymnasium as gym
 import numpy as np
 import pytest
 import torch
+
+_SRC_DIR = Path(__file__).resolve().parents[1] / "src"
+if str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
 
 from radar_jamming_env import GeneralSumRadarGameEnv
 
@@ -161,3 +167,25 @@ def test_general_sum_psro_end_to_end_smoke_and_plots(tmp_path: Path) -> None:
     }
     assert expected.issubset({p.name for p in fig_dir.glob("*.png")})
     assert len(plot_manifest["generated_files"]) == 4  # type: ignore[arg-type]
+
+
+if __name__ == "__main__":
+    # 直接运行或 IDE F5 Debug 入口（想只调试某一个函数时，把其它行注释掉即可）
+    tests = [
+        ("1. 囚徒困境 (Prisoner's Dilemma)", test_alpha_rank_and_cce_on_prisoners_dilemma),
+        ("2. 鹰鸽博弈 (Chicken Game)", test_cce_beats_mixed_nash_welfare_on_chicken_game),
+        ("3. 石头剪刀布 (Rock-Paper-Scissors)", test_solvers_agree_on_zero_sum_rock_paper_scissors),
+        ("4. 猎鹿博弈 (Stag Hunt)", test_cce_selects_pareto_optimal_stag_hunt),
+        ("5. 一般和雷达环境收益去耦校验", test_general_sum_radar_game_env_payoff_decoupling),
+    ]
+    for title, fn in tests:
+        print(f"[RUN ] {title}")
+        fn()
+        print(f"[PASS] {title}")
+
+    print("[RUN ] 6. 一般和 PSRO + 绘图端到端 smoke 测试")
+    with tempfile.TemporaryDirectory(prefix="gs_debug_") as tmp_dir:
+        test_general_sum_psro_end_to_end_smoke_and_plots(Path(tmp_dir))
+    print("[PASS] 6. 一般和 PSRO + 绘图端到端 smoke 测试")
+    print("\n全部 6 项测试通过！")
+
