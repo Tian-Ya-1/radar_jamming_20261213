@@ -1,0 +1,16 @@
+{
+  "input_dir": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\formal\\general_sum_game\\alpha_rank",
+  "output_dir": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\figures",
+  "dpi": 300,
+  "generated_files": [
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\figures\\general_sum_bimatrix_heatmaps.png",
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\figures\\general_sum_solver_weights_comparison.png",
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\figures\\general_sum_psro_trajectory.png",
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\figures\\general_sum_regret_audit.png"
+  ],
+  "source_sha256": {
+    "manifest": "39a1829537cf64d01d7fde1e68c7e6f1726548fc429720545e55848609456162",
+    "solver_comparison": "d9a7a5881ad1e52d5b1dfc043d4b134ca9fcfcc9d20756180e917fb300a0748d",
+    "regret_audit": "2a4cb3ba91a51f961b843d30ade750cf53ff42067af3fd6548be7465727dda0d"
+  }
+}

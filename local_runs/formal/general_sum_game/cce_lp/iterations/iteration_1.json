@@ -1,0 +1,232 @@
+{
+  "iteration": 1,
+  "pre_solution": {
+    "solver": "cce_lp:max_welfare",
+    "row_value": 0.6195457291666666,
+    "column_value": -0.7483914791666669,
+    "social_welfare": -0.12884575000000031,
+    "row_external_regret": 0.0,
+    "column_external_regret": 0.0,
+    "total_external_regret": 0.0,
+    "row_support_size": 1,
+    "column_support_size": 1,
+    "jammer_meta": {
+      "J1": 1.0
+    },
+    "radar_meta": {
+      "R0:NORMAL": 0.0,
+      "R1": 1.0
+    },
+    "joint_distribution": [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "diagnostics": {
+      "lp_status": 0.0
+    }
+  },
+  "post_solution": {
+    "solver": "cce_lp:max_welfare",
+    "row_value": 0.6195457291666666,
+    "column_value": -0.7483914791666669,
+    "social_welfare": -0.12884575000000031,
+    "row_external_regret": 0.0,
+    "column_external_regret": 0.0,
+    "total_external_regret": 0.0,
+    "row_support_size": 1,
+    "column_support_size": 1,
+    "jammer_meta": {
+      "J1": 1.0,
+      "PJ1": 0.0
+    },
+    "radar_meta": {
+      "R0:NORMAL": 0.0,
+      "R1": 1.0,
+      "PR1": 0.0
+    },
+    "joint_distribution": [
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "diagnostics": {
+      "lp_status": 0.0
+    }
+  },
+  "expected_radar_normal_lpi_rate": 0.9158021955886796,
+  "jammer_br": {
+    "policy_id": "PJ1",
+    "role": "jammer",
+    "seed": 113101,
+    "selected_step": 5120,
+    "selected_own_return": 0.5032505666666667,
+    "selected_validation": {
+      "jammer_mean_return": 0.5032505666666667,
+      "radar_mean_return": -0.6177638666666667,
+      "social_welfare": -0.11451330000000005,
+      "success_rate": 0.81,
+      "mean_episode_length": 22.7,
+      "mean_resource_used": 0.4117649999999999,
+      "mean_radar_lpi_cost": 0.023925000000000002,
+      "jammer_no_jam_rate": 0.6581497797356828,
+      "radar_normal_lpi_rate": 0.9297356828193832,
+      "jammer_action_frequencies": {
+        "GENERIC_COMPOSITE_HIGH": 0.21101321585903085,
+        "GENERIC_COMPOSITE_LOW": 0.0022026431718061676,
+        "GENERIC_COMPOSITE_MED": 0.0006607929515418502,
+        "GENERIC_DECEPTION_HIGH": 0.10198237885462555,
+        "GENERIC_DECEPTION_LOW": 0.02555066079295154,
+        "GENERIC_DECEPTION_MED": 0.0004405286343612335,
+        "NO_JAM": 0.6581497797356828
+      },
+      "radar_action_frequencies": {
+        "ANTI_DECEPTION": 0.021365638766519823,
+        "ANTI_SUPPRESSION": 0.04889867841409692,
+        "NORMAL": 0.9297356828193832
+      }
+    },
+    "selection_history": [
+      {
+        "step": 5120,
+        "own_mean_return": 0.5032505666666667,
+        "jammer_mean_return": 0.5032505666666667,
+        "radar_mean_return": -0.6177638666666667,
+        "social_welfare": -0.11451330000000005,
+        "radar_normal_lpi_rate": 0.9297356828193832
+      },
+      {
+        "step": 10240,
+        "own_mean_return": 0.5028229083333333,
+        "jammer_mean_return": 0.5028229083333333,
+        "radar_mean_return": -0.6157528083333335,
+        "social_welfare": -0.11292990000000007,
+        "radar_normal_lpi_rate": 0.927906473262611
+      },
+      {
+        "step": 15360,
+        "own_mean_return": 0.5028229083333333,
+        "jammer_mean_return": 0.5028229083333333,
+        "radar_mean_return": -0.6157528083333335,
+        "social_welfare": -0.11292990000000007,
+        "radar_normal_lpi_rate": 0.927906473262611
+      },
+      {
+        "step": 20480,
+        "own_mean_return": 0.497562025,
+        "jammer_mean_return": 0.497562025,
+        "radar_mean_return": -0.610970725,
+        "social_welfare": -0.11340870000000006,
+        "radar_normal_lpi_rate": 0.928648883105617
+      },
+      {
+        "step": 25600,
+        "own_mean_return": 0.44920875000000005,
+        "jammer_mean_return": 0.44920875000000005,
+        "radar_mean_return": -0.56477565,
+        "social_welfare": -0.1155669,
+        "radar_normal_lpi_rate": 0.9317889317889317
+      },
+      {
+        "step": 30000,
+        "own_mean_return": 0.44920875000000005,
+        "jammer_mean_return": 0.44920875000000005,
+        "radar_mean_return": -0.56477565,
+        "social_welfare": -0.1155669,
+        "radar_normal_lpi_rate": 0.9317889317889317
+      }
+    ],
+    "checkpoint": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\formal\\general_sum_game\\cce_lp\\checkpoints\\PJ1.pt",
+    "checkpoint_sha256": "ab3f420fb37a31a0d32d356b88465eff5ffd386144525629174c07a41ce6401e"
+  },
+  "radar_br": {
+    "policy_id": "PR1",
+    "role": "radar",
+    "seed": 114101,
+    "selected_step": 5120,
+    "selected_own_return": -0.6807820333333335,
+    "selected_validation": {
+      "jammer_mean_return": 0.5919922333333332,
+      "radar_mean_return": -0.6807820333333335,
+      "social_welfare": -0.08878980000000017,
+      "success_rate": 0.815,
+      "mean_episode_length": 23.08,
+      "mean_resource_used": 0.40359,
+      "mean_radar_lpi_cost": 0.0,
+      "jammer_no_jam_rate": 0.6182842287694974,
+      "radar_normal_lpi_rate": 1.0,
+      "jammer_action_frequencies": {
+        "GENERIC_DECEPTION_HIGH": 0.15836221837088388,
+        "GENERIC_DECEPTION_LOW": 0.0008665511265164644,
+        "GENERIC_DECEPTION_MED": 0.0006499133448873484,
+        "GENERIC_SUPPRESSION_HIGH": 0.21858752166377815,
+        "GENERIC_SUPPRESSION_LOW": 0.0017331022530329288,
+        "GENERIC_SUPPRESSION_MED": 0.0015164644714038128,
+        "NO_JAM": 0.6182842287694974
+      },
+      "radar_action_frequencies": {
+        "NORMAL": 1.0
+      }
+    },
+    "selection_history": [
+      {
+        "step": 5120,
+        "own_mean_return": -0.6807820333333335,
+        "jammer_mean_return": 0.5919922333333332,
+        "radar_mean_return": -0.6807820333333335,
+        "social_welfare": -0.08878980000000017,
+        "radar_normal_lpi_rate": 1.0
+      },
+      {
+        "step": 10240,
+        "own_mean_return": -0.6807820333333335,
+        "jammer_mean_return": 0.5919922333333332,
+        "radar_mean_return": -0.6807820333333335,
+        "social_welfare": -0.08878980000000017,
+        "radar_normal_lpi_rate": 1.0
+      },
+      {
+        "step": 15360,
+        "own_mean_return": -0.6807820333333335,
+        "jammer_mean_return": 0.5919922333333332,
+        "radar_mean_return": -0.6807820333333335,
+        "social_welfare": -0.08878980000000017,
+        "radar_normal_lpi_rate": 1.0
+      },
+      {
+        "step": 20480,
+        "own_mean_return": -0.6807820333333335,
+        "jammer_mean_return": 0.5919922333333332,
+        "radar_mean_return": -0.6807820333333335,
+        "social_welfare": -0.08878980000000017,
+        "radar_normal_lpi_rate": 1.0
+      },
+      {
+        "step": 25600,
+        "own_mean_return": -0.6807820333333335,
+        "jammer_mean_return": 0.5919922333333332,
+        "radar_mean_return": -0.6807820333333335,
+        "social_welfare": -0.08878980000000017,
+        "radar_normal_lpi_rate": 1.0
+      },
+      {
+        "step": 30000,
+        "own_mean_return": -0.6807820333333335,
+        "jammer_mean_return": 0.5919922333333332,
+        "radar_mean_return": -0.6807820333333335,
+        "social_welfare": -0.08878980000000017,
+        "radar_normal_lpi_rate": 1.0
+      }
+    ],
+    "checkpoint": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\formal\\general_sum_game\\cce_lp\\checkpoints\\PR1.pt",
+    "checkpoint_sha256": "b2264c8f0965a7b89559d2e418f8207d293fb9830f58da1abe70a597200fb9d0"
+  }
+}

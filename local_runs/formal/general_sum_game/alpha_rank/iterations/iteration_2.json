@@ -1,0 +1,256 @@
+{
+  "iteration": 2,
+  "pre_solution": {
+    "solver": "alpha_rank",
+    "row_value": 0.6196110735431212,
+    "column_value": -0.748396332145372,
+    "social_welfare": -0.12878525860225087,
+    "row_external_regret": 7.738254481637341e-14,
+    "column_external_regret": 4.852978744529501e-06,
+    "total_external_regret": 4.852978821912046e-06,
+    "row_support_size": 1,
+    "column_support_size": 3,
+    "jammer_meta": {
+      "J1": 0.9999999999989276,
+      "PJ1": 1.0723094351231411e-12
+    },
+    "radar_meta": {
+      "R0:NORMAL": 0.0008395624460183513,
+      "R1": 0.9983208751079639,
+      "PR1": 0.0008395624460178285
+    },
+    "joint_distribution": [
+      [
+        0.0008395624456728516,
+        0.9983208751075825,
+        0.0008395624456723289
+      ],
+      [
+        3.454997664041924e-13,
+        3.813099555431087e-13,
+        3.4549971317584006e-13
+      ]
+    ],
+    "diagnostics": {
+      "alpha": 50.0,
+      "population_size": 50.0,
+      "stationary_residual": 1.4769566344150944e-16
+    }
+  },
+  "post_solution": {
+    "solver": "alpha_rank",
+    "row_value": 0.3265128166673376,
+    "column_value": -0.6386296666668649,
+    "social_welfare": -0.3121168499995273,
+    "row_external_regret": 1.4682699500667695e-13,
+    "column_external_regret": 2.489120021209601e-13,
+    "total_external_regret": 3.9573899712763705e-13,
+    "row_support_size": 1,
+    "column_support_size": 1,
+    "jammer_meta": {
+      "J1": 5.005257930553045e-12,
+      "PJ1": 0.9999999999944942,
+      "PJ2": 5.006227877649259e-13
+    },
+    "radar_meta": {
+      "R0:NORMAL": 1.3434987884314744e-12,
+      "R1": 6.791622966523862e-13,
+      "PR1": 1.3434983994837985e-12,
+      "PR2": 0.9999999999966338
+    },
+    "joint_distribution": [
+      [
+        6.270962160227369e-13,
+        4.0078606157848394e-13,
+        6.270958270750611e-13,
+        3.3502798258767626e-12
+      ],
+      [
+        7.164015269016282e-13,
+        2.7837555622006456e-13,
+        7.16401526901628e-13,
+        0.9999999999927829
+      ],
+      [
+        1.0455071093581345e-18,
+        6.788538377612631e-19,
+        1.045507109357769e-18,
+        5.006200178968694e-13
+      ]
+    ],
+    "diagnostics": {
+      "alpha": 50.0,
+      "population_size": 50.0,
+      "stationary_residual": 2.242487530950532e-16
+    }
+  },
+  "expected_radar_normal_lpi_rate": 0.5789754535765912,
+  "jammer_br": {
+    "policy_id": "PJ2",
+    "role": "jammer",
+    "seed": 113102,
+    "selected_step": 30000,
+    "selected_own_return": 0.49305034166666656,
+    "selected_validation": {
+      "jammer_mean_return": 0.49305034166666656,
+      "radar_mean_return": -0.6170190416666668,
+      "social_welfare": -0.12396870000000033,
+      "success_rate": 0.765,
+      "mean_episode_length": 27.815,
+      "mean_resource_used": 0.43258500000000005,
+      "mean_radar_lpi_cost": 0.0288,
+      "jammer_no_jam_rate": 0.6408412726945892,
+      "radar_normal_lpi_rate": 0.9309724968542153,
+      "jammer_action_frequencies": {
+        "GENERIC_DECEPTION_HIGH": 0.2768290490742405,
+        "GENERIC_DECEPTION_LOW": 0.0016178321049793278,
+        "GENERIC_DECEPTION_MED": 0.0021571094733057704,
+        "GENERIC_SUPPRESSION_HIGH": 0.07747618191623225,
+        "GENERIC_SUPPRESSION_LOW": 0.00017975912277548085,
+        "GENERIC_SUPPRESSION_MED": 0.0008987956138774043,
+        "NO_JAM": 0.6408412726945892
+      },
+      "radar_action_frequencies": {
+        "ANTI_DECEPTION": 0.023728204206363474,
+        "ANTI_SUPPRESSION": 0.045299298939421175,
+        "NORMAL": 0.9309724968542153
+      }
+    },
+    "selection_history": [
+      {
+        "step": 5120,
+        "own_mean_return": 0.39037131333333336,
+        "jammer_mean_return": 0.39037131333333336,
+        "radar_mean_return": -0.5193611133333333,
+        "social_welfare": -0.1289898000000001,
+        "radar_normal_lpi_rate": 0.9345872170439414
+      },
+      {
+        "step": 10240,
+        "own_mean_return": 0.35121332499999997,
+        "jammer_mean_return": 0.35121332499999997,
+        "radar_mean_return": -0.47870762500000014,
+        "social_welfare": -0.12749430000000017,
+        "radar_normal_lpi_rate": 0.9383009017560513
+      },
+      {
+        "step": 15360,
+        "own_mean_return": 0.4176473133333334,
+        "jammer_mean_return": 0.4176473133333334,
+        "radar_mean_return": -0.5453369133333336,
+        "social_welfare": -0.12768960000000018,
+        "radar_normal_lpi_rate": 0.9348474801061007
+      },
+      {
+        "step": 20480,
+        "own_mean_return": 0.4088570966666667,
+        "jammer_mean_return": 0.4088570966666667,
+        "radar_mean_return": -0.5365466966666668,
+        "social_welfare": -0.12768960000000015,
+        "radar_normal_lpi_rate": 0.9356370782836554
+      },
+      {
+        "step": 25600,
+        "own_mean_return": 0.4531771333333333,
+        "jammer_mean_return": 0.4531771333333333,
+        "radar_mean_return": -0.5774020333333334,
+        "social_welfare": -0.12422490000000007,
+        "radar_normal_lpi_rate": 0.9334975369458128
+      },
+      {
+        "step": 30000,
+        "own_mean_return": 0.49305034166666656,
+        "jammer_mean_return": 0.49305034166666656,
+        "radar_mean_return": -0.6170190416666668,
+        "social_welfare": -0.12396870000000033,
+        "radar_normal_lpi_rate": 0.9309724968542153
+      }
+    ],
+    "checkpoint": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\formal\\general_sum_game\\alpha_rank\\checkpoints\\PJ2.pt",
+    "checkpoint_sha256": "a5d4d67b46d9e2db3e03e198f2aa5343eec10ceace4a2bedb4ee64531b80d9a7"
+  },
+  "radar_br": {
+    "policy_id": "PR2",
+    "role": "radar",
+    "seed": 114102,
+    "selected_step": 15360,
+    "selected_own_return": -0.6037309766666665,
+    "selected_validation": {
+      "jammer_mean_return": 0.23290107666666646,
+      "radar_mean_return": -0.6037309766666665,
+      "social_welfare": -0.37082989999999993,
+      "success_rate": 0.62,
+      "mean_episode_length": 41.03,
+      "mean_resource_used": 0.539795,
+      "mean_radar_lpi_cost": 0.25207500000000016,
+      "jammer_no_jam_rate": 0.710455764075067,
+      "radar_normal_lpi_rate": 0.590421642700463,
+      "jammer_action_frequencies": {
+        "GENERIC_DECEPTION_HIGH": 0.12698025834755058,
+        "GENERIC_DECEPTION_LOW": 0.0009748964172556666,
+        "GENERIC_DECEPTION_MED": 0.0013404825737265416,
+        "GENERIC_SUPPRESSION_HIGH": 0.15622715086522057,
+        "GENERIC_SUPPRESSION_LOW": 0.0021935169388252497,
+        "GENERIC_SUPPRESSION_MED": 0.0018279307823543748,
+        "NO_JAM": 0.710455764075067
+      },
+      "radar_action_frequencies": {
+        "ANTI_DECEPTION": 0.3353643675359493,
+        "ANTI_SUPPRESSION": 0.07421398976358762,
+        "NORMAL": 0.590421642700463
+      }
+    },
+    "selection_history": [
+      {
+        "step": 5120,
+        "own_mean_return": -0.8941260449999998,
+        "jammer_mean_return": 0.05561044499999973,
+        "radar_mean_return": -0.8941260449999998,
+        "social_welfare": -0.8385156,
+        "radar_normal_lpi_rate": 0.09750896578462731
+      },
+      {
+        "step": 10240,
+        "own_mean_return": -0.8618931716666666,
+        "jammer_mean_return": 0.21017997166666652,
+        "radar_mean_return": -0.8618931716666666,
+        "social_welfare": -0.6517132,
+        "radar_normal_lpi_rate": 0.09213027499683184
+      },
+      {
+        "step": 15360,
+        "own_mean_return": -0.6037309766666665,
+        "jammer_mean_return": 0.23290107666666646,
+        "radar_mean_return": -0.6037309766666665,
+        "social_welfare": -0.37082989999999993,
+        "radar_normal_lpi_rate": 0.590421642700463
+      },
+      {
+        "step": 20480,
+        "own_mean_return": -0.6179676133333334,
+        "jammer_mean_return": 0.45393481333333324,
+        "radar_mean_return": -0.6179676133333334,
+        "social_welfare": -0.16403280000000012,
+        "radar_normal_lpi_rate": 0.8634979702300406
+      },
+      {
+        "step": 25600,
+        "own_mean_return": -0.6833260416666667,
+        "jammer_mean_return": 0.5810155416666666,
+        "radar_mean_return": -0.6833260416666667,
+        "social_welfare": -0.10231050000000018,
+        "radar_normal_lpi_rate": 0.9535800306546968
+      },
+      {
+        "step": 30000,
+        "own_mean_return": -0.6829986416666668,
+        "jammer_mean_return": 0.5797131416666665,
+        "radar_mean_return": -0.6829986416666668,
+        "social_welfare": -0.10328550000000018,
+        "radar_normal_lpi_rate": 0.9507335231005036
+      }
+    ],
+    "checkpoint": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\formal\\general_sum_game\\alpha_rank\\checkpoints\\PR2.pt",
+    "checkpoint_sha256": "daf47a3ae8394e37acedb3c00c58f91bfd19a00e4fb72fc29b988546b81f0c6e"
+  }
+}

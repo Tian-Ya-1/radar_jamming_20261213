@@ -1,0 +1,450 @@
+{
+  "iteration": 8,
+  "pre_solution": {
+    "solver": "cce_lp:max_welfare",
+    "row_value": 0.4996061715133895,
+    "column_value": -0.6611874084518874,
+    "social_welfare": -0.1615812369384979,
+    "row_external_regret": 0.0,
+    "column_external_regret": 0.0,
+    "total_external_regret": 0.0,
+    "row_support_size": 3,
+    "column_support_size": 3,
+    "jammer_meta": {
+      "J1": 0.36976079247750976,
+      "PJ1": 0.1754012211918701,
+      "PJ2": 0.0,
+      "PJ3": 0.0,
+      "PJ4": 0.0,
+      "PJ5": 0.0,
+      "PJ6": 0.0,
+      "PJ7": 0.4548379863306202
+    },
+    "radar_meta": {
+      "R0:NORMAL": 0.0,
+      "R1": 0.0,
+      "PR1": 0.0,
+      "PR2": 0.0,
+      "PR3": 0.24610098903927846,
+      "PR4": 0.24039392089199585,
+      "PR5": 0.0,
+      "PR6": 0.0,
+      "PR7": 0.5135050900687257
+    },
+    "joint_distribution": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.15049299852635584,
+        0.0,
+        0.0,
+        0.21926779395115392
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1754012211918701
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.24610098903927846,
+        0.08990092236564,
+        0.0,
+        0.0,
+        0.11883607492570175
+      ]
+    ],
+    "diagnostics": {
+      "lp_status": 0.0
+    }
+  },
+  "post_solution": {
+    "solver": "cce_lp:max_welfare",
+    "row_value": 0.4996500713439683,
+    "column_value": -0.6611874084518874,
+    "social_welfare": -0.16153733710791907,
+    "row_external_regret": 0.0,
+    "column_external_regret": 0.0,
+    "total_external_regret": 0.0,
+    "row_support_size": 3,
+    "column_support_size": 4,
+    "jammer_meta": {
+      "J1": 0.3697607924775097,
+      "PJ1": 0.17540122119187013,
+      "PJ2": 0.0,
+      "PJ3": 0.0,
+      "PJ4": 0.0,
+      "PJ5": 0.0,
+      "PJ6": 0.0,
+      "PJ7": 0.4548379863306202,
+      "PJ8": 0.0
+    },
+    "radar_meta": {
+      "R0:NORMAL": 0.0,
+      "R1": 0.0,
+      "PR1": 0.0,
+      "PR2": 0.0,
+      "PR3": 0.24564174239918427,
+      "PR4": 0.2354704616947989,
+      "PR5": 0.0,
+      "PR6": 0.0,
+      "PR7": 0.29445902417664516,
+      "PR8": 0.22442877172937167
+    },
+    "joint_distribution": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.145332020748138,
+        0.0,
+        0.0,
+        0.0,
+        0.22442877172937167
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.17540122119187013,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.24564174239918427,
+        0.09013844094666089,
+        0.0,
+        0.0,
+        0.11905780298477506,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "diagnostics": {
+      "lp_status": 0.0
+    }
+  },
+  "expected_radar_normal_lpi_rate": 0.8604042425853562,
+  "jammer_br": {
+    "policy_id": "PJ8",
+    "role": "jammer",
+    "seed": 113108,
+    "selected_step": 20480,
+    "selected_own_return": 0.35885894499999993,
+    "selected_validation": {
+      "jammer_mean_return": 0.35885894499999993,
+      "radar_mean_return": -0.507313645,
+      "social_welfare": -0.14845469999999994,
+      "success_rate": 0.765,
+      "mean_episode_length": 26.61,
+      "mean_resource_used": 0.4363850000000001,
+      "mean_radar_lpi_cost": 0.05245000000000002,
+      "jammer_no_jam_rate": 0.6995490417136415,
+      "radar_normal_lpi_rate": 0.8759864712514093,
+      "jammer_action_frequencies": {
+        "GENERIC_COMPOSITE_HIGH": 0.1488162344983089,
+        "GENERIC_COMPOSITE_LOW": 0.000751597143930853,
+        "GENERIC_COMPOSITE_MED": 0.000751597143930853,
+        "GENERIC_DECEPTION_HIGH": 0.040586245772266064,
+        "GENERIC_DECEPTION_LOW": 0.0011273957158962795,
+        "GENERIC_DECEPTION_MED": 0.0003757985719654265,
+        "GENERIC_SUPPRESSION_HIGH": 0.10522360015031942,
+        "GENERIC_SUPPRESSION_LOW": 0.001503194287861706,
+        "GENERIC_SUPPRESSION_MED": 0.0013152950018789928,
+        "NO_JAM": 0.6995490417136415
+      },
+      "radar_action_frequencies": {
+        "ANTI_COMPOSITE": 0.011086057872980082,
+        "ANTI_DECEPTION": 0.05975197294250282,
+        "ANTI_SUPPRESSION": 0.05317549793310786,
+        "NORMAL": 0.8759864712514093
+      }
+    },
+    "selection_history": [
+      {
+        "step": 5120,
+        "own_mean_return": 0.25377951833333323,
+        "jammer_mean_return": 0.25377951833333323,
+        "radar_mean_return": -0.45301111833333335,
+        "social_welfare": -0.1992316000000001,
+        "radar_normal_lpi_rate": 0.8766368865499938
+      },
+      {
+        "step": 10240,
+        "own_mean_return": 0.3400618783333333,
+        "jammer_mean_return": 0.3400618783333333,
+        "radar_mean_return": -0.4910665783333333,
+        "social_welfare": -0.15100469999999994,
+        "radar_normal_lpi_rate": 0.8679456137083256
+      },
+      {
+        "step": 15360,
+        "own_mean_return": 0.356248705,
+        "jammer_mean_return": 0.356248705,
+        "radar_mean_return": -0.504327205,
+        "social_welfare": -0.14807849999999995,
+        "radar_normal_lpi_rate": 0.8771138669673055
+      },
+      {
+        "step": 20480,
+        "own_mean_return": 0.35885894499999993,
+        "jammer_mean_return": 0.35885894499999993,
+        "radar_mean_return": -0.507313645,
+        "social_welfare": -0.14845469999999994,
+        "radar_normal_lpi_rate": 0.8759864712514093
+      },
+      {
+        "step": 25600,
+        "own_mean_return": 0.33876815833333324,
+        "jammer_mean_return": 0.33876815833333324,
+        "radar_mean_return": -0.4924842583333332,
+        "social_welfare": -0.15371609999999997,
+        "radar_normal_lpi_rate": 0.8709794000722805
+      },
+      {
+        "step": 30000,
+        "own_mean_return": 0.3387773983333332,
+        "jammer_mean_return": 0.3387773983333332,
+        "radar_mean_return": -0.4924934983333333,
+        "social_welfare": -0.15371609999999997,
+        "radar_normal_lpi_rate": 0.8709794000722805
+      }
+    ],
+    "checkpoint": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\formal\\general_sum_game\\cce_lp\\checkpoints\\PJ8.pt",
+    "checkpoint_sha256": "25bf07f9791808dff467ff6ed89b7b019b4228ce0da5c1a2d29b5ec3edf383a9"
+  },
+  "radar_br": {
+    "policy_id": "PR8",
+    "role": "radar",
+    "seed": 114108,
+    "selected_step": 5120,
+    "selected_own_return": -0.6002878583333334,
+    "selected_validation": {
+      "jammer_mean_return": 0.5078156583333333,
+      "radar_mean_return": -0.6002878583333334,
+      "social_welfare": -0.09247220000000006,
+      "success_rate": 0.815,
+      "mean_episode_length": 22.585,
+      "mean_resource_used": 0.40976,
+      "mean_radar_lpi_cost": 0.0023250000000000002,
+      "jammer_no_jam_rate": 0.6484392295771529,
+      "radar_normal_lpi_rate": 0.9931370378569847,
+      "jammer_action_frequencies": {
+        "GENERIC_COMPOSITE_HIGH": 0.14567190613238876,
+        "GENERIC_COMPOSITE_LOW": 0.0008855435023245517,
+        "GENERIC_COMPOSITE_MED": 0.0011069293779056896,
+        "GENERIC_DECEPTION_HIGH": 0.1098073942882444,
+        "GENERIC_DECEPTION_LOW": 0.003984945760460483,
+        "GENERIC_DECEPTION_MED": 0.00044277175116227583,
+        "GENERIC_SUPPRESSION_HIGH": 0.08235554571618331,
+        "GENERIC_SUPPRESSION_LOW": 0.006862962143015275,
+        "GENERIC_SUPPRESSION_MED": 0.00044277175116227583,
+        "NO_JAM": 0.6484392295771529
+      },
+      "radar_action_frequencies": {
+        "ANTI_SUPPRESSION": 0.006862962143015275,
+        "NORMAL": 0.9931370378569847
+      }
+    },
+    "selection_history": [
+      {
+        "step": 5120,
+        "own_mean_return": -0.6002878583333334,
+        "jammer_mean_return": 0.5078156583333333,
+        "radar_mean_return": -0.6002878583333334,
+        "social_welfare": -0.09247220000000006,
+        "radar_normal_lpi_rate": 0.9931370378569847
+      },
+      {
+        "step": 10240,
+        "own_mean_return": -0.6007084666666668,
+        "jammer_mean_return": 0.5106074666666666,
+        "radar_mean_return": -0.6007084666666668,
+        "social_welfare": -0.09010100000000007,
+        "radar_normal_lpi_rate": 1.0
+      },
+      {
+        "step": 15360,
+        "own_mean_return": -0.6007084666666668,
+        "jammer_mean_return": 0.5106074666666666,
+        "radar_mean_return": -0.6007084666666668,
+        "social_welfare": -0.09010100000000007,
+        "radar_normal_lpi_rate": 1.0
+      },
+      {
+        "step": 20480,
+        "own_mean_return": -0.6007084666666668,
+        "jammer_mean_return": 0.5106074666666666,
+        "radar_mean_return": -0.6007084666666668,
+        "social_welfare": -0.09010100000000007,
+        "radar_normal_lpi_rate": 1.0
+      },
+      {
+        "step": 25600,
+        "own_mean_return": -0.6007084666666668,
+        "jammer_mean_return": 0.5106074666666666,
+        "radar_mean_return": -0.6007084666666668,
+        "social_welfare": -0.09010100000000007,
+        "radar_normal_lpi_rate": 1.0
+      },
+      {
+        "step": 30000,
+        "own_mean_return": -0.6007084666666668,
+        "jammer_mean_return": 0.5106074666666666,
+        "radar_mean_return": -0.6007084666666668,
+        "social_welfare": -0.09010100000000007,
+        "radar_normal_lpi_rate": 1.0
+      }
+    ],
+    "checkpoint": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\formal\\general_sum_game\\cce_lp\\checkpoints\\PR8.pt",
+    "checkpoint_sha256": "9fbee52e731f3f4f15973b63b8481b07527bc675144ae56acdcb2932929fb944"
+  }
+}
