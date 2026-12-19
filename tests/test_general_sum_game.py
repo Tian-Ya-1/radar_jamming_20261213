@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from pathlib import Path
 import sys
-import tempfile
 
 import gymnasium as gym
 import numpy as np
@@ -184,8 +183,14 @@ if __name__ == "__main__":
         print(f"[PASS] {title}")
 
     print("[RUN ] 6. 一般和 PSRO + 绘图端到端 smoke 测试")
-    with tempfile.TemporaryDirectory(prefix="gs_debug_") as tmp_dir:
-        test_general_sum_psro_end_to_end_smoke_and_plots(Path(tmp_dir))
+    debug_out_dir = (
+        Path(__file__).resolve().parents[1]
+        / "local_runs"
+        / "smoke"
+        / "test_general_sum_game_debug"
+    )
+    debug_out_dir.mkdir(parents=True, exist_ok=True)
+    test_general_sum_psro_end_to_end_smoke_and_plots(debug_out_dir)
     print("[PASS] 6. 一般和 PSRO + 绘图端到端 smoke 测试")
-    print("\n全部 6 项测试通过！")
+    print(f"\n全部 6 项测试通过！调试结果已保存至：{debug_out_dir}")
 
