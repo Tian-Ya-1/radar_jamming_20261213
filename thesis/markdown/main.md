@@ -82,9 +82,11 @@
 
 在此基础上，进一步将双干扰机CTDE协同与自适应雷达零和博弈统一，建立相同总初始资源预算$[0.78,1.0]$下的2v1双干扰机协同对抗自适应雷达零和马尔可夫博弈模型。干扰机团队采用CTDE框架下的MAPPO与独立局部动作掩码，雷达采用PPO执行集中式状态下的抗干扰决策，形成$100\times4$联合对抗结构。面对100维联合干扰动作空间，在统一75000步训练与800回合经验矩阵评估预算下开展十二轮MAPPO-PSRO单次扩充，最终形成8×8混合纳什支撑集，受限博弈价值为0.2555。固定策略种群后经100000步外部探针和1000个独立测试回合一次性闭环审计，得到干扰机侧、雷达侧和总近似外部可利用度估计分别为0.0147、0和0.0147，直接通过闭合检验；同时在等总初始资源下取得0.2903的纳什平均回报（较1v1提升28.5%）和75.9%的干扰成功率（较1v1提升11.7个百分点），任务平均长度缩短至27.43步、总资源消耗降至0.4817，并自然涌现出9.02%的异构干扰协同与12.39%的单机错峰分工。
 
-综上，本文形成了从功能级环境建模、完全与部分可观测单干扰机决策、动作表示比较、多干扰机协同、单机博弈到双干扰机协同对抗自适应雷达博弈的统一研究脉络。实验结果表明，对雷达干扰强化学习方法进行有效比较，不仅需要考察算法结构，还需统一状态信息边界、奖励目标、动作表示、多智能体协同机制与对手适应机制。
+最后，将对抗场景进一步拓展至2v2双干扰机对抗双组网自适应雷达的团队零和马尔可夫博弈。蓝方在19维显式目标分配离散动作空间上按目标数等比配给初始资源$[1.56,2.0]$，红方两部雷达在$4\times4$协同ECCM动作空间下引入同伴数据链引导与并集防空威胁判据，双方均采用CTDE MAPPO开展十二轮双侧MAPPO-PSRO扩充，形成$15\times16$种群与$6\times6$混合纳什支撑集（受限博弈价值-0.6038）。经100000步新鲜双侧探针与1000个独立测试回合闭环审计，测得蓝方侧、红方侧及总近似外部可利用度估计分别为0、0.1137和0.1137，一次通过闭合检验；均衡行为中蓝方自发转向分兵双压制（14.00%）与单机牵制（11.36%），红方涌现出58.53%的异构ECCM协同分工与平台角色分化，定量揭示了强组网防空体制下的显著防御不对称性。
 
-**关键词：**雷达干扰决策；强化学习；马尔可夫决策过程；部分可观测马尔可夫决策过程；近端策略优化；多智能体强化学习；马尔可夫博弈；自博弈；MAPPO-PSRO
+综上，本文形成了从功能级环境建模、完全与部分可观测单干扰机决策、动作表示比较、多干扰机协同、单机博弈、2v1双机协同博弈到2v2组网雷达团队博弈的统一研究脉络。实验结果表明，对雷达干扰强化学习方法进行有效比较，不仅需要考察算法结构，还需统一状态信息边界、奖励目标、动作表示、多智能体协同机制与对手组网适应机制。
+
+**关键词：**雷达干扰决策；强化学习；马尔可夫决策过程；部分可观测马尔可夫决策过程；近端策略优化；多智能体强化学习；组网雷达；马尔可夫博弈；MAPPO-PSRO
 
 ---
 
@@ -92,7 +94,7 @@
 
 # ABSTRACT
 
-This thesis investigates reinforcement-learning-based radar jamming decision-making in dynamic multifunction-radar environments with adaptive countermeasures. To improve the comparability of different learning methods, a progressive framework is developed that covers fully observable single-jammer decision-making, partially observable single-jammer decision-making, cooperative two-jammer decision-making, adversarial learning against an adaptive radar, and cooperative two-jammer versus adaptive-radar zero-sum Markov games. Within the two single-jammer information settings, the study further compares discrete actions with mixed-action formulations using continuous jamming intensity. The principal radar behaviors, jamming actions, and resource constraints are abstracted at the functional decision level with reference to publicly available literature, and all comparative experiments are conducted under consistent training, validation, and testing procedures.
+This thesis investigates reinforcement-learning-based radar jamming decision-making in dynamic multifunction-radar environments with adaptive countermeasures. To improve the comparability of different learning methods, a progressive framework is developed that covers fully observable single-jammer decision-making, partially observable single-jammer decision-making, cooperative two-jammer decision-making, 1v1 adversarial learning against an adaptive radar, 2v1 cooperative two-jammer versus adaptive-radar zero-sum Markov games, and 2v2 cooperative team-versus-team games against networked adaptive radars. Within the two single-jammer information settings, the study further compares discrete actions with mixed-action formulations using continuous jamming intensity. The principal radar behaviors, jamming actions, and resource constraints are abstracted at the functional decision level with reference to publicly available literature, and all comparative experiments are conducted under consistent training, validation, and testing procedures.
 
 A compact functional-level synthetic environment is first constructed. Radar operation is represented by four functional modes—SEARCH, ACQUIRE, TRACK, and HIGH_THREAT—and the core state consists of radar mode, normalized threat, remaining jamming resource, and time. A success-terminal bonus and a small per-step time cost are introduced in addition to threat reduction, resource cost, and high-threat penalty so that cumulative return is more closely aligned with task success and completion efficiency. Training, validation, and final testing use mutually independent and non-overlapping random sample sets to support comparison under consistent conditions.
 
@@ -102,11 +104,13 @@ Within both single-jammer information settings, the three-level discrete jamming
 
 Furthermore, the fixed-radar formulation is extended to a strict zero-sum Markov game between one jammer and one adaptive radar. The radar selects among NORMAL, anti-suppression, anti-deception, and anti-composite countermeasures, while normalized synthetic interaction coefficients are used to construct a controllable non-transitive adversarial relation. Self-play against the latest policy exhibits policy cycling and historical forgetting in this setting. PPO-PSRO is therefore used to maintain historical policy populations and an empirical payoff matrix, with eight population-expansion rounds specified in advance. The resulting restricted-game value is 0.2943, and the development-stage finite-budget approximate external exploitability estimate is 0.0800. The policy population is then fixed and evaluated using fresh approximate best responses trained with an expanded 100,000-step budget on both sides over 1000 independent test episodes. The resulting jammer-side, radar-side, and total finite-budget approximate external exploitability estimates are 0, 0.0354, and 0.0354, respectively, all within the pre-specified acceptance thresholds.
 
-Finally, cooperative multi-jammer control and adaptive-radar zero-sum game learning are unified into a 2v1 cooperative zero-sum Markov game under the same total initial resource budget $[0.78,1.0]$. The two-jammer team adopts CTDE MAPPO over a 100-dimensional joint discrete action space against a PPO-controlled adaptive radar. Under a unified 75,000-step training budget and 800-episode empirical payoff matrix evaluation, twelve single-pass MAPPO-PSRO expansion rounds yield an $8\times8$ mixed Nash support with a restricted-game value of 0.2555. In the one-shot 100,000-step external probe audit over 1000 independent episodes, the jammer-side, radar-side, and total approximate external exploitability estimates reach 0.0147, 0, and 0.0147, respectively, passing closure directly. Under the equal total resource constraint, the 2v1 Nash mixture achieves a mean return of 0.2903 (+28.5% over 1v1 PPO-PSRO) and a success rate of 0.759 (+11.7 percentage points), reduces mean episode length to 27.43 steps and resource usage to 0.4817, and exhibits emergent division of labor with 9.02% heterogeneous concurrent jamming and 12.39% staggered single-jammer activation.
+Cooperative multi-jammer control and adaptive-radar zero-sum game learning are next unified into a 2v1 cooperative zero-sum Markov game under the same total initial resource budget $[0.78,1.0]$. The two-jammer team adopts CTDE MAPPO over a 100-dimensional joint discrete action space against a PPO-controlled adaptive radar. Under a unified 75,000-step training budget and 800-episode empirical payoff matrix evaluation, twelve single-pass MAPPO-PSRO expansion rounds yield an $8\times8$ mixed Nash support with a restricted-game value of 0.2555. In the one-shot 100,000-step external probe audit over 1000 independent episodes, the jammer-side, radar-side, and total approximate external exploitability estimates reach 0.0147, 0, and 0.0147, respectively, passing closure directly. Under the equal total resource constraint, the 2v1 Nash mixture achieves a mean return of 0.2903 (+28.5% over 1v1 PPO-PSRO) and a success rate of 0.759 (+11.7 percentage points), reduces mean episode length to 27.43 steps and resource usage to 0.4817, and exhibits emergent division of labor with 9.02% heterogeneous concurrent jamming and 12.39% staggered single-jammer activation.
 
-Overall, this thesis establishes a unified research framework spanning functional environment modeling, fully and partially observable single-jammer decision-making, action-representation comparison, multi-agent cooperation, 1v1 adaptive-opponent games, and 2v1 cooperative population-based game learning. The results indicate that meaningful comparison of radar-jamming reinforcement-learning methods depends not only on algorithmic structure, but also on the information boundary, reward objective, action representation, multi-agent coordination, and opponent adaptation mechanism.
+Finally, the adversarial framework is extended to a 2v2 team zero-sum Markov game between two cooperative jammers and two networked adaptive radars. Each jammer chooses from 19 discrete actions encoding explicit target allocation with proportionally scaled total initial resources $[1.56,2.0]$, while the two networked radars coordinate over a $4\times4$ joint ECCM space with inter-radar cueing and a union-threat termination criterion. Dual-sided CTDE MAPPO-PSRO over twelve expansion rounds yields a $15\times16$ population with a $6\times6$ mixed Nash support (restricted-game value -0.6038). The one-shot 100,000-step external probe audit over 1000 independent episodes obtains jammer-side, radar-side, and total approximate external exploitability estimates of 0, 0.1137, and 0.1137, passing closure on the first run. Under equilibrium, the jammer team shifts to split-target suppression (14.00%) and single-platform screening (11.36%), whereas the networked radars exhibit 58.53% heterogeneous ECCM coordination and distinct role specialization, quantitatively demonstrating the strong defensive asymmetry induced by networked air-defense coupling.
 
-**Keywords:** radar jamming decision-making; reinforcement learning; Markov decision process; partially observable Markov decision process; proximal policy optimization; multi-agent reinforcement learning; Markov game; self-play; MAPPO-PSRO
+Overall, this thesis establishes a unified research framework spanning functional environment modeling, fully and partially observable single-jammer decision-making, action-representation comparison, multi-agent cooperation, 1v1 and 2v1 adaptive-opponent games, and 2v2 networked-radar team game learning. The results indicate that meaningful comparison of radar-jamming reinforcement-learning methods depends not only on algorithmic structure, but also on the information boundary, reward objective, action representation, multi-agent coordination, and networked opponent adaptation mechanism.
+
+**Keywords:** radar jamming decision-making; reinforcement learning; Markov decision process; partially observable Markov decision process; proximal policy optimization; multi-agent reinforcement learning; networked radar; Markov game; MAPPO-PSRO
 
 ---
 
@@ -252,10 +256,27 @@ Overall, this thesis establishes a unified research framework spanning functiona
     - [8.5.2 纳什均衡下的双机协同模式与分工涌现](#subsec-8-5-2)
     - [8.5.3 等总初始资源下2v1与1v1的对比分析](#subsec-8-5-3)
   - [8.6 本章小结](#sec-8-6)
-- [第9章 总结与展望](#chap-9)
-  - [9.1 全文工作总结](#sec-9-1)
-  - [9.2 主要结论](#sec-9-2)
-  - [9.3 不足与展望](#sec-9-3)
+- [第9章 双干扰机对抗双组网自适应雷达的团队零和博弈方法](#chap-9)
+  - [9.1 引言](#sec-9-1)
+  - [9.2 2v2组网雷达零和马尔可夫博弈建模](#sec-9-2)
+    - [9.2.1 显式目标分配、双侧CTDE架构与资源配给](#subsec-9-2-1)
+    - [9.2.2 集火并集融合、组网数据链引导与并集威胁判据](#subsec-9-2-2)
+    - [9.2.3 零和奖励归一化与2v2专属样本分区](#subsec-9-2-3)
+  - [9.3 2v2交替自博弈与策略循环](#sec-9-3)
+    - [9.3.1 双侧CTDE MAPPO交替训练](#subsec-9-3-1)
+    - [9.3.2 历史策略交叉对局](#subsec-9-3-2)
+  - [9.4 十二轮双侧CTDE MAPPO-PSRO策略种群扩充](#sec-9-4)
+    - [9.4.1 经验支付矩阵与双侧BR选型](#subsec-9-4-1)
+    - [9.4.2 十二轮演化过程与最终15×16受限纳什均衡](#subsec-9-4-2)
+  - [9.5 独立闭环审计、双边战术涌现与非对称机理分析](#sec-9-5)
+    - [9.5.1 100k步外部探针一次性闭环审计](#subsec-9-5-1)
+    - [9.5.2 2v2纳什均衡下的双边战术协同涌现](#subsec-9-5-2)
+    - [9.5.3 1v1、2v1与2v2跨架构对比及强组网防御不对称性讨论](#subsec-9-5-3)
+  - [9.6 本章小结](#sec-9-6)
+- [第10章 总结与展望](#chap-10)
+  - [10.1 全文工作总结](#sec-10-1)
+  - [10.2 主要结论](#sec-10-2)
+  - [10.3 不足与展望](#sec-10-3)
 - [参考文献](#back-references)
 - [攻读学位期间取得的研究成果](#back-achievements)
 - [致谢](#back-acknowledgements)
@@ -291,6 +312,14 @@ Overall, this thesis establishes a unified research framework spanning functiona
 - [图 8.6　十二轮MAPPO-PSRO可利用度演化与最终独立闭环审计结果](#fig-8-6)
 - [图 8.7　2v1纳什均衡下的双机联合干扰样式热力图与协同分工统计](#fig-8-7)
 - [图 8.8　等总初始资源下1v1 PPO-PSRO与2v1 MAPPO-PSRO性能对比](#fig-8-8)
+- [图 9.1　2v2交替自博弈各阶段入选模型检查点及验证回报](#fig-9-1)
+- [图 9.2　2v2交替自博弈历史策略交叉对局的干扰机团队平均回报](#fig-9-2)
+- [图 9.3　十二轮2v2 MAPPO-PSRO双侧近似最佳响应的模型选择结果](#fig-9-3)
+- [图 9.4　十二轮2v2 MAPPO-PSRO受限博弈价值与支撑集规模演化趋势](#fig-9-4)
+- [图 9.5　十二轮2v2 MAPPO-PSRO最终15×16策略种群交叉收益矩阵](#fig-9-5)
+- [图 9.6　十二轮2v2 MAPPO-PSRO可利用度演化与最终独立闭环审计结果](#fig-9-6)
+- [图 9.7　2v2纳什均衡下蓝方战术分工、红方组网ECCM协同与联合干扰样式统计](#fig-9-7)
+- [图 9.8　1v1、2v1与2v2三代零和博弈架构最终独立审计性能对比](#fig-9-8)
 
 ---
 
@@ -322,6 +351,9 @@ Overall, this thesis establishes a unified research framework spanning functiona
 - [表 8.1　2v1交替自博弈各阶段的模型选择结果](#tab-8-1)
 - [表 8.2　十二轮MAPPO-PSRO的近似外部可利用度估计结果](#tab-8-2)
 - [表 8.3　等总初始资源下2v1 MAPPO-PSRO与1v1 PPO-PSRO最终审计对比](#tab-8-3)
+- [表 9.1　2v2交替自博弈各阶段的模型选择结果](#tab-9-1)
+- [表 9.2　十二轮2v2 MAPPO-PSRO的近似外部可利用度估计结果](#tab-9-2)
+- [表 9.3　1v1、2v1与2v2三代零和博弈架构1000回合最终独立闭环审计对比](#tab-9-3)
 
 ---
 
@@ -546,14 +578,15 @@ Overall, this thesis establishes a unified research framework spanning functiona
 
 ## 1.6 本文研究内容与技术路线
 
-围绕上述问题，本文主要开展以下六方面研究。
+围绕上述问题，本文主要开展以下七方面研究。
 
 1. **构建统一的功能级雷达干扰决策模型。** 在公开文献所揭示的多功能雷达随机行为、认知干扰决策和资源约束机制基础上，建立紧凑的完全可观测MDP模型，并在沿用相同雷达状态转移规律的条件下构造相应的POMDP观测模型，为后续算法比较提供统一的状态、动作、奖励与终止条件。
 2. **比较两类信息条件下的策略表现并分析时序记忆作用。** 在完全可观测条件下比较Q-learning、DQN、PPO和LSTM-PPO，在部分可观测条件下比较DQN、PPO和LSTM-PPO，并通过独立训练、验证和测试过程描述两类信息条件下的性能差异，分析循环记忆结构在当前观测模型中的实际作用边界，而不将跨场景差异解释为观测噪声的严格因果效应。
 3. **研究动作表示方式对干扰决策性能的影响。** 在第4章完全可观测和第5章部分可观测单干扰机实验中，均以离散干扰样式与强度为基线，引入连续强度控制以及层次化动作组织方式，比较离散PPO、Flat Hybrid-PPO和Hierarchical Hybrid-PPO，分析连续动作自由度和层次结构在不同信息条件下的适用边界。
 4. **研究双干扰机协同决策问题。** 沿用相同的雷达状态演化规律与总初始资源预算构建双干扰机环境，采用统一的局部观测、全局训练信息和资源约束，对QMIX与MAPPO两类多智能体强化学习方法进行比较，分析不同协同学习机制的任务性能与资源利用特征。
 5. **研究自适应雷达条件下的单机对抗决策与策略闭环性。** 将雷达抗干扰措施建模为独立动作，构建单干扰机–单自适应雷达零和Markov game；在观察自博弈策略循环与历史遗忘现象的基础上，引入PPO-PSRO维护历史策略种群和经验收益矩阵，通过受限纳什混合策略、近似最佳响应、冻结策略种群与独立最终闭环审计，分析有限策略空间中的外部可利用缺口及其适用边界。
-6. **研究双干扰机协同对抗自适应雷达的零和博弈问题。** 将第6章的双机协同架构与第7章的自适应雷达ECCM对抗机制统一至2v1完全可观测零和Markov game框架中，采用“各平台独立乘性抑制 + 概率并集融合”耦合机理及与1v1同预算的半份单机资源配置，对比双机自博弈与十二轮MAPPO-PSRO，分析双机协同分布、雷达反制响应、经验纳什闭环性与1v1基线的性能增益。
+6. **研究双干扰机协同对抗单自适应雷达的2v1零和博弈问题。** 将第6章的双机协同架构与第7章的自适应雷达ECCM对抗机制统一至2v1完全可观测零和Markov game框架中，采用“各平台独立乘性抑制 + 概率并集融合”耦合机理及与1v1同预算的半份单机资源配置，对比双机自博弈与十二轮MAPPO-PSRO，分析双机协同分布、雷达反制响应、经验纳什闭环性与1v1基线的性能增益。
+7. **研究双干扰机对抗双组网自适应雷达的2v2团队零和博弈问题。** 进一步将红方扩展为具备数据链引导与并集防空判据的双雷达协同防空网，设计19维显式目标分配离散动作空间与双侧对称CTDE MAPPO-PSRO算法框架，系统分析双边团队自博弈循环、十二轮PSRO闭环收敛、蓝方分兵与红方异构ECCM涌现分工，以及强组网防空体系下的攻防不对称机理。
 
 本文技术路线可概括为
 
@@ -566,7 +599,8 @@ $$
 &\rightarrow \text{部分可观测方法比较与混合动作扩展} \\
 &\rightarrow \text{双干扰机协同决策} \\
 &\rightarrow \text{1v1自适应雷达零和Markov game（自博弈与PPO-PSRO）} \\
-&\rightarrow \text{2v1协同对抗自适应雷达零和Markov game（MAPPO-PSRO）}.
+&\rightarrow \text{2v1协同对抗自适应雷达零和Markov game（MAPPO-PSRO）} \\
+&\rightarrow \text{2v2组网雷达团队零和Markov game（双侧CTDE MAPPO-PSRO）}.
 \end{aligned}
 \tag{1.1}
 $$
@@ -575,19 +609,19 @@ $$
 
 ## 1.7 本文主要工作与创新点
 
-本文的主要工作与创新点体现在雷达干扰决策问题的统一建模、递进式对比实验设计以及自适应对手条件下的博弈评价框架，概括如下。
+本文的主要工作与创新点体现在雷达干扰决策问题的统一建模、递进式对比实验设计以及自适应对手条件下的多层级博弈评价框架，概括如下。
 
 （1）**构建面向强化学习比较的紧凑功能级雷达干扰决策模型。** 本文将雷达功能模式、归一化威胁、剩余资源和时间作为核心决策变量，在同一环境转移规律上分别形成完全可观测与部分可观测两种信息条件，并通过统一的动作、资源约束、奖励和终止机制建立可比较的实验基础，从而在统一功能语义下分析两类信息条件与时序记忆结构的作用边界。
 
 （2）**在统一模型下系统比较信息条件、动作表示与多智能体协同策略。** 在完全可观测与部分可观测单干扰机条件下分别考察时序记忆、连续强度和层次动作，并进一步扩展至双干扰机协同，在一致的任务目标和独立数据划分下开展对照，明确了循环记忆、层次混合动作及CTDE协同机制在不同场景下的适用边界与资源利用特征。
 
-（3）**建立自适应雷达条件下的单机与双机协同零和博弈评价框架。** 本文将雷达ECCM由固定环境响应扩展为独立决策动作，先后构建单干扰机–单自适应雷达（1v1）以及双干扰机协同对抗单自适应雷达（2v1）严格零和Markov game；在此基础上，将自博弈、PPO-PSRO与MAPPO-PSRO引入同一功能级雷达环境，通过历史策略种群、经验收益矩阵、受限纳什混合策略以及独立近似最佳响应最终审计，系统分析了策略循环、协同分工特征与有限策略种群的外部可利用度闭环性。
+（3）**建立从1v1、2v1到2v2组网团队对抗的多层级零和博弈评价框架。** 本文将雷达ECCM由固定环境响应扩展为独立及组网协同决策动作，依次构建单机（1v1）、双机协同对抗单雷达（2v1）以及双机对抗双组网自适应雷达（2v2）严格零和Markov game；在此基础上，将自博弈、PPO-PSRO与双侧CTDE MAPPO-PSRO引入同一功能级仿真底座，通过历史策略种群、经验收益矩阵、受限纳什混合策略以及100k步独立近似最佳响应最终审计，系统揭示了策略循环、双边分工涌现、有限策略种群闭环性及强组网防御不对称规律。
 
 <a id="sec-1-8"></a>
 
 ## 1.8 论文组织结构
 
-全文共九章。第1章介绍研究背景与意义、国内外研究现状、综合评述、研究内容、技术路线以及本文主要工作与创新点。第2章介绍MDP、POMDP、Q-learning、DQN、PPO、LSTM-PPO以及多智能体和博弈强化学习的相关理论基础。
+全文共十章。第1章介绍研究背景与意义、国内外研究现状、综合评述、研究内容、技术路线以及本文主要工作与创新点。第2章介绍MDP、POMDP、Q-learning、DQN、PPO、LSTM-PPO以及多智能体和博弈强化学习的相关理论基础。
 
 第3章构建雷达干扰决策的紧凑功能级仿真环境，给出状态转移、干扰动作、效能、资源、奖励和终止机制，并在同一环境转移规律上分别定义完全可观测状态与部分可观测观测量。
 
@@ -601,7 +635,9 @@ $$
 
 第8章进一步将双机协同与自适应雷达对抗机制统一至2v1零和Markov game框架中，建立与1v1同预算的协同干扰模型，对比双机自博弈与十二轮MAPPO-PSRO，通过独立最终闭环审计、协同样式分布统计及与1v1基线的跨场景对比，验证多机协同博弈在抗反制与任务效能方面的优势。
 
-第9章总结全文主要工作和实验结论，讨论当前功能级合成模型、部分可观测程度、训练随机性和有限策略种群等方面的不足，并对参数物理标定、更强部分可观测、多训练随机种子以及多平台部分可观测对抗自适应雷达等后续研究方向进行展望。
+第9章将对抗场景拓展为2v2组网雷达团队零和Markov game，引入显式目标分配、组网数据链引导与并集联合威胁判据，采用双侧对称CTDE MAPPO-PSRO完成十二轮扩充与100k步独立闭环审计，分析蓝方分兵压制与红方异构ECCM协同涌现，并对1v1/2v1/2v2三代架构下的强组网防御不对称性进行机理剖析。
+
+第10章总结全文主要工作和实验结论，讨论当前功能级合成模型、部分可观测程度、训练随机性、有限策略种群以及多对多力量配比等方面的不足，并对参数物理标定、部分可观测通信受限多机博弈、多训练随机种子与兵力相变边界等后续研究方向进行展望。
 
 <a id="sec-1-9"></a>
 
@@ -2475,13 +2511,252 @@ $$
 
 <a id="chap-9"></a>
 
-# 第9章 总结与展望
+# 第9章 双干扰机对抗双组网自适应雷达的团队零和博弈方法
 
 <a id="sec-9-1"></a>
 
-## 9.1 全文工作总结
+## 9.1 引言
 
-本文围绕基于强化学习的雷达干扰决策问题，按照由完全可观测到部分可观测、由单智能体到多智能体、由固定环境到自适应对手、并最终融合为多机协同零和博弈的递进思路开展研究，并在完全可观测与部分可观测单干扰机研究中进一步比较动作表示方式，在统一实验环境和一致评价流程下完成算法比较与扩展验证。主要研究工作总结如下。
+第8章在单部自适应雷达条件下验证了双干扰机CTDE协同结合十二轮MAPPO-PSRO在等总资源约束下对单机博弈的全面优势。然而，现代防空探测体系通常由多部雷达通过数据链协同组网构成，不仅能够各自独立部署抗干扰（ECCM）措施，还可通过组网目标指示（Networked Cueing）在多传感器间传递高阶跟踪态势，从而大幅增强防空网的抗毁与抗饱和能力。在此情形下，蓝方双干扰机不再仅仅需要决定“选用何种干扰样式与强度”，还必须在每步实时做出显式的目标雷达分配决策（集火单部雷达或分兵双压制）；红方两部组网雷达同样构成需要协同分工的多智能体团队。
+
+为此，本章进一步将第8章的2v1博弈拓展为完全可观测的**2v2组网雷达团队零和马尔可夫博弈**（`TeamRadarGameEnv`，注册标识`TeamRadarGame-v0`），蓝方干扰机团队与红方组网雷达团队均采用CTDE框架下的`DualMAPPOAgent`开展对称的多智能体博弈学习。本章依次完成2v2组网建模、双侧交替自博弈、十二轮双侧CTDE MAPPO-PSRO扩充、100k步外部探针一次性闭环审计、双边涌现战术统计以及1v1/2v1/2v2三代博弈架构的跨场景机理分析。
+
+<a id="sec-9-2"></a>
+
+## 9.2 2v2组网雷达零和马尔可夫博弈建模
+
+<a id="subsec-9-2-1"></a>
+
+### 9.2.1 显式目标分配、双侧CTDE架构与资源配给
+
+`TeamRadarGameEnv`采用配置文件`team_radar_mdp_v1.yaml`（`fully_observable=True`，最大步数$H=96$）。博弈双方均为双智能体协作团队：蓝方干扰机联盟$\mathcal{J}=\{1,2\}$与红方组网雷达团队$\mathcal{R}=\{1,2\}$。
+
+在动作空间与资源预算上，两部雷达各自维护独立的状态模式$m_t^{(r)}\in\{\text{SEARCH},\text{ACQUIRE},\text{TRACK},\text{HIGH\_THREAT}\}$与归一化威胁度$\tau_t^{(r)}\in[0,1]$（$r\in\{1,2\}$）：
+
+- **蓝方显式目标分配动作空间（$19\times19=361$）**：每架干扰机每步可从19个离散动作中选择，其中索引`0`为休眠（`NO_JAM`），索引`1..9`为瞄准雷达1（`R1`）的3种干扰样式（压制、欺骗、复合）与3级强度的全部组合，索引`10..18`为瞄准雷达2（`R2`）的对应9种组合。由于对抗目标由1部雷达扩展至2部独立组网雷达，每架干扰机按目标数等比配给单机级初始能量预算$[0.78,1.0]$（双机总初始资源$[1.56,2.0]$）。当某架干扰机剩余资源不足以支付所选动作时，自动回退至`NO_JAM`并清零其目标分配。
+- **红方组网双雷达ECCM动作空间（$4\times4=16$）**：两部组网雷达每步各自独立从`NORMAL`、`ANTI_SUPPRESSION`、`ANTI_DECEPTION`与`ANTI_COMPOSITE`共4种ECCM动作中选择响应。
+- **双侧对称CTDE观测与价值架构**：系统定义14维全局状态向量（含两部雷达模式独热编码、各自威胁度、组网联合威胁、两架干扰机归一化剩余资源及归一化时间），供蓝方与红方的中心化Critic分别评估团队状态价值；执行阶段，蓝方各干扰机输入13维局部观测（双雷达态势、组网联合威胁、自身剩余资源与时间）并施加19维资源可行掩码；红方各雷达输入12维局部观测（自身态势在前、同伴组网态势在后，外加组网联合威胁与时间），**执行期不暴露蓝方剩余能量**，严格遵循真实雷达侦察信息边界。
+
+<a id="subsec-9-2-2"></a>
+
+### 9.2.2 集火并集融合、组网数据链引导与并集威胁判据
+
+针对每部目标雷达$r\in\{1,2\}$，设第$t$步瞄准雷达$r$的有效干扰机集合为$\mathcal{J}_t^{(r)}\subseteq\{1,2\}$。模型首先在单干扰机–目标雷达层面，将基础效能$e_{i\to r}^{\mathrm{base}}$与雷达$r$当前ECCM动作$a_t^{R,r}$按第7章非传递交互系数矩阵$K(\cdot,\cdot)$进行乘性调制，再对所有指向雷达$r$的调制效能做概率并集融合：
+
+$$
+e_{i\to r}^{\mathrm{game}} = \operatorname{clip}\!\left(e_{i\to r}^{\mathrm{base}} K(a_t^{R,r}, j_t^{(i)}),\,0,\,1\right), \qquad
+e_t^{(r)} = 1 - \prod_{i\in\mathcal{J}_t^{(r)}}\left(1 - e_{i\to r}^{\mathrm{game}}\right).
+\tag{9.1}
+$$
+
+当双机分兵瞄准不同雷达（`split_target`）时，每部雷达仅受单机干扰；当双机集火同一雷达（`focus_hetero`或`focus_homo`）时，被集火雷达按公式(9.1)融合双机效能，而未被瞄准的同伴雷达受扰效能为0。
+
+为刻画多雷达组网的数据链协同指引（Networked Cueing）能力，当同伴雷达$\bar{r}=3-r$处于高阶状态且未被深度压制时，其通过组网链路向雷达$r$输出定向升级引导强度：
+
+$$
+c_t^{\bar{r}\to r} = \left(1 - e_t^{(\bar{r})}\right)\, g_{\mathrm{cue}}\!\left(m_t^{(\bar{r})}\right),
+\tag{9.2}
+$$
+
+其中模式引导增益$g_{\mathrm{cue}}$对`SEARCH`、`ACQUIRE`、`TRACK`和`HIGH_THREAT`依次取`0.00`、`0.04`、`0.10`和`0.16`。雷达$r$的状态转移净有效干扰为$e_t^{(r)} - c_t^{\bar{r}\to r}$，同时未受压制的同伴引导对雷达$r$的次步威胁基线产生$+0.05\,c_t^{\bar{r}\to r}$的轻微抬升。由此，蓝方若仅压制单部雷达而放任同伴处于跟踪/高威胁态，同伴雷达会经组网链路持续拉升被压制雷达的升级概率。
+
+进一步地，双雷达防空网的联合威胁定义为概率并集融合：
+
+$$
+\tau_t^{\mathrm{net}} = 1 - \left(1 - \tau_t^{(1)}\right)\left(1 - \tau_t^{(2)}\right),
+\tag{9.3}
+$$
+
+仅当两部组网雷达被同步压制至$\tau_t^{\mathrm{net}} < 0.10$（约要求两部雷达在同一时间步均降至$\tau_t^{(r)} \lesssim 0.05$）时才判定突防成功终止。
+
+<a id="subsec-9-2-3"></a>
+
+### 9.2.3 零和奖励归一化与2v2专属样本分区
+
+为保持步进奖励量纲与第7章、第8章可比，将两部雷达的平均威胁削减、按双雷达折半归一化的资源代价以及高威胁雷达占比按既有权重组合生成基础回报，再经统一的任务对齐项（成功终止$+0.25$、步进时间代价$-0.10/H$）得到蓝方团队回报$r_t^J$，并设定严格零和红方团队回报$r_t^R = -r_t^J$。
+
+在训练预算与样本隔离上，本章延续第8章统一预算（单轮BR训练75000步、每5000步验证200回合、经验支付矩阵800回合/格、最终闭合审计外部探针100000步 + 1000独立终审回合），并启用与1v1（`1_xxx_xxx`）和2v1（`2_xxx_xxx`）完全隔离的2v2专属随机种子分区：训练区间`3_000_000` ~ `3_099_999`、检查点验证区间`3_100_000` ~ `3_100_199`、经验矩阵评估区间`3_100_200` ~ `3_100_999`、开发探针评估区间`3_111_000` ~ `3_111_199`、全量交叉与协同验证区间`3_111_200` ~ `3_112_199`以及最终独立闭环审计区间`3_120_000` ~ `3_120_999`。
+
+<a id="sec-9-3"></a>
+
+## 9.3 2v2交替自博弈与策略循环
+
+<a id="subsec-9-3-1"></a>
+
+### 9.3.1 双侧CTDE MAPPO交替训练
+
+作为Phase-2基线，`team_selfplay`从双雷达均不启用抗干扰的固定基线`R0:BOTH_NORMAL`出发，交替使用CTDE `DualMAPPOAgent`训练三代蓝方干扰机团队（`J1`、`J2`、`J3`）与三代红方组网雷达团队（`R1`、`R2`、`R3`），每阶段固定训练75000步（6阶段总耗时2790.8s），模型选型结果汇总于表9.1与图9.1。
+
+<a id="tab-9-1"></a>
+
+<p align="center"><strong>表 9.1　2v2交替自博弈各阶段的模型选择结果</strong></p>
+
+| 训练阶段 | 学习方（CTDE MAPPO） | 固定对手团队 | 入选检查点步数 | 验证集自身视角平均回报 | 验证集突防成功率 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 第1阶段 | `J1`（蓝方团队） | `R0:BOTH_NORMAL` | 75000 | -0.386601 | 0.020 |
+| 第2阶段 | `R1`（红方团队） | `J1` | 65536 | +0.957721 | 0.000 |
+| 第3阶段 | `J2`（蓝方团队） | `R1` | 50176 | -0.438198 | 0.050 |
+| 第4阶段 | `R2`（红方团队） | `J2` | 75000 | +1.098862 | 0.000 |
+| 第5阶段 | `J3`（蓝方团队） | `R2` | 75000 | -0.271510 | 0.015 |
+| 第6阶段 | `R3`（红方团队） | `J3` | 70656 | +0.958819 | 0.000 |
+
+<a id="fig-9-1"></a>
+
+![2v2交替自博弈各阶段入选模型检查点及验证回报](figures/team_selfplay_checkpoint_selection.png)
+
+<p align="center"><strong>图 9.1　2v2交替自博弈各阶段入选模型检查点及验证回报</strong></p>
+
+<a id="subsec-9-3-2"></a>
+
+### 9.3.2 历史策略交叉对局
+
+将选出的三代蓝方团队（`J1, J2, J3`）与四代红方团队（`R0:BOTH_NORMAL, R1, R2, R3`）在1000个独立验证回合（`3_111_200` ~ `3_112_199`）上执行全量交叉对局，干扰机团队视角平均回报热力图如图9.2所示。
+
+<a id="fig-9-2"></a>
+
+![2v2交替自博弈历史策略交叉对局的干扰机团队平均回报](figures/team_selfplay_crossplay_heatmap.png)
+
+<p align="center"><strong>图 9.2　2v2交替自博弈历史策略交叉对局的干扰机团队平均回报</strong></p>
+
+1000回合交叉对局呈现出比1v1和2v1更为剧烈的双边非传递循环：
+
+- `J1`对抗`R0:BOTH_NORMAL`取得-0.384634的平均回报（对抗`R2`和`R3`分别为-0.651041和-0.681411），但在面对针对其反制训练的`R1`时深跌至-0.922615（成功率0.000）；
+- `J2`成功适应`R1`（回升至-0.432632，成功率0.046），但面对`R2`时暴跌至-1.055154，且对抗`R0:BOTH_NORMAL`也退化至-0.500240；
+- `J3`在对抗`R2`时取得三代最佳单格回报-0.226145（对抗`R0:BOTH_NORMAL`亦达-0.334483），但在面对`R1`（-0.831171）和`R3`（-0.920770）时再次出现严重的性能塌陷。
+
+三代纯策略的最坏情形回报分别低至`-0.922615`（`J1`）、`-1.055154`（`J2`）和`-0.920770`（`J3`）。这表明在红蓝双方均为多智能体团队的2v2对抗中，仅针对最新单一对手团队的自博弈同样会出现显著的历史遗忘与策略循环。
+
+<a id="sec-9-4"></a>
+
+## 9.4 十二轮双侧CTDE MAPPO-PSRO策略种群扩充
+
+<a id="subsec-9-4-1"></a>
+
+### 9.4.1 经验支付矩阵与双侧BR选型
+
+以Phase-2产出的`J1, J2, J3`与`R0:BOTH_NORMAL, R1, R2, R3`构成初始$3 \times 4$种群，连续执行12轮单次从零开始的**双侧CTDE MAPPO-PSRO**扩充（全流程耗时40523.6s，约11.3小时）。每轮基于800回合/格的经验支付矩阵精确求解极小极大混合纳什均衡$(\sigma_J^*, \sigma_R^*)$，随后同步训练75000步蓝方团队最佳响应`PJk`与红方团队最佳响应`PRk`。图9.3展示了12轮扩充中双侧最佳响应的选中检查点步数与验证自身回报。
+
+<a id="fig-9-3"></a>
+
+![十二轮2v2 MAPPO-PSRO双侧近似最佳响应的模型选择结果](figures/team_psro_br_checkpoint_selection.png)
+
+<p align="center"><strong>图 9.3　十二轮2v2 MAPPO-PSRO双侧近似最佳响应的模型选择结果</strong></p>
+
+<a id="subsec-9-4-2"></a>
+
+### 9.4.2 十二轮演化过程与最终$15 \times 16$受限纳什均衡
+
+图9.4刻画了12轮扩充期间受限博弈价值$v^*$与活跃支撑集规模的演化轨迹：第1~3轮受限博弈价值由初始值-0.653195稳步位于-0.648附近（支撑集规模由$3 \times 3$扩至$4 \times 4$）；第4轮强力蓝方响应`PJ4`（验证自身回报-0.5386）推动博弈价值跃升至-0.593135（支撑集$5 \times 5$）；第5~9轮受限博弈价值稳定收敛于-0.613 ~ -0.600窄带（支撑集保持$5 \times 5$）；第10~11轮支撑集进一步扩展至$7 \times 7$（博弈价值-0.610709与-0.608163）；至第12轮结束，种群规模达$15 \times 16$，最终受限博弈价值收敛于**-0.603798**（线性规划对偶间隙$2.22 \times 10^{-16}$），形成规模为$6 \times 6$的混合纳什支撑集（图9.5）。
+
+<a id="fig-9-4"></a>
+
+![十二轮2v2 MAPPO-PSRO受限博弈价值与支撑集规模演化趋势](figures/team_psro_restricted_game_value.png)
+
+<p align="center"><strong>图 9.4　十二轮2v2 MAPPO-PSRO受限博弈价值与支撑集规模演化趋势</strong></p>
+
+最终求解得到的$6 \times 6$受限纳什均衡权重分配如下：
+
+- **蓝方干扰机团队元策略（6个活跃支撑策略）**：`J2`（0.2731）、`J3`（0.0999）、`PJ4`（0.0596）、`PJ7`（0.3938）、`PJ11`（0.0367）与`PJ12`（0.1369）；
+- **红方组网雷达团队元策略（6个活跃支撑策略）**：`R1`（0.1156）、`R2`（0.1438）、`R3`（0.1309）、`PR3`（0.2114）、`PR10`（0.0593）与`PR12`（0.3389）。
+
+从图9.5的$15 \times 16$全量交叉收益热力图可见，相比自博弈三代纯策略最坏情形动辄跌至-0.92 ~ -1.06，PSRO混合均衡将蓝方在任一红方支撑策略下的期望损失稳定收窄在-0.604附近，显著缓解了历史遗忘与单策略被针对性击穿的风险。在开发阶段，75000步外部探针测得$\epsilon_J = 0.000000$、$\epsilon_R = 0.028498$、$\epsilon_{\text{total}} = 0.028498$；1000回合开发集纳什混合评估取得平均回报-0.626098、成功率0.006、平均步长95.488、总资源消耗1.761135。
+
+<a id="fig-9-5"></a>
+
+![十二轮2v2 MAPPO-PSRO最终15×16策略种群交叉收益矩阵](figures/team_psro_final_crossplay_heatmap.png)
+
+<p align="center"><strong>图 9.5　十二轮2v2 MAPPO-PSRO最终 $15 \times 16$ 策略种群交叉收益矩阵</strong></p>
+
+<a id="sec-9-5"></a>
+
+## 9.5 独立闭环审计、双边战术涌现与非对称机理分析
+
+<a id="subsec-9-5-1"></a>
+
+### 9.5.1 100k步外部探针一次性闭环审计
+
+冻结第12轮$15 \times 16$策略种群与`SHA256SUMS.txt`校验清单后，使用全新未曝光随机种子（`105999`与`106999`）分别从零训练100000步双侧CTDE MAPPO外部探针`J_PROBE_FINAL`与`R_PROBE_FINAL`，在完全隔离的1000个终审测试回合（`3_120_000` ~ `3_120_999`）上执行一次性独立闭环审计（耗时1037.8s），结果汇总于表9.2与图9.6。
+
+<a id="tab-9-2"></a>
+
+<p align="center"><strong>表 9.2　十二轮2v2 MAPPO-PSRO的近似外部可利用度估计结果</strong></p>
+
+| 评估阶段 | 探针步数预算 | 测试回合数 | 干扰机团队侧 $\epsilon_J$ | 组网雷达团队侧 $\epsilon_R$ | 总可利用度 $\epsilon_{\text{total}}$ | 闭环判定（单侧 $\le 0.15$，总和 $\le 0.20$） |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 第12轮开发探针（Dev Probe） | 75000 | 200 | 0.000000 | 0.028498 | 0.028498 | 满足预设阈值 |
+| 最终独立闭环审计（Final Audit） | 100000 | 1000 | **0.000000** | **0.113711** | **0.113711** | **通过（`closure_passed = true`）** |
+
+<a id="fig-9-6"></a>
+
+![十二轮2v2 MAPPO-PSRO可利用度演化与最终独立闭环审计结果](figures/team_psro_closure_progression.png)
+
+<p align="center"><strong>图 9.6　十二轮2v2 MAPPO-PSRO可利用度演化与最终独立闭环审计结果</strong></p>
+
+最终独立审计中，`J_PROBE_FINAL`在第65536步入选，对抗冻结红方元策略`radar_meta`取得回报-0.678580（成功率0.002），未能超越受限博弈价值-0.603798，故$\epsilon_J^{\text{final}} = 0.000000$；`R_PROBE_FINAL`在第50176步入选，使冻结蓝方元策略`jammer_meta`的回报压低至-0.717509（成功率0.002），对应$\epsilon_R^{\text{final}} = 0.113711$；总近似外部可利用度$\epsilon_{\text{total}}^{\text{final}} = 0.113711$，单侧与总和均一次通过预设闭环接受阈值（`closure_passed = true`）。值得注意的是，由于红方在2v2场景下同样拥有双智能体16维协同ECCM动作空间，100k步红方新鲜探针仍保留0.1137的微弱突破裕度，但已在有限预算经验博弈意义下完成有效闭合。
+
+<a id="subsec-9-5-2"></a>
+
+### 9.5.2 2v2纳什均衡下的双边战术协同涌现
+
+在1000个最终独立闭环审计回合上，冻结双侧$6 \times 6$纳什混合策略的统计结果如图9.7所示（与开发集1000回合统计结果高度一致），清晰揭示了红蓝双方在2v2组网对抗中自发涌现出的多智能体协同分工：
+
+<a id="fig-9-7"></a>
+
+![2v2纳什均衡下蓝方战术分工、红方组网ECCM协同与联合干扰样式统计](figures/team_cooperation_tactics_analysis.png)
+
+<p align="center"><strong>图 9.7　2v2纳什均衡下蓝方战术分工、红方组网ECCM协同与联合干扰样式统计</strong></p>
+
+1. **蓝方从“异构集火”全面转向“分兵双压制”**：与第8章2v1场景中只能集火唯一雷达不同，在2v2组网并集威胁约束下，蓝方除按需静默省电（`both_no_jam`占73.31%）外，有效干扰激活步（26.69%）以**分兵双压制（`split_target`，14.00%）**和**单机轮替牵制（`single_active`，11.36%）**为主导，而双机集火同一雷达的比例被压缩至极低水平（同构集火`focus_homo`仅0.70%、异构集火`focus_hetero`仅0.63%，合计1.33%）。这在机理上完全合理：若双机集火同一雷达，另一部未受压制的雷达不仅将维持高威胁使公式(9.3)的并集威胁无法降破阈值，还会通过公式(9.2)持续向被集火雷达发送组网引导。
+2. **红方组网双雷达涌现显著的异构ECCM角色分化**：在所有决策步中，红方两部雷达同时启用**差异化ECCM（`radar_hetero_eccm`）占比高达58.53%**，是同构ECCM（`radar_homo_eccm`，26.88%）的2.18倍；单机常规（`radar_partial_normal`）占14.41%，双机常规（`radar_both_normal`）仅占0.18%，且全过程保持了平均0.0785的持续数据链引导强度（`mean_cue_strength = 0.078494`）。逐平台统计更进一步揭示了两部雷达自发形成互补防空分工：`R1`偏重`ANTI_COMPOSITE`（37.99%）与`ANTI_SUPPRESSION`（32.82%），而`R2`偏重`ANTI_DECEPTION`（38.26%）；在全部联合ECCM组合中，异构配对`ANTI_COMPOSITE|ANTI_DECEPTION`（21.64%）与`ANTI_SUPPRESSION|ANTI_COMPOSITE`（14.38%）稳居前两位，有效封堵了蓝方高频使用的欺骗/复合干扰样式组合（`GENERIC_DECEPTION|GENERIC_DECEPTION` 4.47%、`GENERIC_DECEPTION|GENERIC_COMPOSITE` 4.26%）。
+
+<a id="subsec-9-5-3"></a>
+
+### 9.5.3 1v1、2v1与2v2跨架构对比及强组网防御不对称性讨论
+
+将第7章1v1、第8章2v1与本章2v2在1000回合独立最终闭环审计上的核心指标汇总于表9.3与图9.8。
+
+<a id="tab-9-3"></a>
+
+<p align="center"><strong>表 9.3　1v1、2v1与2v2三代零和博弈架构1000回合最终独立闭环审计对比</strong></p>
+
+| 对抗架构与算法 | 蓝方初始总资源 | 纳什混合平均回报 | 任务成功率 | 平均回合步长 | 平均总资源消耗 | 100k探针总可利用度 $\epsilon_{\text{total}}$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 第7章 1v1（`PPO-PSRO`） | $[0.78, 1.0]$ | 0.225932 | 0.642 | 39.087 | 0.543513 | 0.035386（通过） |
+| 第8章 2v1（`MAPPO-PSRO`） | $[0.78, 1.0]$ | 0.290321 | 0.759 | 27.426 | 0.481749 | 0.014664（通过） |
+| 第9章 2v2（`Team MAPPO-PSRO`） | $[1.56, 2.0]$ | **-0.665276** | **0.004** | **95.662** | **1.754111** | **0.113711（通过）** |
+
+<a id="fig-9-8"></a>
+
+![1v1、2v1与2v2三代零和博弈架构最终独立审计性能对比](figures/team_vs_dual_single_comparison.png)
+
+<p align="center"><strong>图 9.8　1v1、2v1与2v2三代零和博弈架构最终独立审计性能对比</strong></p>
+
+对比表9.3与图9.8呈现出一个极为鲜明且具有物理洞见的现象：从1v1演进到2v1时，干扰方多平台协同使任务成功率由64.2%跃升至75.9%；但当红方由单雷达升级为**双雷达协同组网**（2v2）后，即便蓝方总资源按目标数等比翻倍至$[1.56,2.0]$，纳什均衡回报仍由正转负（-0.665276），蓝方平均耗尽绝大部分资源（1.754111）并持续缠斗至95.662步，终审突防成功率仅0.4%。
+
+为区分该结果究竟源于算法欠拟合还是环境结构性不对称，在无任何ECCM反制的`R0:BOTH_NORMAL`基线下对若干确定性人工启发式策略进行了200回合对照诊断：双机全程静默（`NO_JAM`）平均回报为-2.3496（成功率0.000，最小并集威胁均值0.386）；双机分兵高强度复合干扰为-0.7308（成功率0.005，最小并集威胁均值0.280）；双机按模式匹配分兵压制（`TRACK/HIGH_THREAT`用高强度复合、`SEARCH/ACQUIRE`用高强度欺骗）平均回报为-0.3900（成功率0.010，最小并集威胁均值0.274）。而本章MAPPO自博弈策略`J3`在对抗`R0:BOTH_NORMAL`时取得-0.3345，已优于上述人工模式匹配启发式策略。这说明2v2低突防率并非学习失效，而是由**强组网防空系统的结构性防御不对称性**所决定：
+
+1. **并集终止判据的乘法压缩效应**：$\tau_t^{\mathrm{net}} = 1 - (1-\tau_t^{(1)})(1-\tau_t^{(2)}) < 0.10$要求两部独立随机演化的雷达在同一时间步内同时处于低威胁态（$\tau_t^{(r)} \lesssim 0.05$）；在单雷达`SEARCH`基准威胁0.20且单机最大威胁削减幅度0.22的约束下，单机对单雷达的容错窗口极为狭窄；
+2. **组网数据链引导与异构ECCM的双重放大**：红方58.53%的异构ECCM协同覆盖结合0.0785的持续同伴数据链引导，使任意一部雷达的瞬时漏防都会迅速拉升另一部雷达的模式升级概率，迫使蓝方退守高消耗的持久消耗战而非快速突防。
+
+这一发现从量化博弈视角印证了雷达组网协同防空相对于单雷达体制的本质优势：当防空系统完成多节点组网与异构抗干扰协同后，单纯按数量等比增加干扰机能源并不足以维持2v1时期的突防优势，亟需在更高层次引入电子压制饱和冗余或跨平台协同软硬杀伤手段。
+
+<a id="sec-9-6"></a>
+
+## 9.6 本章小结
+
+本章构建了包含显式目标分配、组网数据链引导与并集联合威胁判据的2v2组网雷达团队零和马尔可夫博弈环境`TeamRadarGameEnv`，并实现了蓝红双侧对称的CTDE `DualMAPPOAgent`交替自博弈与十二轮MAPPO-PSRO策略种群扩充框架。实验结果表明：在非传递双边团队对抗下，自博弈三代纯策略最坏情形回报深跌至-1.055154；而十二轮双侧MAPPO-PSRO收敛至规模为$6 \times 6$的受限纳什均衡（$v^*=-0.603798$），并在100k步外部探针与1000回合独立终审中以$\epsilon_J^{\text{final}}=0.000000$、$\epsilon_R^{\text{final}}=0.113711$、$\epsilon_{\text{total}}^{\text{final}}=0.113711$一次通过闭环审计。战术涌现与跨场景机理分析揭示，面对强组网防空体系，蓝方自发放弃集火并转向14.00%的分兵双压制与11.36%的单机轮替，红方则涌现出58.53%的异构ECCM协同分工与平台角色分化；同时，双雷达并集威胁判据与组网引导共同带来了显著的红方防御不对称性，为评估复杂组网电磁对抗中的力量配比与战术边界提供了定量依据。
+
+---
+
+<a id="chap-10"></a>
+
+# 第10章 总结与展望
+
+<a id="sec-10-1"></a>
+
+## 10.1 全文工作总结
+
+本文围绕基于强化学习的雷达干扰决策问题，按照由完全可观测到部分可观测、由单智能体到多智能体、由固定环境到自适应对手、并由1v1单机博弈逐步拓展至2v1多机协同博弈与2v2组网雷达团队博弈的递进思路开展研究，在完全可观测与部分可观测单干扰机研究中进一步比较动作表示方式，在统一实验环境和一致评价流程下完成算法比较与扩展验证。主要研究工作总结如下。
 
 （1）**构建统一的功能级雷达干扰决策模型。** 在多功能雷达行为建模、认知干扰决策和强化学习相关研究基础上，将雷达工作过程抽象为搜索、截获、跟踪和高威胁四类功能状态，并以雷达模式、归一化威胁、剩余资源和时间构成紧凑状态。通过随机模式转移、模式–干扰样式效能和资源消耗建立闭环决策过程，在威胁抑制、资源消耗和高威胁惩罚基础上引入成功终止奖励与逐步时间代价，使累计回报与任务成功和完成速度具有更一致的优化方向。
 
@@ -2493,13 +2768,15 @@ $$
 
 （5）**研究自适应雷达条件下的单机对抗决策与策略种群闭环性。** 第7章将雷达抗干扰措施作为独立动作，构建单干扰机–单自适应雷达零和马尔可夫博弈。在本文设置的非传递对抗关系下，仅针对最新对手训练的自博弈方法出现策略循环和历史遗忘。为此，采用PPO-PSRO维护历史策略种群和经验收益矩阵，并按照预先设定的八轮方案扩充策略种群。扩充后受限博弈价值为0.294329，开发阶段近似外部可利用度估计为0.080046。固定策略种群后，采用放宽至100000步预算的新双侧近似最佳响应和1000个独立测试回合进行闭环评估，得到干扰机侧近似外部可利用度估计$\epsilon_J=0$、雷达侧近似外部可利用度估计$\epsilon_R=0.035386$、总近似外部可利用度估计$\epsilon=0.035386$，显著满足单侧0.15和总量0.20的预设阈值。
 
-（6）**研究双干扰机协同对抗自适应雷达的零和博弈方法。** 第8章将第6章的CTDE协同架构与第7章的自适应雷达ECCM机制统一至2v1完全可观测零和马尔可夫博弈，采用单平台独立ECCM乘性调制与概率并集融合机理，并在保持与1v1同总资源预算条件下系统比较双机自博弈与十二轮MAPPO-PSRO。实验表明，十二轮MAPPO-PSRO形成$8 \times 8$受限纳什均衡（受限博弈价值0.255548），最终1000回合独立闭环审计测得$\epsilon_J^{\text{final}}=0.014664$、$\epsilon_R^{\text{final}}=0.000000$、$\epsilon_{\text{total}}^{\text{final}}=0.014664$（通过闭环检验）；双机联盟通过高比例按需休眠（74.13%）、单机掩护（12.39%）以及占比约两倍于同质协同的异质协同样式分工（9.02% vs 4.46%），取得均衡回报0.290321、成功率0.759与总资源消耗0.481749，全面优于第7章1v1基线（0.225932、0.642与0.543513）。
+（6）**研究双干扰机协同对抗单自适应雷达的2v1零和博弈方法。** 第8章将第6章的CTDE协同架构与第7章的自适应雷达ECCM机制统一至2v1完全可观测零和马尔可夫博弈，采用单平台独立ECCM乘性调制与概率并集融合机理，并在保持与1v1同总资源预算条件下系统比较双机自博弈与十二轮MAPPO-PSRO。实验表明，十二轮MAPPO-PSRO形成$8 \times 8$受限纳什均衡（受限博弈价值0.255548），最终1000回合独立闭环审计测得$\epsilon_J^{\text{final}}=0.014664$、$\epsilon_R^{\text{final}}=0.000000$、$\epsilon_{\text{total}}^{\text{final}}=0.014664$（通过闭环检验）；双机联盟通过高比例按需休眠（74.13%）、单机掩护（12.39%）以及占比约两倍于同质协同的异质协同样式分工（9.02% vs 4.46%），取得均衡回报0.290321、成功率0.759与总资源消耗0.481749，全面优于第7章1v1基线（0.225932、0.642与0.543513）。
 
-（7）**建立相互独立的训练、验证与测试流程。** 各算法仅利用训练数据进行参数更新，并依据独立验证数据选择模型；最终测试数据不参与训练预算、模型结构和超参数确定。同一场景内采用一致的测试随机条件，并利用配对统计方法分析算法差异。第7章与第8章进一步将开发阶段外部响应评估、固定策略种群和最终独立闭环评估相互分离，以减少最终评价信息对模型开发过程的反向影响。
+（7）**研究双干扰机对抗双组网自适应雷达的2v2团队零和博弈方法。** 第9章将对手进一步扩展为具备数据链引导与并集联合威胁的双雷达防空网，建立显式19维目标分配动作空间与双侧对称CTDE MAPPO-PSRO博弈框架。十二轮扩充形成$15 \times 16$种群与$6 \times 6$受限纳什均衡（受限博弈价值-0.603798），100k步外部探针与1000回合独立闭环审计测得$\epsilon_J^{\text{final}}=0.000000$、$\epsilon_R^{\text{final}}=0.113711$、$\epsilon_{\text{total}}^{\text{final}}=0.113711$（一次通过闭环检验）；均衡行为中蓝方自发转向分兵双压制（14.00%）与单机牵制（11.36%），红方涌现58.53%的异构ECCM协同分工与平台角色分化，并量化揭示了强组网防空体制下的显著防御不对称性。
 
-<a id="sec-9-2"></a>
+（8）**建立相互独立的训练、验证与测试流程。** 各算法仅利用训练数据进行参数更新，并依据独立验证数据选择模型；最终测试数据不参与训练预算、模型结构和超参数确定。同一场景内采用一致的测试随机条件，并利用配对统计方法分析算法差异。第7章、第8章与第9章进一步将开发阶段外部响应评估、固定策略种群和最终独立闭环评估相互分离，并实施严格互不重叠的随机种子分区，以减少最终评价信息对模型开发过程的反向影响。
 
-## 9.2 主要结论
+<a id="sec-10-2"></a>
+
+## 10.2 主要结论
 
 综合全文研究，可以得到以下主要结论。
 
@@ -2507,29 +2784,29 @@ $$
 
 第二，模型复杂度与任务性能之间不存在简单的单调对应关系。本文实验中，循环记忆、连续强度和层次化动作结构均未表现出超越离散前馈PPO的普遍回报优势，但层次化动作组织在两类信息条件下均稳定优于扁平混合动作结构，并显著改善动作回退等行为指标。这表明，只有当环境存在相应的历史依赖特征、连续物理耦合或分层决策需求时，复杂网络结构与动作表示才能发挥实质优势。
 
-第三，当雷达由固定环境响应转变为具有独立抗干扰动作的自适应对手后，策略循环和历史遗忘成为需要重点关注的问题。在本文构建的非传递对抗模型中，基于历史策略种群和经验博弈的PSRO提高了有限策略空间的覆盖度；第7章第8轮与第8章第12轮策略种群在独立近似最佳响应评估下均满足预设闭环阈值，但有限策略集规模与近似最佳响应评估预算仍不足以保证对任意未知对手的普遍鲁棒性。
+第三，当雷达由固定环境响应转变为具有独立抗干扰动作的自适应对手后，策略循环和历史遗忘成为需要重点关注的问题。在本文构建的非传递对抗模型中，基于历史策略种群和经验博弈的PSRO提高了有限策略空间的覆盖度；第7章（1v1）、第8章（2v1）与第9章（2v2）的最终策略种群在100k步独立近似最佳响应评估下均一次满足预设闭环阈值，但有限策略集规模与近似最佳响应评估预算仍不足以保证对任意未知对手的普遍鲁棒性。
 
-第四，在同等总资源预算约束下，将多智能体CTDE协同与PSRO经验博弈相结合（2v1 MAPPO-PSRO）能够有效利用多平台样式错配与时间轮替机制牵制单台自适应雷达的有限ECCM选择能力。相比单机博弈，双机协同博弈在提高任务成功率、压缩对抗时长、降低资源消耗以及进一步压低策略种群外部可利用度方面均产生了显著且一致的正向增益。
+第四，在同等总资源预算约束下，面对单部自适应雷达时，2v1多智能体CTDE协同结合MAPPO-PSRO能够通过异构样式错配与单机轮替显著牵制单雷达的有限ECCM选择能力，实现成功率、效率、资源经济性与均衡闭环性的全面提升；而当防空方升级为具备数据链引导与并集防空判据的2v2双组网自适应雷达团队后，红方涌现出的高比例异构ECCM协同分工（58.53%）会显著逆转对抗态势，表明多雷达组网防空具有突出的结构性防御不对称优势，单纯按目标数等比增加干扰能量难以复制2v1时期的突防优势。
 
-<a id="sec-9-3"></a>
+<a id="sec-10-3"></a>
 
-## 9.3 不足与展望
+## 10.3 不足与展望
 
-尽管本文完成了从单智能体固定环境到多机协同对抗自适应对手的递进研究，仍存在以下局限，并由此形成后续研究方向。
+尽管本文完成了从单智能体固定环境到1v1、2v1及2v2多平台团队零和博弈的递进研究，仍存在以下局限，并由此形成后续研究方向。
 
-（1）**模型参数的物理标定仍有局限。** 四状态转移矩阵、模式–干扰样式效能先验、抗干扰交互系数和奖励权重均采用归一化合成参数，不对应具体装备实测数据。尤其第7章和第8章采用的0.60、1.05和1.10等交互系数主要用于构造可控的非传递对抗关系，不能解释为实际雷达–干扰对抗必然具有相同结构。后续可在公开条件允许的情况下，引入雷达任务调度统计、干扰效能试验数据或高保真仿真结果进行参数标定，并分析参数变化对策略排序和博弈结构的影响。
+（1）**模型参数的物理标定仍有局限。** 四状态转移矩阵、模式–干扰样式效能先验、抗干扰交互系数、组网引导增益和奖励权重均采用归一化合成参数，不对应具体装备实测数据。尤其第7章至第9章采用的0.60、1.05和1.10等交互系数以及组网引导系数主要用于构造可控的非传递对抗与组网关系，不能解释为实际雷达–干扰对抗必然具有相同结构。后续可在公开条件允许的情况下，引入雷达任务调度统计、干扰效能试验数据或高保真仿真结果进行参数标定，并分析参数变化对策略排序和博弈结构的影响。
 
-（2）**尚未建立信号效能与决策过程之间的连续物理联系。** 当前威胁和干扰效能未显式通过雷达方程、干信比、作用距离、天线增益和检测概率等物理量计算。后续可建立“决策层–信号效能层”分层仿真，使连续功率控制、波形参数和抗干扰响应具有更明确的物理含义，并据此重新评价混合动作和博弈策略。
+（2）**尚未建立信号效能与决策过程之间的连续物理联系。** 当前威胁和干扰效能未显式通过雷达方程、干信比、作用距离、天线增益和检测概率等物理量计算。后续可建立“决策层–信号效能层”分层仿真，使连续功率控制、波形参数、空间几何构型和组网抗干扰响应具有更明确的物理含义，并据此重新评价混合动作和团队博弈策略。
 
-（3）**部分可观测条件仍较为有限。** 本文主要考虑模式误识别和威胁测量噪声，尚未系统引入观测时延、漏检、长时间遮蔽以及对手内部状态不可观测等因素。未来可逐步增强信息不完备程度，进一步分析LSTM、GRU、Transformer以及显式信念状态滤波等方法的适用条件。
+（3）**部分可观测与通信受限条件仍较为有限。** 第8章与第9章的2v1和2v2博弈目前均建立在完全可观测前提下，尚未在多平台对抗博弈中系统引入模式误识别、观测时延、漏检遮蔽以及队友间通信受限/带宽受限条件。未来可结合显式信念状态滤波、注意力通信机制及循环记忆结构，研究部分可观测通信受限条件下的多机协同零和博弈。
 
-（4）**独立训练次数仍然有限。** 各主要算法目前以单次独立训练结果为主。本文采用配对自助法分析固定策略在测试样本上的评价不确定性，但该方法不能替代多个独立训练随机种子所反映的训练稳定性。后续应对关键算法开展多随机种子重复训练，并采用分层统计方法同时量化训练过程差异和测试样本差异。
+（4）**独立训练次数仍然有限。** 各主要算法与PSRO流程目前以单次独立训练结果为主。本文采用配对自助法分析固定策略在测试样本上的评价不确定性，但该方法不能替代多个独立训练随机种子所反映的训练稳定性。后续应对关键算法及PSRO流程开展多随机种子重复训练，并采用分层统计方法同时量化训练过程差异和测试样本差异。
 
-（5）**策略种群博弈仍属于有限策略空间上的近似求解。** 第7章与第8章最终得到的$\epsilon=0.035386$和$\epsilon=0.014664$是在固定策略种群上由新的有限预算近似最佳响应探针得到的近似外部可利用度估计，并不等同于全局最优响应意义下的纳什可利用度。特别是单边可利用度为0只能说明该次近似最佳响应的实测回报未超过受限博弈价值。后续可研究更强的最佳响应学习方法、更大的策略种群、不同的元策略求解方法以及多训练随机种子条件下的PSRO稳定性<sup>[134, 135]</sup>。
+（5）**策略种群博弈仍属于有限策略空间上的近似求解。** 第7章、第8章与第9章最终独立审计得到的$\epsilon=0.035386$、$0.014664$和$0.113711$是在固定策略种群上由新的有限预算近似最佳响应探针得到的近似外部可利用度估计，并不等同于全局最优响应意义下的纳什可利用度。特别是单边可利用度为0只能说明该次近似最佳响应的实测回报未超过受限博弈价值。后续可研究更强的最佳响应学习方法、更大的策略种群、不同的元策略求解方法（如$\alpha$-Rank或最大熵纳什）以及多训练随机种子条件下的PSRO稳定性<sup>[134, 135]</sup>。
 
-（6）**2v1零和博弈尚未覆盖部分可观测、混合动作及多雷达对抗场景。** 第8章已将第6章双机协同与第7章自适应雷达统一至完全可观测离散动作的2v1零和Markov game，但尚未在双机协同博弈中引入模式误识别与通信受限等部分可观测条件、层次混合连续动作空间以及多部自适应雷达协同反制（如2v2多雷达组网与任务分配）。后续可进一步研究部分可观测通信受限条件下的多机协同零和博弈以及多对多复杂电磁对抗场景，以验证现有CTDE-PSRO框架在更严苛条件下的扩展性与鲁棒性。
+（6）**多对多复杂场景下的力量配比与一般和扩展仍有待深化。** 第9章揭示了2v2并集防空判据下红方的显著防御不对称性，后续可进一步系统扫描不同成功阈值、不同组网引导强度以及3v2/4v2兵力配比下的攻防相变边界，并将严格零和离散团队博弈扩展至连续混合动作空间、动态平台损毁以及一般和马尔可夫博弈，以更全面地验证CTDE-PSRO框架在复杂电磁对抗中的泛化与鲁棒性。
 
-后续研究可围绕模型参数的物理标定、真实观测与通信约束、多随机种子训练稳定性评估，以及多平台协同博弈与未知对手条件下的泛化能力进一步深入开展。
+后续研究可围绕模型参数的物理标定、部分可观测与通信受限多机博弈、多随机种子训练稳定性评估，以及多对多复杂组网对抗中的兵力相变边界与未知对手泛化能力进一步深入开展。
 
 ---
 
