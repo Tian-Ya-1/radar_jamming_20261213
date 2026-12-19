@@ -1,0 +1,22 @@
+{
+  "input_root": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\formal",
+  "output_dir": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\figures",
+  "dpi": 300,
+  "generated_files": [
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\figures\\team_selfplay_crossplay_heatmap.png",
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\figures\\team_selfplay_checkpoint_selection.png",
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\figures\\team_psro_restricted_game_value.png",
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\figures\\team_psro_br_checkpoint_selection.png",
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\figures\\team_psro_final_crossplay_heatmap.png",
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\figures\\team_psro_closure_progression.png",
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\figures\\team_cooperation_tactics_analysis.png",
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\figures\\team_vs_dual_single_comparison.png"
+  ],
+  "source_sha256": {
+    "team_selfplay_crossplay_csv": "0f24e5d60ba797251b4a74368f113ca9905dce76d5be69744a3e874e7e0157d1",
+    "team_selfplay_manifest": "07b50362b34e01bfa8c96d5e81847438e50b0aa60903d2939f88469e45dd0e72",
+    "team_psro_manifest": "145e4e7552a6147bb20a75bca9164fe8f69804d1c2318d016d94e91c34700281",
+    "team_psro_final_crossplay_csv": "e88e1a490346eb8697ed72261fc95a3dd347f0f7efb6f649fbd69707c8aa9d22",
+    "team_final_audit": "10b999a5e6af0a261b3aefbddf29397f07d7e5061890337fa60bd6b3019e04ad"
+  }
+}
