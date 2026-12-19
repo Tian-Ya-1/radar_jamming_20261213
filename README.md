@@ -160,6 +160,23 @@ python src/algorithms/plotting/team_game_plots.py
   7. `team_cooperation_tactics_analysis.png`
   8. `team_vs_dual_single_comparison.png`
 
+## 拓展研究：`GeneralSumRadarGameEnv`（1v1 一般和博弈：α-Rank / CCE-LP / Regret Matching）
+
+在第 7 章 `SingleRadarGameEnv` 基础上**零侵入**拓展为**一般和（非零和）双矩阵博弈** `GeneralSumRadarGameEnv`（Gymnasium ID：`GeneralSumRadarGame-v0`），专注学习前沿一般和博弈求解技术：
+
+- **非零和收益去耦**：蓝方保留第 7 章回报 `r_J`；红方不再与蓝方耗电强耦合，而是优化自身防空对抗目标并承担独立的 **LPI 低截获暴露/ECCM 能耗代价**（`NORMAL=0.0`, `ANTI_SUPPRESSION=0.015`, `ANTI_DECEPTION=0.015`, `ANTI_COMPOSITE=0.025`），构成双支付矩阵 `(M_J, M_R)`（满足 `r_J + r_R = resource_cost - lpi_cost <= 0`）。
+- **三种一般和元求解器**（[general_sum_game.py](src/algorithms/agents/general_sum_game.py)）：
+  1. `solve_alpha_rank`：DeepMind α-Rank（Moran/Fermi 双种群演化马尔可夫链平稳分布）；
+  2. `solve_cce_lp`：SciPy HiGHS 线性规划精确求解最大社会福利粗相关均衡（Max-Welfare CCE）；
+  3. `solve_cce_regret_matching`：Hart & Mas-Colell 无悔学习迭代逼近 CCE。
+- **命令行一键运行（专属种子分区 `4_000_000..4_121_000`，不改动第 4~9 章任何代码或结果）**：
+
+```bat
+python src/algorithms/game/general_sum_psro.py --canonical --meta-solver alpha_rank --device cuda
+python src/algorithms/game/general_sum_psro.py --canonical --meta-solver cce_lp --device cuda
+python src/algorithms/plotting/general_sum_plots.py --input-dir local_runs/formal/general_sum_game/alpha_rank
+```
+
 ## 单算法独立调试（第 4/5 章各算法单独打断点）
 
 如果只想单独运行或断点调试某一个单干扰机算法，直接打开下列对应 `.py` 文件点击 ▶️（默认 `smoke` 几秒跑完；改 `RUN_MODE = "formal"` 则单跑完整预算至 `local_runs/standalone/`）：

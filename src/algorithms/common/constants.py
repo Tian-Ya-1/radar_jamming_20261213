@@ -17,3 +17,7 @@ DUAL_RADAR_GAME_ENV_ID = "DualRadarGameEnv:dual_jammer_mdp_v1:v0.1"
 # 拓展研究：2v2 双干扰机协同对抗双组网雷达零和团队博弈环境标识
 TEAM_RADAR_GAME_ENV_ID = "TeamRadarGameEnv:team_radar_mdp_v1:v0.1"
 
+# 拓展研究：1v1 一般和（非零和）雷达干扰博弈环境标识（引入红方 LPI/ECCM 独立代价）
+GENERAL_SUM_RADAR_GAME_ENV_ID = "GeneralSumRadarGameEnv:thesis_mdp:v0.1"
+
+

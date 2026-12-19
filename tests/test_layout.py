@@ -55,9 +55,11 @@ RUNNABLE_SCRIPTS = (
     "src/algorithms/game/team_selfplay.py",
     "src/algorithms/game/team_psro.py",
     "src/algorithms/game/team_psro_final_audit.py",
+    "src/algorithms/game/general_sum_psro.py",
     "src/algorithms/plotting/result_plots.py",
     "src/algorithms/plotting/dual_game_plots.py",
     "src/algorithms/plotting/team_game_plots.py",
+    "src/algorithms/plotting/general_sum_plots.py",
     "src/algorithms/plotting/training_plots.py",
     "src/algorithms/plotting/loss_plots.py",
 )

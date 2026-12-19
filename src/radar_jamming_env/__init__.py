@@ -7,6 +7,7 @@ from radar_jamming_env.envs import (
     DualJammerRadarEnv,
     DualRadarGameEnv,
     EnvState,
+    GeneralSumRadarGameEnv,
     RadarJammingEnv,
     SingleRadarGameEnv,
     TeamEnvState,
@@ -51,6 +52,12 @@ if "TeamRadarGame-v0" not in registry:
         entry_point="radar_jamming_env.envs:TeamRadarGameEnv",
     )
 
+if "GeneralSumRadarGame-v0" not in registry:
+    register(
+        id="GeneralSumRadarGame-v0",
+        entry_point="radar_jamming_env.envs:GeneralSumRadarGameEnv",
+    )
+
 __all__ = [
     "ActionSpec",
     "DualEnvState",
@@ -58,6 +65,7 @@ __all__ = [
     "DualRadarGameEnv",
     "EnvState",
     "FlatObservationWrapper",
+    "GeneralSumRadarGameEnv",
     "HybridActionWrapper",
     "MDPStateWrapper",
     "RadarJammingEnv",
