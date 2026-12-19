@@ -397,9 +397,12 @@ def _plot_team_tactics(
     ax3.set_xlabel("Jammer 2 Pattern")
     ax3.set_ylabel("Jammer 1 Pattern")
     ax3.set_title("Joint Jamming Pattern Pair (%)")
+    vmax = float(np.max(mat)) if mat.size else 1.0
     for i in range(mat.shape[0]):
         for j in range(mat.shape[1]):
-            ax3.text(j, i, f"{mat[i, j]:.1f}", ha="center", va="center", fontsize=8)
+            val = mat[i, j]
+            text_color = "white" if vmax > 0 and val > 0.55 * vmax else "black"
+            ax3.text(j, i, f"{val:.1f}", ha="center", va="center", fontsize=8, color=text_color)
     fig.colorbar(im, ax=ax3, fraction=0.046, pad=0.04)
 
     return save_figure(
@@ -422,10 +425,10 @@ def _plot_cross_architecture_comparison(
     single_path = input_root / "single_radar_game" / "final_closure_audit" / "final_closure_audit.json"
     if single_path.is_file():
         d = read_plot_json(single_path)
-        nm = dict(d.get("nash_mixture_audit", d))  # type: ignore[arg-type]
+        nm = dict(d.get("nash_mixture_audit", d.get("audit_meta_vs_meta", d)))  # type: ignore[arg-type]
         entries.append(
             (
-                "1v1\nPPO-PSRO",
+                "1v1\nPPO",
                 float(nm.get("jammer_mean_return", d.get("restricted_game_value", 0.0))),
                 100.0 * float(nm.get("success_rate", 0.0)),
                 float(nm.get("mean_episode_length", 0.0)),
@@ -440,7 +443,7 @@ def _plot_cross_architecture_comparison(
         nm = dict(d["nash_mixture_audit"])  # type: ignore[arg-type]
         entries.append(
             (
-                "2v1\nMAPPO-PSRO",
+                "2v1\nMAPPO",
                 float(nm["jammer_mean_return"]),
                 100.0 * float(nm["success_rate"]),
                 float(nm["mean_episode_length"]),
@@ -454,7 +457,7 @@ def _plot_cross_architecture_comparison(
         nm = dict(d["nash_mixture_audit"])  # type: ignore[arg-type]
         entries.append(
             (
-                "2v2\nTeam MAPPO-PSRO",
+                "2v2\nTeam",
                 float(nm["jammer_mean_return"]),
                 100.0 * float(nm["success_rate"]),
                 float(nm["mean_episode_length"]),
@@ -467,7 +470,7 @@ def _plot_cross_architecture_comparison(
         nm = dict(d["nash_mixture_summary"])  # type: ignore[arg-type]
         entries.append(
             (
-                "2v2\nTeam MAPPO-PSRO",
+                "2v2\nTeam",
                 float(nm["jammer_mean_return"]),
                 100.0 * float(nm["success_rate"]),
                 float(nm["mean_episode_length"]),
@@ -485,20 +488,29 @@ def _plot_cross_architecture_comparison(
         ("Audit ε_total", [e[5] for e in entries], "#d62728", "{:.4f}"),
     )
 
-    fig, axes = plt.subplots(1, len(metric_specs), figsize=(15.5, 3.8))
+    fig, axes = plt.subplots(1, len(metric_specs), figsize=(16.0, 4.0))
     for ax, (title, vals, color, fmt) in zip(axes, metric_specs):
-        bars = ax.bar(labels, vals, color=color, width=0.55)
+        bars = ax.bar(labels, vals, color=color, width=0.58)
         for bar, val in zip(bars, vals):
+            va = "bottom" if val >= 0 else "top"
+            offset = 0.02 * (abs(max(vals) - min(vals)) or 1.0)
+            y_pos = val + offset if val >= 0 else val - offset
             ax.text(
                 bar.get_x() + bar.get_width() / 2,
-                val,
+                y_pos,
                 fmt.format(val),
                 ha="center",
-                va="bottom",
+                va=va,
                 fontsize=8.5,
             )
+        ax.axhline(0.0, color="#666666", linewidth=0.7)
+        ax.tick_params(axis="x", labelsize=8.5)
         ax.set_title(title)
         ax.grid(axis="y", alpha=0.25)
+        if min(vals) < 0:
+            ax.set_ylim(min(vals) * 1.2, max(max(vals), 0.1) * 1.25)
+        else:
+            ax.set_ylim(0.0, max(max(vals), 0.01) * 1.18)
 
     fig.suptitle("Cross-Architecture Zero-Sum Game Comparison (1v1 vs 2v1 vs 2v2)", fontsize=12)
     return save_figure(
