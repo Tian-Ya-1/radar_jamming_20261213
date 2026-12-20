@@ -17,6 +17,13 @@ from radar_jamming_env.envs.general_sum_radar_game_env import (
     DEFAULT_RADAR_ECCM_LPI_COSTS,
     GeneralSumRadarGameEnv,
 )
+from radar_jamming_env.envs.imperfect_info_radar_game_env import (
+    ALERT_THRESHOLD,
+    ImperfectInfoRadarGameEnv,
+    JAMMER_PRIVATE_OBS_DIM,
+    POSG_GLOBAL_STATE_DIM,
+    RADAR_PRIVATE_OBS_DIM,
+)
 from radar_jamming_env.envs.single_radar_game_env import SingleRadarGameEnv
 from radar_jamming_env.envs.team_radar_game_env import (
     TeamEnvState,
@@ -30,6 +37,7 @@ RadarJammingEnv = RewardAlignedRadarJammingEnv
 DualJammerRadarEnv = RewardAlignedDualJammerRadarEnv
 
 __all__ = [
+    "ALERT_THRESHOLD",
     "BaseDualJammerRadarEnv",
     "BaseRadarJammingEnv",
     "DEFAULT_RADAR_ECCM_LPI_COSTS",
@@ -38,6 +46,10 @@ __all__ = [
     "DualRadarGameEnv",
     "EnvState",
     "GeneralSumRadarGameEnv",
+    "ImperfectInfoRadarGameEnv",
+    "JAMMER_PRIVATE_OBS_DIM",
+    "POSG_GLOBAL_STATE_DIM",
+    "RADAR_PRIVATE_OBS_DIM",
     "RadarJammingEnv",
     "RewardAlignedDualJammerRadarEnv",
     "RewardAlignedRadarJammingEnv",

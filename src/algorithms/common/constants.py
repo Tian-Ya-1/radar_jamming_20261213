@@ -20,4 +20,7 @@ TEAM_RADAR_GAME_ENV_ID = "TeamRadarGameEnv:team_radar_mdp_v1:v0.1"
 # 拓展研究：1v1 一般和（非零和）雷达干扰博弈环境标识（引入红方 LPI/ECCM 独立代价）
 GENERAL_SUM_RADAR_GAME_ENV_ID = "GeneralSumRadarGameEnv:thesis_mdp:v0.1"
 
+# 拓展研究：1v1 不完全信息一般和雷达对抗 POSG 环境标识（thesis_mdp 原生双边底牌隔离）
+IMPERFECT_INFO_RADAR_GAME_ENV_ID = "ImperfectInfoRadarGameEnv:thesis_mdp:v0.1"
+
 
