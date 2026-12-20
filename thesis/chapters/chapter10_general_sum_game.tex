@@ -1,0 +1,91 @@
+\chapter{面向非零和对抗的一般和博弈与元求解器方法研究}
+\label{chap:general_sum_game}
+
+\section{引言}
+
+第7章至第9章均在严格零和假设（$r_R=-r_J$）下开展研究。然而真实电子对抗中红蓝成本结构并不对称：蓝方自身耗电不应转化为红方得分，而红方开启主动抗干扰（ECCM）相比常规隐蔽模式（\texttt{NORMAL}）具有独立的低截获概率（LPI）暴露代价。第7章零和条件下由于抗干扰免费，红方\texttt{NORMAL}占比仅为8.17\%。打破零和条件后，博弈演变为双支付矩阵一般和博弈（$M_J+M_R\neq 0$），传统零和LP失效且一般和纳什均衡面临PPAD-Complete计算难题与均衡不唯一性。本章零侵入扩展构建1v1一般和环境\texttt{GeneralSumRadarGameEnv}，系统实现并对比DeepMind $\alpha$-Rank、精确线性规划粗相关均衡（CCE-LP）与无悔学习（Regret Matching）三大主流多项式时间元求解器，并在隔离种子分区\texttt{4\_000\_000}--\texttt{4\_121\_000}下完成8轮一般和PPO-PSRO及1000回合独立外部遗憾闭环审计。
+
+\section{1v1一般和建模与三大元求解器}
+
+\texttt{GeneralSumRadarGameEnv}保留第7章物理状态转移与蓝方回报$r_J$，重构红方独立回报$r_R$：解耦蓝方耗电并引入红方自身单步LPI代价（\texttt{NORMAL}: $0.000$、\texttt{ANTI\_SUPPRESSION/DECEPTION}: $0.015$、\texttt{ANTI\_COMPOSITE}: $0.025$），使得系统社会总福利满足：
+\begin{equation}
+    w_t = r_J + r_R = r_{\mathrm{res}}(\le 0) - c_{\mathrm{LPI}}(a_R)(\le 0) \le 0.
+\end{equation}
+针对一般和双矩阵$(M_J, M_R)$，本章在\texttt{general\_sum\_game.py}中实现三类元求解器：
+\begin{enumerate}
+    \item \textbf{DeepMind $\alpha$-Rank}：在联合策略剖面$(i,j)$上构造单边突变费米演化马尔可夫链$C$（$\alpha=50.0, m=50$），求解唯一平稳分布$\pi^\top C=\pi^\top$；
+    \item \textbf{精确CCE-LP}：以双边外部遗憾均非正为线性不等式约束，最大化社会总福利$\max_\sigma \sum_{i,j}\sigma_{ij}(M_J[i,j]+M_R[i,j])$，由SciPy HiGHS精确求解；
+    \item \textbf{Regret Matching}：双方在$T=4000$轮无悔迭代中按正遗憾比例更新策略，历史经验联合分布$\bar{\sigma}=\frac{1}{T}\sum_{t=1}^T p_t q_t^\top$渐近收敛至CCE。
+\end{enumerate}
+
+\section{八轮一般和PPO-PSRO与独立外部遗憾审计}
+
+在统一协议下分别运行\texttt{alpha\_rank}（1983.6s）与\texttt{cce\_lp}（1999.3s）两组8轮正式实验（$9\times 10$种群），1000回合独立审计与同矩阵三求解器横向对比汇总于表\ref{tab:gs_audit}、表\ref{tab:gs_solver_comp}及图\ref{fig:gs_heatmaps}--\ref{fig:gs_audit}。
+
+\begin{table}[htbp]
+\centering
+\caption{1v1一般和博弈（\texttt{alpha\_rank} vs \texttt{cce\_lp}）1000回合独立闭环审计对比}
+\label{tab:gs_audit}
+\begin{tabular}{lccc}
+\toprule
+评估指标 & 第7章零和基准 & 一般和 \texttt{alpha\_rank} & 一般和 \texttt{cce\_lp} \\
+\midrule
+蓝方期望回报 $J$ & --- & $+0.5080$ & \textbf{$+0.5220$} \\
+红方期望回报 $R$ & --- & $-0.6719$ & $-0.6713$ \\
+社会总福利 $W=J+R$ & $0.0000$ & $-0.1639$ & \textbf{$-0.1493$} \\
+干扰突防成功率 & --- & 77.0\% & \textbf{80.0\%} \\
+雷达\texttt{NORMAL}隐蔽节能占比 & 8.17\% & 85.4\% & \textbf{86.2\%} \\
+雷达平均LPI暴露代价 & 0 & 0.0619 & \textbf{0.0526} \\
+最终支撑集规模 & 稀疏 & $9\times 10$（全支撑） & \textbf{$3\times 4$}（稀疏） \\
+矩阵内总外部遗憾 & --- & 0.0776 & \textbf{0.0000} \\
+独立外部探针总遗憾 & --- & 0.0394 & \textbf{0.0206} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{同一最终双矩阵（\texttt{alpha\_rank} $9\times 10$种群）上三大元求解器横向对比}
+\label{tab:gs_solver_comp}
+\begin{tabular}{lrrrrl}
+\toprule
+元求解器 & 蓝方收益 $J$ & 红方收益 $R$ & 社会总福利 $W$ & 矩阵内遗憾 & 支撑集 \\
+\midrule
+\texttt{alpha\_rank} & $+0.4904$ & $-0.6513$ & $-0.1609$ & 0.0776 & $9\times 10$ \\
+\texttt{cce\_lp} & $+0.5134$ & $-0.6514$ & \textbf{$-0.1380$} & \textbf{0.0000} & \textbf{$2\times 2$} \\
+\texttt{cce\_rm}（4000步） & $+0.5133$ & $-0.6518$ & $-0.1385$ & 0.0006 & $9\times 10$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/general_sum_bimatrix_heatmaps.png}
+\caption{一般和博弈最终$9\times 10$策略种群双支付矩阵（$M_J, M_R$）与社会总福利热力图}
+\label{fig:gs_heatmaps}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/general_sum_solver_weights_comparison.png}
+\caption{同一双矩阵下$\alpha$-Rank、CCE-LP与Regret Matching边际策略权重分布对比}
+\label{fig:gs_weights}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/general_sum_psro_trajectory.png}
+\caption{八轮一般和PPO-PSRO期望收益、社会总福利与雷达\texttt{NORMAL}隐蔽节能占比演化轨迹}
+\label{fig:gs_traj}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/general_sum_regret_audit.png}
+\caption{一般和博弈最终策略种群1000回合独立外部探针遗憾审计结果}
+\label{fig:gs_audit}
+\end{figure}
+
+\section{本章小结}
+
+本章构建了引入红方LPI暴露代价的一般和雷达对抗环境并系统评估了三大元求解器。实验表明，一般和建模使雷达\texttt{NORMAL}隐蔽节能占比由8.17\%跃升至85.4\%--86.2\%；\texttt{alpha\_rank}与\texttt{cce\_lp}均实现低外部探针遗憾闭环收敛（0.0394与0.0206），其中\texttt{cce\_lp}在社会总福利、支撑集稀疏性与收敛紧度上全面占优。

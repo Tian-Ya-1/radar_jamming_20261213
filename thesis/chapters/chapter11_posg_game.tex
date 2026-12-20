@@ -1,0 +1,82 @@
+\chapter{双边底牌隔离的不完全信息一般和博弈（POSG）方法研究}
+\label{chap:posg_game}
+
+\section{引言}
+
+第10章在完全可观测前提下完成了由零和向一般和的拓展。与第5章仅考虑单智能体传感器高斯噪声的POMDP不同，真实电子对抗中的不完全信息源于\textbf{双边私密状态隔离（Partially Observable Stochastic Game, POSG）}：雷达内部火控模式与精确威胁值属于红方机密，干扰机机载剩余电量与功率档位属于蓝方机密。本章完全基于无传感器噪声的\texttt{thesis\_mdp}物理动力学与一般和收益，构建双边原生底牌隔离环境\texttt{ImperfectInfoRadarGameEnv}，并提出\textbf{极简非对称循环网络PPO（Asymmetric Actor-Critic LSTM-PPO）}，在同一CCE-LP PSRO协议下与无记忆前馈\texttt{MLP-PPO}基线展开8轮正式对照与1000回合跨家族正面互打。
+
+\section{双边底牌隔离建模与极简非对称LSTM-PPO}
+
+\texttt{ImperfectInfoRadarGameEnv}（注册标识\texttt{ImperfectInfoRadarGame-v0}）不引入任何人为假设变量或传感器噪声，仅将\texttt{thesis\_mdp}原生状态切分为三份：
+\begin{itemize}
+    \item \textbf{蓝方私密观测 \texttt{jammer\_obs}（12维）}：2档粗告警（$<0.50$低告警 / $\ge 0.50$高告警）+ 自身剩余电量\texttt{resource} + 时间 + 上步双方动作类别；雷达真实\texttt{mode}与精确\texttt{threat}对蓝方不可见；
+    \item \textbf{红方私密观测 \texttt{radar\_obs}（14维）}：自身真实\texttt{mode} + 精确\texttt{threat} + 时间 + 上步双方动作类别；蓝方剩余电量\texttt{resource}与强度档位对红方不可见；
+    \item \textbf{全局上帝状态 \texttt{global\_state}（15维）}：完整真值，\textbf{严格仅用于训练期非对称Critic估值}，部署执行阶段严禁Actor触碰。
+\end{itemize}
+
+极简非对称LSTM-PPO（\texttt{asymmetric\_lstm\_ppo.py}）采用局部观测单层LSTM作为Actor以积累跨步历史上下文，采用全局状态两层MLP作为Critic以降低不完全信息下的方差；更新阶段按定长\texttt{sequence\_length=32}切片执行截断BPTT，并在\texttt{episode\_starts=1}处精确清零隐状态$(h_t, c_t)$以杜绝跨回合记忆泄漏。
+
+\section{POSG CCE-LP PSRO对照实验与跨家族互打结果}
+
+在隔离种子分区\texttt{5\_000\_000}--\texttt{5\_121\_000}下，采用统一元求解器\texttt{CCE-LP}（8轮扩充、每轮30k步、每格200回合、1000回合独立审计），分别完成\texttt{asymmetric\_lstm}（3006.8s）与无记忆\texttt{mlp}（569.5s）两组正式实验及1000回合跨家族正面互打，结果见表\ref{tab:posg_audit}、表\ref{tab:posg_h2h}及图\ref{fig:posg_heatmaps}--\ref{fig:posg_comp}。
+
+\begin{table}[htbp]
+\centering
+\caption{POSG环境下\texttt{Asymmetric-LSTM}与无记忆\texttt{MLP} 1000回合独立审计对比}
+\label{tab:posg_audit}
+\begin{tabular}{lcc}
+\toprule
+评估指标 & \texttt{Asymmetric-LSTM} & \texttt{MLP}（无记忆基线） \\
+\midrule
+8轮总训练耗时 & 3006.8 s（50.1 min） & 569.5 s（9.5 min） \\
+蓝方自对弈回报 $J$ & $+0.4571$ & $+0.5650$ \\
+红方自对弈回报 $R$ & \textbf{$-0.5904$} & $-0.6775$ \\
+社会总福利 $W=J+R$ & $-0.1332$ & $-0.1125$ \\
+蓝方突防成功率 & \textbf{76.3\%} & 81.3\% \\
+雷达\texttt{NORMAL}隐蔽节能占比 & 92.1\% & 93.4\% \\
+最终支撑集规模（$9\times 10$池） & $4\times 6$ & $3\times 4$ \\
+独立外部探针总遗憾 & 0.1826（$J=0.0468, R=0.1358$） & \textbf{0.0259}（$J=0.0193, R=0.0066$） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{1000回合跨家族正面互打（\texttt{Asymmetric-LSTM} vs \texttt{MLP}）核心结果}
+\label{tab:posg_h2h}
+\begin{tabular}{lrrrr}
+\toprule
+对阵组合（蓝方 vs 红方） & 蓝方收益 $J$ & 红方收益 $R$ & 社会福利 $W$ & 蓝方成功率 \\
+\midrule
+\texttt{LSTM}蓝方 vs \texttt{LSTM}红方 & $+0.4532$ & \textbf{$-0.5832$} & $-0.1300$ & 76.5\% \\
+\texttt{LSTM}蓝方 vs \texttt{MLP}红方 & $+0.5599$ & $-0.6692$ & $-0.1092$ & 81.6\% \\
+\texttt{MLP}蓝方 vs \texttt{LSTM}红方 & $+0.4967$ & \textbf{$-0.6326$} & $-0.1359$ & 77.1\% \\
+\texttt{MLP}蓝方 vs \texttt{MLP}红方 & $+0.5825$ & $-0.6926$ & $-0.1101$ & 81.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/posg_bimatrix_heatmaps.png}
+\caption{POSG环境下\texttt{Asymmetric-LSTM}最终$9\times 10$双支付矩阵（$M_J, M_R$）与社会总福利热力图}
+\label{fig:posg_heatmaps}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/posg_psro_trajectory.png}
+\caption{POSG环境下\texttt{Asymmetric-LSTM}与无记忆\texttt{MLP}的CCE-LP PSRO收益与社会福利演化对比}
+\label{fig:posg_traj}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/posg_mlp_vs_lstm_comparison.png}
+\caption{POSG环境下\texttt{Asymmetric-LSTM}与无记忆\texttt{MLP}独立审计、外部探针遗憾与1000回合跨家族互打对比}
+\label{fig:posg_comp}
+\end{figure}
+
+\section{本章小结}
+
+本章构建了零传感器噪声的双边原生底牌隔离POSG环境，并通过1000回合独立审计与跨家族互打定量揭示了\textbf{不完全信息博弈中时序记忆的非对称价值}：在依赖历史累计推断蓝方隐藏电量的红方侧，\texttt{Asymmetric-LSTM}稳定领先无记忆\texttt{MLP} $+0.060$--$+0.086$回报并涌现反杀策略；而在自带真实电量观测的蓝方侧，有限步数下轻量化\texttt{MLP}收敛更充分。

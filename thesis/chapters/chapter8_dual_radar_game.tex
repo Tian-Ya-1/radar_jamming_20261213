@@ -1,0 +1,143 @@
+\chapter{双干扰机协同对抗自适应雷达的零和博弈方法}
+\label{chap:dual_radar_game}
+
+\section{引言}
+
+第6章在固定雷达转移规律下验证了双干扰机集中训练、分散执行（CTDE）协同决策相较于独立平台的资源与效能优势；第7章在单干扰机对抗条件下揭示了自适应雷达抗干扰（ECCM）引发的非传递策略循环问题，并验证了PPO-PSRO在1v1零和马尔可夫博弈中的经验闭环性。本章将第6章的2v1协同环境与第7章的自适应雷达ECCM机制融合，构建完全可观测双干扰机协同对抗单自适应雷达的严格零和马尔可夫博弈环境（\texttt{DualRadarGameEnv}，注册标识\texttt{DualRadarGame-v0}），系统对比双机交替自博弈与十二轮MAPPO-PSRO演进性能，并通过100k步外部探针最终独立闭环审计、协同样式分布统计及与第7章1v1基线的等总初始资源跨场景对照，定量评估多平台协同博弈在抗反制与任务效能方面的实际增益。
+
+\section{2v1零和马尔可夫博弈建模}
+
+\subsection{联合状态、分散观测与总资源约束}
+
+\texttt{DualRadarGameEnv}沿用第6章\texttt{dual\_jammer\_mdp\_v1}的状态转移框架并设定为完全可观测（\texttt{fully\_observable=True}）。博弈双方分别为两部干扰机组成的协同蓝方联盟$\mathcal{J}=\{1,2\}$和自适应单雷达红方$R$。执行阶段每部干扰机依据局部观测从10个离散动作中选择（联合动作空间$10\times 10=100$），集中式价值网络拼接全局状态与动作掩码；红方每步从4种ECCM动作中选择响应。为与第7章1v1保持严格等总初始资源预算对比，每部干扰机初始资源从$[0.39,0.50]$独立均匀采样，双机总初始资源预算保持在$[0.78,1.0]$区间。
+
+\subsection{抗干扰交互与双机效能融合}
+
+系统首先在单平台层面计算雷达ECCM动作$a_t^R$对第$i\in\{1,2\}$部干扰机基础效能$e_t^{(i),\mathrm{base}}$的乘性调制，再经概率并集融合合成为联合效能：
+\begin{equation}
+    e_{t}^{(i),\mathrm{game}} = \operatorname{clip}\!\left(e_t^{(i),\mathrm{base}} K(a_t^R, j_t^{(i)}),\, 0,\, 1\right), \quad
+    e_{\mathrm{joint}}^{\mathrm{game}} = 1 - \left(1 - e_t^{(1),\mathrm{game}}\right)\left(1 - e_t^{(2),\mathrm{game}}\right).
+\end{equation}
+当双机采用异质样式组合时，单台雷达每步仅能启用一种主导ECCM，无法同时压制两条干扰通道。严格零和即时奖励满足$r_t^R = -r_t^J$。本章启用与1v1完全隔离的2v1随机种子分区：在线训练\texttt{2\_000\_000}--\texttt{2\_099\_999}（每阶段75000步）、验证选型\texttt{2\_100\_000}--\texttt{2\_100\_199}（200回合）、经验收益矩阵\texttt{2\_100\_200}--\texttt{2\_100\_999}（800回合/格）、开发交叉评估\texttt{2\_111\_200}--\texttt{2\_112\_199}（1000回合）及最终独立闭环审计\texttt{2\_120\_000}--\texttt{2\_120\_999}（100k步探针+1000回合终审）。
+
+\section{2v1交替自博弈与策略循环}
+
+从随机基线雷达\texttt{R0}出发，依次交替使用CTDE参数共享MAPPO训练蓝方联盟（\texttt{J1, J2, J3}）与单智能体PPO训练红方雷达（\texttt{R1, R2, R3}），各阶段选型结果见表\ref{tab:dual_selfplay_selection}与图\ref{fig:dual_selfplay_selection}。
+
+\begin{table}[htbp]
+\centering
+\caption{2v1交替自博弈各阶段的模型选择结果}
+\label{tab:dual_selfplay_selection}
+\begin{tabular}{lllr}
+\toprule
+训练阶段 & 学习方（算法） & 固定对手 & 验证集自身视角平均回报（入选步） \\
+\midrule
+第1阶段 & \texttt{J1}（MAPPO） & \texttt{R0} & 0.689969（75000） \\
+第2阶段 & \texttt{R1}（PPO） & \texttt{J1} & 0.281794（75000） \\
+第3阶段 & \texttt{J2}（MAPPO） & \texttt{R1} & 0.487697（15000） \\
+第4阶段 & \texttt{R2}（PPO） & \texttt{J2} & 0.000491（10000） \\
+第5阶段 & \texttt{J3}（MAPPO） & \texttt{R2} & 0.542690（60000） \\
+第6阶段 & \texttt{R3}（PPO） & \texttt{J3} & 0.341510（65000） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/dual_selfplay_checkpoint_selection.png}
+\caption{2v1交替自博弈各阶段入选模型检查点及验证回报}
+\label{fig:dual_selfplay_selection}
+\end{figure}
+
+1000回合全量交叉对局（图\ref{fig:dual_selfplay_crossplay}）显示三代纯策略最坏情形回报均跌入负值（\texttt{J1}对\texttt{R1}为$-0.208475$、\texttt{J2}对\texttt{R2}为$-0.001093$、\texttt{J3}对\texttt{R3}为$-0.299464$），印证了非传递策略循环与历史遗忘。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/dual_selfplay_crossplay_heatmap.png}
+\caption{2v1交替自博弈历史策略交叉对局的干扰机团队平均回报}
+\label{fig:dual_selfplay_crossplay}
+\end{figure}
+
+\section{十二轮MAPPO-PSRO策略种群扩充}
+
+以自博弈得到的$3\times 4$策略池为起点，连续执行12轮单次从零开始的MAPPO-PSRO扩充，每轮基于800回合/格经验支付矩阵求解受限纳什均衡$(\sigma_J^*, \sigma_R^*)$并同步训练75000步双侧最佳响应（图\ref{fig:dual_psro_br}）。至第12轮结束，种群扩充至$15\times 16$，受限博弈价值收敛至$0.255548$，形成规模为$8\times 8$的受限纳什混合支撑集（图\ref{fig:dual_psro_value}与图\ref{fig:dual_psro_heatmap}）。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/dual_psro_br_checkpoint_selection.png}
+\caption{十二轮MAPPO-PSRO双侧近似最佳响应的模型选择结果}
+\label{fig:dual_psro_br}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/dual_psro_restricted_game_value.png}
+\caption{十二轮MAPPO-PSRO受限博弈价值与支撑集规模演化趋势}
+\label{fig:dual_psro_value}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/dual_psro_final_crossplay_heatmap.png}
+\caption{十二轮MAPPO-PSRO最终$15\times 16$策略种群交叉收益矩阵}
+\label{fig:dual_psro_heatmap}
+\end{figure}
+
+\section{独立闭环审计、协同分工涌现与1v1对比}
+
+冻结第12轮$15\times 16$策略种群后，在全新种子上以100000步预算训练外部双侧探针并在1000独立终审回合上完成一次性闭环审计，结果见表\ref{tab:dual_psro_audit}与图\ref{fig:dual_psro_closure}：测得$\epsilon_J^{\mathrm{final}}=0.014664$、$\epsilon_R^{\mathrm{final}}=0.000000$、$\epsilon_{\mathrm{total}}^{\mathrm{final}}=0.014664$，远低于预设闭环阈值（单侧$\le 0.15$、总和$\le 0.20$）。
+
+\begin{table}[htbp]
+\centering
+\caption{十二轮MAPPO-PSRO的近似外部可利用度估计结果}
+\label{tab:dual_psro_audit}
+\begin{tabular}{lrrrrl}
+\toprule
+评估阶段 & 探针步数 & 测试回合 & $\epsilon_J$ & $\epsilon_R$ & $\epsilon_{\mathrm{total}}$（判定） \\
+\midrule
+第12轮开发探针 & 75000 & 200 & 0.000000 & 0.053570 & 0.053570（满足阈值） \\
+最终独立闭环审计 & 100000 & 1000 & 0.014664 & 0.000000 & 0.014664（通过） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/dual_psro_closure_progression.png}
+\caption{十二轮MAPPO-PSRO可利用度演化与最终独立闭环审计结果}
+\label{fig:dual_psro_closure}
+\end{figure}
+
+均衡动作统计（图\ref{fig:dual_coop_pattern}）显示，双机联盟涌现出74.13\%的按需双休眠、12.39\%的单机轮替掩护以及9.02\%的异质样式互补（超过同质协同4.46\%的两倍），从而有效牵制单雷达ECCM。在等总初始资源下，2v1与第7章1v1基线的跨场景对比汇总于表\ref{tab:dual_vs_single}与图\ref{fig:dual_vs_single}：2v1在均衡回报（+28.50\%）、成功率（+11.7个百分点）、任务步长（$-29.83\%$）、总资源消耗（$-11.36\%$）与终审可利用度（$-58.56\%$）五个维度全面占优。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/dual_cooperation_pattern_analysis.png}
+\caption{2v1纳什均衡下的双机联合干扰样式热力图与协同分工统计}
+\label{fig:dual_coop_pattern}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{等总初始资源下2v1 MAPPO-PSRO与1v1 PPO-PSRO最终审计对比}
+\label{tab:dual_vs_single}
+\begin{tabular}{lrrrrr}
+\toprule
+对抗场景 & 均衡回报 & 任务成功率 & 平均步长 & 总资源消耗 & $\epsilon_{\mathrm{total}}$ \\
+\midrule
+第7章 1v1（PPO-PSRO） & 0.225932 & 0.642 & 39.087 & 0.543513 & 0.035386 \\
+第8章 2v1（MAPPO-PSRO） & \textbf{0.290321} & \textbf{0.759} & \textbf{27.426} & \textbf{0.481749} & \textbf{0.014664} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/dual_vs_single_game_comparison.png}
+\caption{等总初始资源下1v1 PPO-PSRO与2v1 MAPPO-PSRO性能对比}
+\label{fig:dual_vs_single}
+\end{figure}
+
+\section{本章小结}
+
+本章构建了2v1完全可观测零和马尔可夫博弈环境\texttt{DualRadarGameEnv}并完成十二轮MAPPO-PSRO与100k步独立闭环审计。结果表明，十二轮扩充收敛至$8\times 8$混合纳什均衡（$v^*=0.255548$，$\epsilon_{\mathrm{total}}^{\mathrm{final}}=0.014664$），双机通过高占比按需休眠、单机轮替及异质样式分工，在同等总初始资源预算下全面超越1v1单机基线。

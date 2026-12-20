@@ -1,0 +1,136 @@
+\chapter{双干扰机对抗双组网自适应雷达的团队零和博弈方法}
+\label{chap:team_radar_game}
+
+\section{引言}
+
+第8章验证了2v1多平台协同对抗单部自适应雷达的全面优势。现代防空体系通常由多部雷达经数据链协同组网构成，不仅各自独立实施ECCM，还可通过组网目标指示（Networked Cueing）在多传感器间传递高阶跟踪态势。本章进一步构建完全可观测的2v2组网雷达团队零和马尔可夫博弈环境（\texttt{TeamRadarGameEnv}，注册标识\texttt{TeamRadarGame-v0}），蓝红双侧均采用对称CTDE \texttt{DualMAPPOAgent}开展交替自博弈与十二轮MAPPO-PSRO扩充，并完成100k步外部探针一次性闭环审计、双边战术涌现统计与三代架构跨场景对比。
+
+\section{2v2组网雷达零和马尔可夫博弈建模}
+
+\subsection{显式目标分配、组网数据链引导与并集威胁判据}
+
+蓝方双干扰机每步各自从19个离散动作中选择（休眠+瞄准雷达1的9种样式强度+瞄准雷达2的9种样式强度，联合动作空间$19\times 19=361$），按目标数等比配给双机总初始资源$[1.56,2.0]$；红方双雷达各自独立选择4种ECCM动作（联合动作空间$4\times 4=16$）。针对每部雷达$r\in\{1,2\}$，所有瞄准该雷达的有效干扰经ECCM调制后做概率并集融合；当同伴雷达$\bar{r}=3-r$未被深度压制时，经数据链向雷达$r$输出定向升级引导：
+\begin{equation}
+    c_t^{\bar{r}\to r} = \left(1 - e_t^{(\bar{r})}\right)\, g_{\mathrm{cue}}\!\left(m_t^{(\bar{r})}\right), \qquad
+    \tau_t^{\mathrm{net}} = 1 - \left(1 - \tau_t^{(1)}\right)\left(1 - \tau_t^{(2)}\right),
+\end{equation}
+其中模式引导增益对\texttt{SEARCH}、\texttt{ACQUIRE}、\texttt{TRACK}、\texttt{HIGH\_THREAT}依次取$0.00, 0.04, 0.10, 0.16$；仅当组网并集威胁$\tau_t^{\mathrm{net}}<0.10$时判定突防成功终止。奖励按双雷达折半归一化以保持量纲可比，且满足严格零和$r_t^R=-r_t^J$，启用完全隔离的\texttt{3\_xxx\_xxx}种子分区。
+
+\section{2v2交替自博弈与十二轮双侧CTDE MAPPO-PSRO}
+
+Phase-2双侧交替自博弈（\texttt{team\_selfplay}）的6阶段选型结果见表\ref{tab:team_selfplay_selection}与图\ref{fig:team_selfplay_selection}；1000回合全量交叉对局（图\ref{fig:team_selfplay_crossplay}）表明三代纯策略最坏情形回报分别跌至$-0.922615$、$-1.055154$与$-0.920770$，策略循环更为剧烈。
+
+\begin{table}[htbp]
+\centering
+\caption{2v2交替自博弈各阶段的模型选择结果}
+\label{tab:team_selfplay_selection}
+\begin{tabular}{lllrr}
+\toprule
+训练阶段 & 学习方（CTDE MAPPO） & 固定对手 & 入选步数 & 验证自身回报 \\
+\midrule
+第1阶段 & \texttt{J1}（蓝方团队） & \texttt{R0:BOTH\_NORMAL} & 75000 & $-0.386601$ \\
+第2阶段 & \texttt{R1}（红方团队） & \texttt{J1} & 65536 & $+0.957721$ \\
+第3阶段 & \texttt{J2}（蓝方团队） & \texttt{R1} & 50176 & $-0.438198$ \\
+第4阶段 & \texttt{R2}（红方团队） & \texttt{J2} & 75000 & $+1.098862$ \\
+第5阶段 & \texttt{J3}（蓝方团队） & \texttt{R2} & 75000 & $-0.271510$ \\
+第6阶段 & \texttt{R3}（红方团队） & \texttt{J3} & 70656 & $+0.958819$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/team_selfplay_checkpoint_selection.png}
+\caption{2v2交替自博弈各阶段入选模型检查点及验证回报}
+\label{fig:team_selfplay_selection}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/team_selfplay_crossplay_heatmap.png}
+\caption{2v2交替自博弈历史策略交叉对局的干扰机团队平均回报}
+\label{fig:team_selfplay_crossplay}
+\end{figure}
+
+在此基础上开展十二轮双侧CTDE MAPPO-PSRO扩充（全流程耗时40523.6s，图\ref{fig:team_psro_br}与图\ref{fig:team_psro_value}），最终形成$15\times 16$种群与$6\times 6$受限纳什均衡（受限博弈价值$v^*=-0.603798$，图\ref{fig:team_psro_heatmap}）。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/team_psro_br_checkpoint_selection.png}
+\caption{十二轮2v2 MAPPO-PSRO双侧近似最佳响应的模型选择结果}
+\label{fig:team_psro_br}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/team_psro_restricted_game_value.png}
+\caption{十二轮2v2 MAPPO-PSRO受限博弈价值与支撑集规模演化趋势}
+\label{fig:team_psro_value}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/team_psro_final_crossplay_heatmap.png}
+\caption{十二轮2v2 MAPPO-PSRO最终$15\times 16$策略种群交叉收益矩阵}
+\label{fig:team_psro_heatmap}
+\end{figure}
+
+\section{独立闭环审计、双边战术涌现与防御不对称分析}
+
+100k步外部探针与1000回合独立终审结果汇总于表\ref{tab:team_psro_audit}与图\ref{fig:team_psro_closure}：测得$\epsilon_J^{\mathrm{final}}=0.000000$、$\epsilon_R^{\mathrm{final}}=0.113711$、$\epsilon_{\mathrm{total}}^{\mathrm{final}}=0.113711$，一次通过闭环审计。
+
+\begin{table}[htbp]
+\centering
+\caption{十二轮2v2 MAPPO-PSRO的近似外部可利用度估计结果}
+\label{tab:team_psro_audit}
+\begin{tabular}{lrrrrl}
+\toprule
+评估阶段 & 探针步数 & 测试回合 & $\epsilon_J$ & $\epsilon_R$ & $\epsilon_{\mathrm{total}}$（判定） \\
+\midrule
+第12轮开发探针 & 75000 & 200 & 0.000000 & 0.028498 & 0.028498（满足阈值） \\
+最终独立闭环审计 & 100000 & 1000 & 0.000000 & 0.113711 & 0.113711（通过） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/team_psro_closure_progression.png}
+\caption{十二轮2v2 MAPPO-PSRO可利用度演化与最终独立闭环审计结果}
+\label{fig:team_psro_closure}
+\end{figure}
+
+均衡战术统计（图\ref{fig:team_tactics}）揭示：蓝方自发放弃集火（合计仅1.33\%）而转向分兵双压制（14.00\%）与单机轮替（11.36\%）；红方双雷达涌现高达58.53\%的异构ECCM协同分工与0.0785的持续数据链引导。三代架构跨场景对比见表\ref{tab:team_vs_all}与图\ref{fig:team_vs_all}，定量印证了强组网防空体制下的显著结构性防御不对称优势。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/team_cooperation_tactics_analysis.png}
+\caption{2v2纳什均衡下蓝方战术分工、红方组网ECCM协同与联合干扰样式统计}
+\label{fig:team_tactics}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{1v1、2v1与2v2三代零和博弈架构1000回合最终独立闭环审计对比}
+\label{tab:team_vs_all}
+\begin{tabular}{lcrrrrr}
+\toprule
+对抗架构与算法 & 蓝方总资源 & 均衡回报 & 成功率 & 平均步长 & 总资源消耗 & $\epsilon_{\mathrm{total}}$ \\
+\midrule
+第7章 1v1（PPO-PSRO） & $[0.78,1.0]$ & 0.225932 & 0.642 & 39.087 & 0.543513 & 0.035386 \\
+第8章 2v1（MAPPO-PSRO） & $[0.78,1.0]$ & 0.290321 & 0.759 & 27.426 & 0.481749 & 0.014664 \\
+第9章 2v2（Team MAPPO-PSRO） & $[1.56,2.0]$ & $-0.665276$ & 0.004 & 95.662 & 1.754111 & 0.113711 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/team_vs_dual_single_comparison.png}
+\caption{1v1、2v1与2v2三代零和博弈架构最终独立审计性能对比}
+\label{fig:team_vs_all}
+\end{figure}
+
+\section{本章小结}
+
+本章构建了含显式目标分配、组网引导与并集联合威胁的2v2团队零和博弈环境\texttt{TeamRadarGameEnv}，十二轮双侧CTDE MAPPO-PSRO收敛至$6\times 6$受限纳什均衡（$v^*=-0.603798$，$\epsilon_{\mathrm{total}}^{\mathrm{final}}=0.113711$一次通过闭环审计），并定量揭示了红方异构ECCM组网防空的结构性防御不对称性。
