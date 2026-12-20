@@ -1,0 +1,121 @@
+{
+  "primary_solver": "alpha_rank",
+  "jammer_ids": [
+    "J1",
+    "PJ1"
+  ],
+  "radar_ids": [
+    "R0:NORMAL",
+    "R1",
+    "PR1"
+  ],
+  "solvers": {
+    "alpha_rank": {
+      "solver": "alpha_rank",
+      "row_value": 0.8506999999990633,
+      "column_value": -0.9315499999992649,
+      "social_welfare": -0.0808500000002016,
+      "row_external_regret": 9.745537710159624e-13,
+      "column_external_regret": 1.0913492332065289e-13,
+      "total_external_regret": 1.0836886943366153e-12,
+      "row_support_size": 1,
+      "column_support_size": 1,
+      "jammer_meta": {
+        "J1": 1.0000000267339531e-12,
+        "PJ1": 0.999999999999
+      },
+      "radar_meta": {
+        "R0:NORMAL": 0.999999999996011,
+        "R1": 3.488484735481205e-12,
+        "PR1": 5.006410556570128e-13
+      },
+      "joint_distribution": [
+        [
+          1.0000000267309584e-12,
+          2.4943452989882165e-24,
+          5.002136985857706e-25
+        ],
+        [
+          0.9999999999950109,
+          3.4884847354787103e-12,
+          5.006410556565124e-13
+        ]
+      ],
+      "diagnostics": {
+        "alpha": 50.0,
+        "population_size": 50.0,
+        "stationary_residual": 1.151973711600972e-16
+      }
+    },
+    "cce_lp": {
+      "solver": "cce_lp:max_welfare",
+      "row_value": 0.8507,
+      "column_value": -0.93155,
+      "social_welfare": -0.08084999999999998,
+      "row_external_regret": 0.0,
+      "column_external_regret": 0.0,
+      "total_external_regret": 0.0,
+      "row_support_size": 1,
+      "column_support_size": 1,
+      "jammer_meta": {
+        "J1": 0.0,
+        "PJ1": 1.0
+      },
+      "radar_meta": {
+        "R0:NORMAL": 1.0,
+        "R1": 0.0,
+        "PR1": 0.0
+      },
+      "joint_distribution": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "diagnostics": {
+        "lp_status": 0.0
+      }
+    },
+    "cce_rm": {
+      "solver": "cce_rm",
+      "row_value": 0.8505676990584083,
+      "column_value": -0.9315149107898423,
+      "social_welfare": -0.08094721173143393,
+      "row_external_regret": 0.00013798370833340012,
+      "column_external_regret": 7.043953984231521e-05,
+      "total_external_regret": 0.00020842324817571534,
+      "row_support_size": 2,
+      "column_support_size": 3,
+      "jammer_meta": {
+        "J1": 0.000125,
+        "PJ1": 0.9998750000000001
+      },
+      "radar_meta": {
+        "R0:NORMAL": 0.9995026024754812,
+        "R1": 0.0004140641911855175,
+        "PR1": 8.333333333333333e-05
+      },
+      "joint_distribution": [
+        [
+          4.1666666666666665e-05,
+          4.1666666666666665e-05,
+          4.1666666666666665e-05
+        ],
+        [
+          0.9994609358088145,
+          0.00037239752451885083,
+          4.1666666666666665e-05
+        ]
+      ],
+      "diagnostics": {
+        "iterations": 4000.0
+      }
+    }
+  }
+}

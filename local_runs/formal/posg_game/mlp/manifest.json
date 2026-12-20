@@ -1,0 +1,76 @@
+{
+  "protocol_id": "posg_radar_cce_psro_v0.1",
+  "environment_id": "ImperfectInfoRadarGameEnv:thesis_mdp:v0.1",
+  "scenario": "thesis_mdp",
+  "policy_type": "mlp",
+  "meta_solver": "cce_lp",
+  "iterations": 8,
+  "runtime": {
+    "total_steps": 30000,
+    "rollout_steps": 1024,
+    "evaluation_interval": 5000,
+    "validation_episodes": 200,
+    "update_epochs": 10,
+    "minibatch_size": 256
+  },
+  "meta_episodes": 200,
+  "audit_episodes": 1000,
+  "elapsed_seconds": 569.53,
+  "final_population": {
+    "jammer": [
+      "J1",
+      "PJ1",
+      "PJ2",
+      "PJ3",
+      "PJ4",
+      "PJ5",
+      "PJ6",
+      "PJ7",
+      "PJ8"
+    ],
+    "radar": [
+      "R0:NORMAL",
+      "R1",
+      "PR1",
+      "PR2",
+      "PR3",
+      "PR4",
+      "PR5",
+      "PR6",
+      "PR7",
+      "PR8"
+    ]
+  },
+  "final_meta_strategy": {
+    "jammer_weights": {
+      "J1": 0.0,
+      "PJ1": 0.24896451307955375,
+      "PJ2": 0.0,
+      "PJ3": 0.39575776613828045,
+      "PJ4": 0.0,
+      "PJ5": 0.0,
+      "PJ6": 0.0,
+      "PJ7": 0.0,
+      "PJ8": 0.3552777207821658
+    },
+    "radar_weights": {
+      "R0:NORMAL": 0.0,
+      "R1": 0.0,
+      "PR1": 0.0,
+      "PR2": 0.0,
+      "PR3": 0.7446043891139449,
+      "PR4": 0.057716291416923304,
+      "PR5": 0.0,
+      "PR6": 0.03539428343882185,
+      "PR7": 0.0,
+      "PR8": 0.16228503603030994
+    },
+    "jammer_value": 0.5973169634162532,
+    "radar_value": -0.7042435141618619,
+    "social_welfare": -0.10692655074560875,
+    "jammer_support": 3,
+    "radar_support": 4,
+    "in_matrix_regret_total": 0.0
+  },
+  "external_regret_total": 0.0259120983333333
+}

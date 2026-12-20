@@ -1,0 +1,43 @@
+{
+  "policy_type": "asymmetric_lstm",
+  "audit_episodes": 1000,
+  "meta_vs_meta": {
+    "jammer_return": 0.45713502666666667,
+    "radar_return": -0.5903569266666668,
+    "social_welfare": -0.13322190000000012,
+    "jammer_success_rate": 0.763,
+    "mean_episode_length": 27.611,
+    "mean_resource_used": 0.434145,
+    "mean_radar_lpi_cost": 0.03771000000000001,
+    "jammer_no_jam_ratio": 0.6679222049183297,
+    "radar_normal_ratio": 0.9211908297417696,
+    "episodes": 1000
+  },
+  "jammer_probe_vs_meta_radar": {
+    "jammer_return": 0.5038976574999999,
+    "radar_return": -0.6244974975,
+    "social_welfare": -0.12059984000000008,
+    "jammer_success_rate": 0.799,
+    "mean_episode_length": 24.189,
+    "mean_resource_used": 0.430272,
+    "mean_radar_lpi_cost": 0.025940000000000005,
+    "jammer_no_jam_ratio": 0.6571995535160611,
+    "radar_normal_ratio": 0.9408822191905412,
+    "episodes": 1000
+  },
+  "meta_jammer_vs_radar_probe": {
+    "jammer_return": 0.21091974166666658,
+    "radar_return": -0.45456154166666674,
+    "social_welfare": -0.24364180000000019,
+    "jammer_success_rate": 0.676,
+    "mean_episode_length": 34.973,
+    "mean_resource_used": 0.46643999999999997,
+    "mean_radar_lpi_cost": 0.14102499999999998,
+    "jammer_no_jam_ratio": 0.7344522917679353,
+    "radar_normal_ratio": 0.8387041431961799,
+    "episodes": 1000
+  },
+  "external_regret_jammer": 0.04676263083333326,
+  "external_regret_radar": 0.1357953850000001,
+  "external_regret_total": 0.18255801583333336
+}

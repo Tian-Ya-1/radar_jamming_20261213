@@ -1,0 +1,48 @@
+{
+  "protocol_id": "posg_radar_cce_psro_v0.1",
+  "environment_id": "ImperfectInfoRadarGameEnv:thesis_mdp:v0.1",
+  "scenario": "thesis_mdp",
+  "policy_type": "asymmetric_lstm",
+  "meta_solver": "cce_lp",
+  "iterations": 1,
+  "runtime": {
+    "total_steps": 128,
+    "rollout_steps": 64,
+    "evaluation_interval": 64,
+    "validation_episodes": 2,
+    "update_epochs": 2,
+    "minibatch_size": 32
+  },
+  "meta_episodes": 2,
+  "audit_episodes": 2,
+  "elapsed_seconds": 4.0,
+  "final_population": {
+    "jammer": [
+      "J1",
+      "PJ1"
+    ],
+    "radar": [
+      "R0:NORMAL",
+      "R1",
+      "PR1"
+    ]
+  },
+  "final_meta_strategy": {
+    "jammer_weights": {
+      "J1": 0.0,
+      "PJ1": 1.0
+    },
+    "radar_weights": {
+      "R0:NORMAL": 1.0,
+      "R1": 0.0,
+      "PR1": 0.0
+    },
+    "jammer_value": 0.6890033333333332,
+    "radar_value": -0.8288133333333327,
+    "social_welfare": -0.13980999999999955,
+    "jammer_support": 1,
+    "radar_support": 1,
+    "in_matrix_regret_total": 0.0
+  },
+  "external_regret_total": 0.0
+}

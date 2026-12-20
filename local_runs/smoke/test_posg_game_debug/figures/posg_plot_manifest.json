@@ -1,0 +1,10 @@
+{
+  "lstm_dir": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_posg_game_debug\\asymmetric_lstm",
+  "mlp_dir": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_posg_game_debug\\mlp",
+  "head_to_head_path": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_posg_game_debug\\head_to_head.json",
+  "generated_files": [
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_posg_game_debug\\figures\\posg_bimatrix_heatmaps.png",
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_posg_game_debug\\figures\\posg_psro_trajectory.png",
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_posg_game_debug\\figures\\posg_mlp_vs_lstm_comparison.png"
+  ]
+}

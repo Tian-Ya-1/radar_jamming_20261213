@@ -1,0 +1,10 @@
+{
+  "lstm_dir": "local_runs\\formal\\posg_game\\asymmetric_lstm",
+  "mlp_dir": "local_runs\\formal\\posg_game\\mlp",
+  "head_to_head_path": "local_runs\\formal\\posg_game\\head_to_head.json",
+  "generated_files": [
+    "local_runs\\figures\\posg_bimatrix_heatmaps.png",
+    "local_runs\\figures\\posg_psro_trajectory.png",
+    "local_runs\\figures\\posg_mlp_vs_lstm_comparison.png"
+  ]
+}

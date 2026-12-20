@@ -1,0 +1,222 @@
+{
+  "protocol_id": "general_sum_radar_psro_v0.1",
+  "environment_id": "GeneralSumRadarGameEnv:thesis_mdp:v0.1",
+  "scenario": "thesis_mdp",
+  "meta_solver": "cce_lp",
+  "alpha": 50.0,
+  "cce_objective": "max_welfare",
+  "iterations": 1,
+  "runtime": {
+    "total_steps": 128,
+    "rollout_steps": 64,
+    "evaluation_interval": 64,
+    "validation_episodes": 2,
+    "update_epochs": 2,
+    "minibatch_size": 32
+  },
+  "final_population": {
+    "jammer": [
+      "J1",
+      "PJ1"
+    ],
+    "radar": [
+      "R0:NORMAL",
+      "R1",
+      "PR1"
+    ]
+  },
+  "final_bimatrix": {
+    "jammer_ids": [
+      "J1",
+      "PJ1"
+    ],
+    "radar_ids": [
+      "R0:NORMAL",
+      "R1",
+      "PR1"
+    ],
+    "payoff_jammer": [
+      [
+        -0.12388000000000143,
+        -0.11718650000000139,
+        -0.4650925000000005
+      ],
+      [
+        0.8507,
+        0.8544400000000001,
+        0.90031
+      ]
+    ],
+    "payoff_radar": [
+      [
+        -0.08732000000000058,
+        -0.43901350000000006,
+        -1.186107499999998
+      ],
+      [
+        -0.93155,
+        -0.94279,
+        -1.0711600000000001
+      ]
+    ]
+  },
+  "final_solution": {
+    "solver": "cce_lp:max_welfare",
+    "row_value": 0.8507,
+    "column_value": -0.93155,
+    "social_welfare": -0.08084999999999998,
+    "row_external_regret": 0.0,
+    "column_external_regret": 0.0,
+    "total_external_regret": 0.0,
+    "row_support_size": 1,
+    "column_support_size": 1,
+    "jammer_meta": {
+      "J1": 0.0,
+      "PJ1": 1.0
+    },
+    "radar_meta": {
+      "R0:NORMAL": 1.0,
+      "R1": 0.0,
+      "PR1": 0.0
+    },
+    "joint_distribution": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "diagnostics": {
+      "lp_status": 0.0
+    }
+  },
+  "init_reports": {
+    "J1": {
+      "policy_id": "J1",
+      "role": "jammer",
+      "seed": 111001,
+      "selected_step": 128,
+      "selected_own_return": -0.12881166666666743,
+      "selected_validation": {
+        "jammer_mean_return": -0.12881166666666743,
+        "radar_mean_return": -0.013858333333332529,
+        "social_welfare": -0.14266999999999996,
+        "success_rate": 0.5,
+        "mean_episode_length": 52.0,
+        "mean_resource_used": 0.6485000000000002,
+        "mean_radar_lpi_cost": 0.0,
+        "jammer_no_jam_rate": 0.6634615384615384,
+        "radar_normal_lpi_rate": 1.0,
+        "jammer_action_frequencies": {
+          "GENERIC_COMPOSITE_MED": 0.16346153846153846,
+          "GENERIC_DECEPTION_HIGH": 0.028846153846153848,
+          "GENERIC_DECEPTION_LOW": 0.0673076923076923,
+          "GENERIC_SUPPRESSION_MED": 0.07692307692307693,
+          "NO_JAM": 0.6634615384615384
+        },
+        "radar_action_frequencies": {
+          "NORMAL": 1.0
+        }
+      },
+      "selection_history": [
+        {
+          "step": 64,
+          "own_mean_return": -1.0096050000000014,
+          "jammer_mean_return": -1.0096050000000014,
+          "radar_mean_return": 0.8089650000000017,
+          "social_welfare": -0.2006399999999996,
+          "radar_normal_lpi_rate": 1.0
+        },
+        {
+          "step": 128,
+          "own_mean_return": -0.12881166666666743,
+          "jammer_mean_return": -0.12881166666666743,
+          "radar_mean_return": -0.013858333333332529,
+          "social_welfare": -0.14266999999999996,
+          "radar_normal_lpi_rate": 1.0
+        }
+      ],
+      "checkpoint": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_general_sum_game_debug\\gs_cce_lp\\checkpoints\\J1.pt",
+      "checkpoint_sha256": "856262cbf7806efc2de3d030d95891436357e7d46a341275ba39f8b9bb4abae7"
+    },
+    "R1": {
+      "policy_id": "R1",
+      "role": "radar",
+      "seed": 112001,
+      "selected_step": 128,
+      "selected_own_return": -0.204726333333333,
+      "selected_validation": {
+        "jammer_mean_return": -0.11794366666666739,
+        "radar_mean_return": -0.204726333333333,
+        "social_welfare": -0.3226700000000004,
+        "success_rate": 0.5,
+        "mean_episode_length": 52.0,
+        "mean_resource_used": 0.6485000000000002,
+        "mean_radar_lpi_cost": 0.18000000000000008,
+        "jammer_no_jam_rate": 0.6634615384615384,
+        "radar_normal_lpi_rate": 0.7692307692307693,
+        "jammer_action_frequencies": {
+          "GENERIC_COMPOSITE_MED": 0.16346153846153846,
+          "GENERIC_DECEPTION_HIGH": 0.028846153846153848,
+          "GENERIC_DECEPTION_LOW": 0.0673076923076923,
+          "GENERIC_SUPPRESSION_MED": 0.07692307692307693,
+          "NO_JAM": 0.6634615384615384
+        },
+        "radar_action_frequencies": {
+          "ANTI_SUPPRESSION": 0.23076923076923078,
+          "NORMAL": 0.7692307692307693
+        }
+      },
+      "selection_history": [
+        {
+          "step": 64,
+          "own_mean_return": -0.21472183333333303,
+          "jammer_mean_return": -0.2519881666666666,
+          "radar_mean_return": -0.21472183333333303,
+          "social_welfare": -0.4667099999999997,
+          "radar_normal_lpi_rate": 0.5865384615384616
+        },
+        {
+          "step": 128,
+          "own_mean_return": -0.204726333333333,
+          "jammer_mean_return": -0.11794366666666739,
+          "radar_mean_return": -0.204726333333333,
+          "social_welfare": -0.3226700000000004,
+          "radar_normal_lpi_rate": 0.7692307692307693
+        }
+      ],
+      "checkpoint": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_general_sum_game_debug\\gs_cce_lp\\checkpoints\\R1.pt",
+      "checkpoint_sha256": "d34c26973ac4734241ffa94a4e990d396514889057f0d0f16706b07fd59d81da"
+    }
+  },
+  "trajectory": [
+    {
+      "iteration": 1,
+      "row_value": 0.8507,
+      "column_value": -0.93155,
+      "social_welfare": -0.08084999999999998,
+      "row_external_regret": 0.0,
+      "column_external_regret": 0.0,
+      "row_support_size": 1,
+      "column_support_size": 1,
+      "expected_radar_normal_lpi_rate": 1.0
+    }
+  ],
+  "checkpoints": {
+    "J1": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_general_sum_game_debug\\gs_cce_lp\\checkpoints\\J1.pt",
+    "R1": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_general_sum_game_debug\\gs_cce_lp\\checkpoints\\R1.pt",
+    "PJ1": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_general_sum_game_debug\\gs_cce_lp\\checkpoints\\PJ1.pt",
+    "PR1": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_general_sum_game_debug\\gs_cce_lp\\checkpoints\\PR1.pt"
+  },
+  "regret_summary": {
+    "external_regret_jammer": 0.0,
+    "external_regret_radar": 0.0,
+    "external_regret_total": 0.0
+  },
+  "elapsed_seconds": 1.5779999999940628
+}

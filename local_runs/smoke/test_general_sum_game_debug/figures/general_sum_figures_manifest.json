@@ -1,0 +1,16 @@
+{
+  "input_dir": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_general_sum_game_debug\\gs_alpha_rank",
+  "output_dir": "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_general_sum_game_debug\\figures",
+  "dpi": 100,
+  "generated_files": [
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_general_sum_game_debug\\figures\\general_sum_bimatrix_heatmaps.png",
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_general_sum_game_debug\\figures\\general_sum_solver_weights_comparison.png",
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_general_sum_game_debug\\figures\\general_sum_psro_trajectory.png",
+    "D:\\RadarWork\\干扰决策20261213\\dual-radar-game\\local_runs\\smoke\\test_general_sum_game_debug\\figures\\general_sum_regret_audit.png"
+  ],
+  "source_sha256": {
+    "manifest": "ffc90c2c2a09548be32f24f46a16d4de6d219e6b3c24a8a23139e67cc6db31da",
+    "solver_comparison": "d62b929e9319537d0406d05a3f2c0cc724a436860d9ea5bad54397eb37fec222",
+    "regret_audit": "6d3d0a870067bd9b2b37f2480bd56cea36e7ebcfa3d0f75a4c6dcc682e6eb804"
+  }
+}

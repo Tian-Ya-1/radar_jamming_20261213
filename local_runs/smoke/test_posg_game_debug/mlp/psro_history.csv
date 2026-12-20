@@ -1,0 +1,3 @@
+iteration,jammer_count,radar_count,jammer_value,radar_value,social_welfare,in_matrix_regret_total,jammer_support,radar_support
+0,1,2,-0.6317350000000013,0.44099500000000136,-0.1907399999999999,0.0,1,1
+1,2,3,-0.8791827500000008,-1.0862272499999988,-1.9654099999999994,0.0,1,1
