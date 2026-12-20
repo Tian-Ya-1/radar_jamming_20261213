@@ -1128,7 +1128,13 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None) -> None:
     parser = build_parser()
-    args = parser.parse_args(resolve_cli_argv(argv, _default_cli_args))
+    resolved = resolve_cli_argv(
+        list(argv) if argv is not None else None,
+        default_args=_default_cli_args(),
+        script_name="posg_psro.py",
+        mode=RUN_MODE,
+    )
+    args = parser.parse_args(resolved)
     device = torch.device(args.device)
 
     if args.head_to_head:
