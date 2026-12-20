@@ -1,0 +1,66 @@
+{
+  "leader": "jammer",
+  "follower": "radar",
+  "audit_episodes": 1000,
+  "induced_follower_id": "PR8",
+  "sse_committed_audit": {
+    "jammer_mean_return": 0.45339878716666665,
+    "radar_mean_return": -0.6173361671666666,
+    "social_welfare": -0.16393738000000008,
+    "success_rate": 0.793,
+    "mean_episode_length": 25.058,
+    "mean_resource_used": 0.4538289999999999,
+    "mean_radar_lpi_cost": 0.064095,
+    "jammer_no_jam_rate": 0.678785218293559,
+    "radar_normal_lpi_rate": 0.8294756165695586,
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.2008939260914678,
+      "GENERIC_COMPOSITE_LOW": 0.0018756484954904622,
+      "GENERIC_COMPOSITE_MED": 0.001755926251097454,
+      "GENERIC_DECEPTION_HIGH": 0.04729028653523825,
+      "GENERIC_DECEPTION_LOW": 0.000877963125548727,
+      "GENERIC_DECEPTION_MED": 0.00027935190358368585,
+      "GENERIC_SUPPRESSION_HIGH": 0.06688482720089392,
+      "GENERIC_SUPPRESSION_LOW": 0.0007183334663580493,
+      "GENERIC_SUPPRESSION_MED": 0.0006385186367627105,
+      "NO_JAM": 0.678785218293559
+    },
+    "radar_action_frequencies": {
+      "ANTI_SUPPRESSION": 0.17052438343044138,
+      "NORMAL": 0.8294756165695586
+    }
+  },
+  "external_follower_probe_audit": {
+    "jammer_mean_return": 0.4379537949999999,
+    "radar_mean_return": -0.584810975,
+    "social_welfare": -0.14685718000000006,
+    "success_rate": 0.764,
+    "mean_episode_length": 27.735,
+    "mean_resource_used": 0.472669,
+    "mean_radar_lpi_cost": 0.042870000000000005,
+    "jammer_no_jam_rate": 0.6976023075536326,
+    "radar_normal_lpi_rate": 0.8969533080944655,
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.19340183883180098,
+      "GENERIC_COMPOSITE_LOW": 0.0017667207499549307,
+      "GENERIC_COMPOSITE_MED": 0.0020191094285199208,
+      "GENERIC_DECEPTION_HIGH": 0.0530376780241572,
+      "GENERIC_DECEPTION_LOW": 0.0014061654948620875,
+      "GENERIC_DECEPTION_MED": 0.000360555255092843,
+      "GENERIC_SUPPRESSION_HIGH": 0.0498287362538309,
+      "GENERIC_SUPPRESSION_LOW": 0.00043266630611141156,
+      "GENERIC_SUPPRESSION_MED": 0.00014422210203713718,
+      "NO_JAM": 0.6976023075536326
+    },
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.10304669190553452,
+      "NORMAL": 0.8969533080944655
+    }
+  },
+  "sse_leader_return_audit": 0.45339878716666665,
+  "sse_follower_return_audit": -0.6173361671666666,
+  "leader_realized_under_external_follower": 0.4379537949999999,
+  "follower_realized_under_external_probe": -0.584810975,
+  "follower_external_regret": 0.032525192166666606,
+  "leader_commitment_drop": 0.015444992166666727
+}

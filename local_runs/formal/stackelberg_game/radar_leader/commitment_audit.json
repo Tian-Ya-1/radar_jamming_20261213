@@ -1,0 +1,62 @@
+{
+  "leader": "radar",
+  "follower": "jammer",
+  "audit_episodes": 1000,
+  "induced_follower_id": "PJ2",
+  "sse_committed_audit": {
+    "jammer_mean_return": 0.5632034153333333,
+    "radar_mean_return": -0.6915200753333334,
+    "social_welfare": -0.12831666000000014,
+    "success_rate": 0.809,
+    "mean_episode_length": 23.668,
+    "mean_resource_used": 0.42930299999999993,
+    "mean_radar_lpi_cost": 0.033870000000000004,
+    "jammer_no_jam_rate": 0.6320770660807842,
+    "radar_normal_lpi_rate": 0.9045969241169511,
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.13110528984282577,
+      "GENERIC_COMPOSITE_LOW": 0.0010985296603008281,
+      "GENERIC_COMPOSITE_MED": 0.0010985296603008281,
+      "GENERIC_DECEPTION_HIGH": 0.23162075376035152,
+      "GENERIC_DECEPTION_LOW": 0.001521041068108839,
+      "GENERIC_DECEPTION_MED": 0.0014787899273280378,
+      "NO_JAM": 0.6320770660807842
+    },
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.046772012844346796,
+      "ANTI_SUPPRESSION": 0.048631063038702044,
+      "NORMAL": 0.9045969241169511
+    }
+  },
+  "external_follower_probe_audit": {
+    "jammer_mean_return": 0.568518022,
+    "radar_mean_return": -0.6979978420000003,
+    "social_welfare": -0.12947982000000013,
+    "success_rate": 0.794,
+    "mean_episode_length": 25.167,
+    "mean_resource_used": 0.44018099999999993,
+    "mean_radar_lpi_cost": 0.03264,
+    "jammer_no_jam_rate": 0.6490642508046252,
+    "radar_normal_lpi_rate": 0.9135375690388207,
+    "jammer_action_frequencies": {
+      "GENERIC_COMPOSITE_HIGH": 0.13378630746612627,
+      "GENERIC_COMPOSITE_LOW": 0.0016688520681845274,
+      "GENERIC_COMPOSITE_MED": 0.002066197798704653,
+      "GENERIC_DECEPTION_HIGH": 0.21150713235586283,
+      "GENERIC_DECEPTION_LOW": 0.0013907100568204395,
+      "GENERIC_DECEPTION_MED": 0.0005165494496761632,
+      "NO_JAM": 0.6490642508046252
+    },
+    "radar_action_frequencies": {
+      "ANTI_DECEPTION": 0.0341717328247308,
+      "ANTI_SUPPRESSION": 0.05229069813644852,
+      "NORMAL": 0.9135375690388207
+    }
+  },
+  "sse_leader_return_audit": -0.6915200753333334,
+  "sse_follower_return_audit": 0.5632034153333333,
+  "leader_realized_under_external_follower": -0.6979978420000003,
+  "follower_realized_under_external_probe": 0.568518022,
+  "follower_external_regret": 0.005314606666666721,
+  "leader_commitment_drop": 0.006477766666666884
+}

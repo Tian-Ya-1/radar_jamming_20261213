@@ -1,0 +1,68 @@
+{
+  "protocol_id": "stackelberg_radar_psro_v0.1",
+  "environment_id": "GeneralSumRadarGameEnv:thesis_mdp:v0.1",
+  "scenario": "thesis_mdp",
+  "leader": "jammer",
+  "follower": "radar",
+  "iterations": 8,
+  "runtime": {
+    "total_steps": 30000,
+    "rollout_steps": 1024,
+    "evaluation_interval": 5000,
+    "validation_episodes": 200,
+    "update_epochs": 10,
+    "minibatch_size": 256
+  },
+  "meta_episodes": 200,
+  "audit_episodes": 1000,
+  "elapsed_seconds": 1038.95,
+  "final_population": {
+    "jammer": [
+      "J1",
+      "PJ1",
+      "PJ2",
+      "PJ3",
+      "PJ4",
+      "PJ5",
+      "PJ6",
+      "PJ7",
+      "PJ8"
+    ],
+    "radar": [
+      "R0:NORMAL",
+      "R1",
+      "PR1",
+      "PR2",
+      "PR3",
+      "PR4",
+      "PR5",
+      "PR6",
+      "PR7",
+      "PR8"
+    ]
+  },
+  "final_sse": {
+    "leader_weights": {
+      "J1": 0.0,
+      "PJ1": 0.0,
+      "PJ2": 0.5371577706963452,
+      "PJ3": 0.0,
+      "PJ4": 0.4628422293036549,
+      "PJ5": 0.0,
+      "PJ6": 0.0,
+      "PJ7": 0.0,
+      "PJ8": 0.0
+    },
+    "induced_follower_id": "PR8",
+    "leader_value": 0.4533521355265483,
+    "follower_value": -0.6296160201118914,
+    "jammer_value": 0.4533521355265483,
+    "radar_value": -0.6296160201118914,
+    "social_welfare": -0.17626388458534314,
+    "leader_support": 2,
+    "in_matrix_follower_regret": 1.000000082740371e-09
+  },
+  "first_mover_gain_vs_cce": 0.01032291712135458,
+  "first_mover_gain_vs_alpha_rank": -0.040777167332958164,
+  "follower_external_regret": 0.032525192166666606
+}

@@ -1,0 +1,9 @@
+{
+  "radar_dir": "local_runs\\formal\\stackelberg_game\\radar_leader",
+  "jammer_dir": "local_runs\\formal\\stackelberg_game\\jammer_leader",
+  "generated_files": [
+    "local_runs\\figures\\stackelberg_bimatrix_and_commitment.png",
+    "local_runs\\figures\\stackelberg_vs_simultaneous.png",
+    "local_runs\\figures\\stackelberg_psro_and_audit.png"
+  ]
+}

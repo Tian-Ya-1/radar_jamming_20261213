@@ -1,0 +1,43 @@
+{
+  "alpha_rank": {
+    "jammer_value": 0.512798013042881,
+    "radar_value": -0.679540190959447,
+    "social_welfare": -0.16674217791656598,
+    "jammer_support": 9.0,
+    "radar_support": 10.0
+  },
+  "cce_lp": {
+    "jammer_value": 0.581861522462841,
+    "radar_value": -0.7090941137764646,
+    "social_welfare": -0.12723259131362363,
+    "jammer_support": 4.0,
+    "radar_support": 3.0
+  },
+  "cce_rm": {
+    "jammer_value": 0.5690972880031966,
+    "radar_value": -0.7093961666085464,
+    "social_welfare": -0.14029887860534984,
+    "jammer_support": 9.0,
+    "radar_support": 10.0
+  },
+  "sse_jammer_leader": {
+    "jammer_value": 0.6064633924895315,
+    "radar_value": -0.7090941142883423,
+    "social_welfare": -0.10263072179881083,
+    "jammer_support": 4.0,
+    "radar_support": 1.0,
+    "follower_regret": 9.999999717180685e-10,
+    "first_mover_gain_vs_cce": 0.024601870026690564,
+    "first_mover_gain_vs_alpha_rank": 0.09366537944665054
+  },
+  "sse_radar_leader": {
+    "jammer_value": 0.570451789965037,
+    "radar_value": -0.7040619481362209,
+    "social_welfare": -0.13361015817118393,
+    "jammer_support": 1.0,
+    "radar_support": 4.0,
+    "follower_regret": 1.000000082740371e-09,
+    "first_mover_gain_vs_cce": 0.005032165640243669,
+    "first_mover_gain_vs_alpha_rank": -0.02452175717677396
+  }
+}
