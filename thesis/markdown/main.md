@@ -338,7 +338,7 @@ Overall, this thesis establishes a unified research framework spanning functiona
 - [图 9.8　1v1、2v1与2v2三代零和博弈架构最终独立审计性能对比](#fig-9-8)
 - [图 10.1　一般和博弈最终9×10策略种群双支付矩阵与社会福利热力图](#fig-10-1)
 - [图 10.2　同一双矩阵下三大一般和元求解器边际策略权重分布对比](#fig-10-2)
-- [图 10.3　八轮一般和PPO-PSRO期望收益与社会总福利演化轨迹](#fig-10-3)
+- [图 10.3　八轮一般和PPO-PSRO期望收益、社会总福利与雷达`NORMAL`隐蔽节能占比演化轨迹](#fig-10-3)
 - [图 10.4　一般和博弈独立外部探针遗憾审计结果](#fig-10-4)
 - [图 11.1　POSG环境下Asymmetric-LSTM最终9×10双支付矩阵与社会福利热力图](#fig-11-1)
 - [图 11.2　POSG环境下Asymmetric-LSTM与MLP的CCE-LP PSRO演化轨迹对比](#fig-11-2)
@@ -2866,9 +2866,9 @@ $$w_t = r_J + r_R = r_{\text{res}}(\le 0) - c_{\text{LPI}}(a_R)(\le 0) \le 0$$
 
 <a id="fig-10-3"></a>
 
-![图 10.3　八轮一般和PPO-PSRO期望收益与社会总福利演化轨迹](figures/general_sum_psro_trajectory.png)
+![图 10.3　八轮一般和PPO-PSRO期望收益、社会总福利与雷达NORMAL隐蔽节能占比演化轨迹](figures/general_sum_psro_trajectory.png)
 
-*图 10.3　八轮一般和PPO-PSRO期望收益、社会总福利与支撑集规模演化轨迹*
+*图 10.3　八轮一般和PPO-PSRO期望收益、社会总福利与雷达`NORMAL`隐蔽节能占比演化轨迹*
 
 <a id="fig-10-4"></a>
 
