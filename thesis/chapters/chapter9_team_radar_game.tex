@@ -3,7 +3,7 @@
 
 \section{引言}
 
-第8章验证了2v1多平台协同对抗单部自适应雷达的全面优势。现代防空体系通常由多部雷达经数据链协同组网构成，不仅各自独立实施ECCM，还可通过组网目标指示（Networked Cueing）在多传感器间传递高阶跟踪态势。本章进一步构建完全可观测的2v2组网雷达团队零和马尔可夫博弈环境（\texttt{TeamRadarGameEnv}，注册标识\texttt{TeamRadarGame-v0}），蓝红双侧均采用对称CTDE \texttt{DualMAPPOAgent}开展交替自博弈与十二轮MAPPO-PSRO扩充，并完成100k步外部探针一次性闭环审计、双边战术涌现统计与三代架构跨场景对比。
+第8章验证了2v1多平台协同对抗单部自适应雷达的相对优势。现代防空体系通常由多部雷达经数据链协同组网构成，不仅各自独立实施ECCM，还可通过组网目标指示（Networked Cueing）在多传感器间传递高阶跟踪态势。本章进一步构建完全可观测的2v2组网雷达团队零和马尔可夫博弈环境（\texttt{TeamRadarGameEnv}，注册标识\texttt{TeamRadarGame-v0}），蓝红双侧均采用对称CTDE \texttt{DualMAPPOAgent}开展交替自博弈与十二轮MAPPO-PSRO扩充，并完成100k步外部探针一次性闭环审计、双边战术涌现统计与三类架构跨场景对比。
 
 \section{2v2组网雷达零和马尔可夫博弈建模}
 
@@ -100,7 +100,7 @@ Phase-2双侧交替自博弈（\texttt{team\_selfplay}）的6阶段选型结果�
 \label{fig:team_psro_closure}
 \end{figure}
 
-均衡战术统计（图\ref{fig:team_tactics}）揭示：蓝方自发放弃集火（合计仅1.33\%）而转向分兵双压制（14.00\%）与单机轮替（11.36\%）；红方双雷达涌现高达58.53\%的异构ECCM协同分工与0.0785的持续数据链引导。三代架构跨场景对比见表\ref{tab:team_vs_all}与图\ref{fig:team_vs_all}，定量印证了强组网防空体制下的显著结构性防御不对称优势。
+均衡战术统计（图\ref{fig:team_tactics}）揭示：蓝方自发放弃集火（合计仅1.33\%）而转向分兵双压制（14.00\%）与单机轮替（11.36\%）；红方双雷达涌现高达58.53\%的异构ECCM协同分工与0.0785的持续数据链引导。三类架构跨场景对比见表\ref{tab:team_vs_all}与图\ref{fig:team_vs_all}，定量印证了强组网防空体制下的显著结构性防御不对称优势。
 
 \begin{figure}[htbp]
 \centering

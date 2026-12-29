@@ -3,7 +3,7 @@
 
 \section{引言}
 
-第7章至第11章均建立在双方同时出招假设之上。在实际防空电子战与安防部署中，攻防双方常存在明确的决策先后与情报侦察不对称（如防空雷达网的长期值守规律被蓝方摸清后发起最优干扰），构成典型的\textbf{主从博弈（Stackelberg Game / Security Game）}。与严格零和博弈中先手无优势不同，在一般和（非零和）博弈中，先手方（Leader）可通过承诺最优混合策略主动诱导理性后手方（Follower）选择对己方更有利的响应，从而获得严格超越同时博弈的\textbf{先手承诺红利（First-Mover Advantage）}。本章基于第10章\texttt{GeneralSumRadarGameEnv}，实现Conitzer \& Sandholm（2006）精确\textbf{Multiple-LP强主从均衡（SSE）}求解器，并在隔离种子分区\texttt{6\_000\_000}--\texttt{6\_121\_000}下完成红方先手与蓝方先手两组8轮Stackelberg PPO-PSRO及1000回合承诺稳健性审计。
+第7章至第11章均建立在双方同时决策假设之上。在实际防空电子战与安防部署中，攻防双方常存在明确的决策先后与情报侦察不对称（如防空雷达网的长期值守规律被蓝方掌握后发起最优干扰），构成典型的\textbf{主从博弈（Stackelberg Game / Security Game）}。与严格零和博弈中先手无优势不同，在一般和（非零和）博弈中，先手方（Leader）可通过承诺最优混合策略主动诱导理性后手方（Follower）选择对己方更有利的响应，从而获得严格超越同时博弈的\textbf{先手承诺收益增量（First-Mover Advantage）}。本章基于第10章\texttt{GeneralSumRadarGameEnv}，实现Conitzer \& Sandholm（2006）精确\textbf{Multiple-LP强主从均衡（SSE）}求解器，并在隔离种子分区\texttt{6\_000\_000}--\texttt{6\_121\_000}下完成红方先手与蓝方先手两组8轮Stackelberg PPO-PSRO及1000回合承诺稳健性审计。
 
 \section{强主从均衡（SSE）与Multiple-LP求解算法}
 
@@ -35,18 +35,18 @@ SSE承诺下Leader审计收益 & $-0.6915$（红方） & $+0.4534$（蓝方） \
 外部探针攻击下Leader实测收益 & \textbf{$-0.6980$}（滑落仅0.0065） & \textbf{$+0.4380$}（滑落仅0.0154） \\
 外部Follower探针遗憾 & \textbf{0.0053} & \textbf{0.0325} \\
 雷达\texttt{NORMAL}隐蔽节能占比 & \textbf{90.5\%} & 82.9\% \\
-同矩阵先手红利（vs \texttt{CCE-LP}） & \textbf{$+0.0050$} & \textbf{$+0.0103$} \\
+同矩阵先手收益增量（vs \texttt{CCE-LP}） & \textbf{$+0.0050$} & \textbf{$+0.0103$} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{同一最终双矩阵（\texttt{radar\_leader} $9\times 10$种群）上五类博弈求解器横向对比与先手红利}
+\caption{同一最终双矩阵（\texttt{radar\_leader} $9\times 10$种群）上五类博弈求解器横向对比与先手收益增量}
 \label{tab:stk_comp}
 \begin{tabular}{lrrrl}
 \toprule
-求解器 & 蓝方收益 $J$ & 红方收益 $R$ & 社会福利 $W$ & 先手红利（vs \texttt{CCE-LP}） \\
+求解器 & 蓝方收益 $J$ & 红方收益 $R$ & 社会福利 $W$ & 先手收益增量（vs \texttt{CCE-LP}） \\
 \midrule
 \texttt{alpha\_rank}（同时博弈） & $+0.5128$ & $-0.6795$ & $-0.1667$ & --- \\
 \texttt{cce\_lp}（同时博弈） & $+0.5819$ & $-0.7091$ & $-0.1272$ & --- \\
@@ -67,7 +67,7 @@ SSE承诺下Leader审计收益 & $-0.6915$（红方） & $+0.4534$（蓝方） \
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.90\textwidth]{figures/stackelberg_vs_simultaneous.png}
-\caption{同一双矩阵下五类博弈求解器横向对比与一般和博弈先手承诺红利}
+\caption{同一双矩阵下五类博弈求解器横向对比与一般和博弈先手承诺收益增量}
 \label{fig:stk_vs_sim}
 \end{figure}
 
@@ -80,4 +80,4 @@ SSE承诺下Leader审计收益 & $-0.6915$（红方） & $+0.4534$（蓝方） \
 
 \section{本章小结}
 
-本章实现了精确Multiple-LP强主从均衡求解器与双边先手Stackelberg PPO-PSRO框架，实证了一般和对抗中红/蓝双边先手相对同时博弈\texttt{CCE-LP}的严格正向先手承诺红利（$+0.0050$--$+0.0246$），且在1000回合外部RL Follower探针攻击下保持极低外部遗憾（0.0053与0.0325）与微小收益滑落（0.0065与0.0154）。
+本章实现了精确Multiple-LP强主从均衡求解器与双边先手Stackelberg PPO-PSRO框架，实证了一般和对抗中红/蓝双边先手相对同时博弈\texttt{CCE-LP}的严格正向先手承诺收益增量（$+0.0050$--$+0.0246$），且在1000回合外部RL Follower探针攻击下保持极低外部遗憾（0.0053与0.0325）与微小收益滑落（0.0065与0.0154）。

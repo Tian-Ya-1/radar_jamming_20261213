@@ -3,9 +3,9 @@
 
 \section{引言}
 
-第7章至第9章均在严格零和假设（$r_R=-r_J$）下开展研究。然而真实电子对抗中红蓝成本结构并不对称：蓝方自身耗电不应转化为红方得分，而红方开启主动抗干扰（ECCM）相比常规隐蔽模式（\texttt{NORMAL}）具有独立的低截获概率（LPI）暴露代价。第7章零和条件下由于抗干扰免费，红方\texttt{NORMAL}占比仅为8.17\%。打破零和条件后，博弈演变为双支付矩阵一般和博弈（$M_J+M_R\neq 0$），传统零和LP失效且一般和纳什均衡面临PPAD-Complete计算难题与均衡不唯一性。本章零侵入扩展构建1v1一般和环境\texttt{GeneralSumRadarGameEnv}，系统实现并对比DeepMind $\alpha$-Rank、精确线性规划粗相关均衡（CCE-LP）与无悔学习（Regret Matching）三大主流多项式时间元求解器，并在隔离种子分区\texttt{4\_000\_000}--\texttt{4\_121\_000}下完成8轮一般和PPO-PSRO及1000回合独立外部遗憾闭环审计。
+第7章至第9章均在严格零和假设（$r_R=-r_J$）下开展研究。然而真实电子对抗中红蓝成本结构并不对称：蓝方自身耗电不应转化为红方得分，而红方开启主动抗干扰（ECCM）相比常规隐蔽模式（\texttt{NORMAL}）具有独立的低截获概率（LPI）暴露代价。第7章零和条件下由于抗干扰免费，红方\texttt{NORMAL}占比仅为8.17\%。打破零和条件后，博弈演变为双支付矩阵一般和博弈（$M_J+M_R\neq 0$），传统零和LP失效且一般和纳什均衡面临PPAD-Complete计算难题与均衡不唯一性。本章在保留原有环境实现的基础上构建1v1一般和环境\texttt{GeneralSumRadarGameEnv}，系统实现并对比DeepMind $\alpha$-Rank、精确线性规划粗相关均衡（CCE-LP）与无悔学习（Regret Matching）三类主流多项式时间元求解器，并在隔离种子分区\texttt{4\_000\_000}--\texttt{4\_121\_000}下完成8轮一般和PPO-PSRO及1000回合独立外部遗憾闭环审计。
 
-\section{1v1一般和建模与三大元求解器}
+\section{1v1一般和建模与三类元求解器}
 
 \texttt{GeneralSumRadarGameEnv}保留第7章物理状态转移与蓝方回报$r_J$，重构红方独立回报$r_R$：解耦蓝方耗电并引入红方自身单步LPI代价（\texttt{NORMAL}: $0.000$、\texttt{ANTI\_SUPPRESSION/DECEPTION}: $0.015$、\texttt{ANTI\_COMPOSITE}: $0.025$），使得系统社会总福利满足：
 \begin{equation}
@@ -45,7 +45,7 @@
 
 \begin{table}[htbp]
 \centering
-\caption{同一最终双矩阵（\texttt{alpha\_rank} $9\times 10$种群）上三大元求解器横向对比}
+\caption{同一最终双矩阵（\texttt{alpha\_rank} $9\times 10$种群）上三类元求解器横向对比}
 \label{tab:gs_solver_comp}
 \begin{tabular}{lrrrrl}
 \toprule
@@ -88,4 +88,4 @@
 
 \section{本章小结}
 
-本章构建了引入红方LPI暴露代价的一般和雷达对抗环境并系统评估了三大元求解器。实验表明，一般和建模使雷达\texttt{NORMAL}隐蔽节能占比由8.17\%跃升至85.4\%--86.2\%；\texttt{alpha\_rank}与\texttt{cce\_lp}均实现低外部探针遗憾闭环收敛（0.0394与0.0206），其中\texttt{cce\_lp}在社会总福利、支撑集稀疏性与收敛紧度上全面占优。
+本章构建了引入红方LPI暴露代价的一般和雷达对抗环境并系统评估了三类元求解器。实验表明，一般和建模使雷达\texttt{NORMAL}隐蔽节能占比由8.17\%跃升至85.4\%--86.2\%；\texttt{alpha\_rank}与\texttt{cce\_lp}均实现低外部探针遗憾闭环收敛（0.0394与0.0206），其中\texttt{cce\_lp}在社会总福利、支撑集稀疏性与收敛紧度上全面占优。
