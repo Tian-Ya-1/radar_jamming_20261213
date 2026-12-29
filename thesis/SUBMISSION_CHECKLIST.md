@@ -8,14 +8,14 @@ This file separates completed research-content work from institution-specific in
 - [x] All formal policies retrained under the reward-aligned objective.
 - [x] Chapters 4--7 use the committed Windows/CUDA local formal results from `research/windows-cuda-psro-v0.2`.
 - [x] Fixed-radar Final-C seeds `900000--900999` are evaluation-only and excluded from model selection.
-- [x] Windows/CUDA MDP, POMDP, Q-learning, hybrid-action, QMIX, and MAPPO results are integrated into the thesis.
+- [x] Windows/CUDA MDP, POMDP, hybrid-action, QMIX, and MAPPO results are integrated into the thesis.
 - [x] Windows/CUDA Self-Play and eight-round PPO-PSRO results are integrated into Chapter 7.
 - [x] The eight-round PSRO population was frozen before the independent final closure audit.
 - [x] Final closure-audit seeds `1120000--1120999` were excluded from training, validation, empirical-game construction, and development probes.
 - [x] Fresh final jammer/radar approximate best-response probes use algorithm seeds `85999` and `86999`.
 - [x] Final closure audit reports `epsilon_jammer=0.0854131208`, `epsilon_radar=0`, `epsilon_total=0.0854131208`, with `closure_target_met=true` under pre-specified side/total thresholds `0.15/0.20`.
 - [x] The zero radar-side estimate is explicitly described as a finite-budget approximate-best-response result, not an exact Nash claim.
-- [x] Chinese abstract, English abstract, and Chapters 4--8 are synchronized to the Windows/CUDA local formal baseline.
+- [x] Chinese and English abstracts and Chapters 4--7 are synchronized to the Windows/CUDA local formal baseline; Chapters 8--12 retain the subsequent game-theoretic extensions.
 - [x] Paired-bootstrap conclusions distinguish episode-level evaluation uncertainty from across-training-seed variance.
 - [x] Synthetic ECCM interaction coefficients are explicitly identified as benchmark parameters, and cycling claims are restricted to the frozen non-transitive benchmark rather than generalized to real radar systems.
 - [x] The PSRO closure metric is described as a finite-budget approximate external exploitability estimate rather than global Nash exploitability.

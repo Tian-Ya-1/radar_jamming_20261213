@@ -3,9 +3,9 @@
 
 \section{引言}
 
-第4、5章围绕单干扰机决策问题，分别在完全可观测和部分可观测条件下比较强化学习方法，并进一步考察离散动作与连续强度混合动作表示的影响。在此基础上，本章将研究重点由单智能体动作选择扩展到多智能体协同决策：沿用第3章单雷达状态演化规律及总体初始干扰资源预算，将决策主体扩展为两台分别维护资源状态的干扰机，并比较QMIX与MAPPO两种集中训练、分散执行（centralized training with decentralized execution，CTDE）方法。
+第4、5章围绕单干扰机决策问题，分别在完全可观测和部分可观测条件下比较了强化学习方法及混合动作表示。在此基础上，本章将决策主体由单干扰机扩展至双干扰机协同：沿用第3章的单雷达状态演化规律与总初始资源预算，为两台干扰机分别维护独立的剩余资源状态，并比较QMIX与MAPPO两种集中训练、分散执行（CTDE）方法。
 
-多平台协同资源分配与多智能体强化学习是雷达干扰决策的重要扩展方向\cite{enl14,enl21,cai2025cooperative,sun2024mmjo}。在雷达电子对抗的信号级研究中，已有工作明确采用双干扰机协同对抗单个SAR-GMTI雷达系统，通过两部干扰机协同弥补单干扰机在可控压制和多通道对消条件下的局限\cite{ji2022dualjammer,liu2023dualjammer}。因此，本文采用“双干扰机--单雷达”作为由单干扰机向多智能体协同决策扩展的最小场景。为聚焦协同决策机制本身，本文在沿用第3章单雷达功能级模型的基础上增加第二个干扰执行单元，并使两台干扰机分别维护各自的剩余资源状态。
+多平台协同资源分配与多智能体强化学习是雷达干扰决策的重要扩展方向\cite{enl14,enl21,cai2025cooperative,sun2024mmjo}，已有研究也验证了双干扰机协同对抗单部雷达的可行性与优势\cite{ji2022dualjammer,liu2023dualjammer}。参考这一对抗构型，本章以双干扰机对单雷达为基本协同场景，对比QMIX与MAPPO两类CTDE方法在压制效果与资源利用上的差异。
 
 \section{双干扰机协同决策建模}
 \label{sec:dual_jammer_marl}
@@ -17,43 +17,52 @@
     s_t^{2J}=\bigl(m_t,T_t,R_t^{(1)},R_t^{(2)},\tau_t\bigr),
     \label{eq:dual-jammer-state}
 \end{equation}
-其中两台干扰机共享同一雷达模式、威胁状态和任务时间，但分别维护独立的剩余资源$R_t^{(1)}$和$R_t^{(2)}$。由于每台干扰机的资源容量上限为0.5，算法输入前将其按容量归一化为
+其中，两台干扰机共享同一部雷达的工作模式$m_t\in\{0,1,2,3\}$、归一化威胁程度$T_t\in[0,1]$和归一化任务时间$\tau_t=t/H\ (H=96)$，但各自独立维护私有剩余资源$R_t^{(1)}$与$R_t^{(2)}$。每个试验回合初始化时，首先沿用第3章单机环境的采样规则抽取总初始资源$R_0\sim U(0.78,1.0)$，随后将其平均分配给两台干扰机：
+\begin{equation}
+    R_0^{(1)}=R_0^{(2)}=\frac{R_0}{2}.
+    \label{eq:dual-jammer-resource-split}
+\end{equation}
+由于每台干扰机的初始资源上限为0.5，在送入神经网络前将其按个体容量上限归一化至标准区间$[0,1]$：
 \begin{equation}
     \widetilde R_t^{(i)}=\frac{R_t^{(i)}}{0.5}\in[0,1],
-    \qquad i\in\{1,2\}.
+    \qquad i\in\{1,2\},
     \label{eq:dual-jammer-resource-normalization}
 \end{equation}
-网络输入中同时将雷达模式展开为4维独热编码$\boldsymbol e(m_t)$。按照CTDE的信息边界，第$i$台干扰机在分散执行时仅获得
+从而使每台干扰机局部观测中的资源分量与第3--4章单机环境的输入尺度保持一致。
+
+网络输入中同时将4类雷达模式$m_t$编码为4维独热向量$\boldsymbol e(m_t)$。按照CTDE的信息边界，第$i$台干扰机在分散执行阶段仅获得7维局部观测：
 \begin{equation}
     o_t^{(i)}=
-    [\boldsymbol e(m_t),T_t,\widetilde R_t^{(i)},\tau_t]\in\mathbb R^7,
+    \bigl[\boldsymbol e(m_t),T_t,\widetilde R_t^{(i)},\tau_t\bigr]\in\mathbb R^7,
     \qquad i\in\{1,2\},
     \label{eq:dual-jammer-local-observation}
 \end{equation}
-即可以获得公共雷达信息和自身剩余资源，但不读取另一台干扰机的剩余资源。训练阶段用于QMIX混合网络和MAPPO集中式Critic的全局状态为
+即各平台仅可观测公共雷达态势与自身归一化剩余资源，无法读取另一台干扰机的私有资源状态，也不依赖执行阶段的在线通信协同。与之对应，训练阶段提供给QMIX混合网络与MAPPO集中式Critic的8维全局状态定义为
 \begin{equation}
     s_t^{\mathrm{global}}=
-    [\boldsymbol e(m_t),T_t,\widetilde R_t^{(1)},\widetilde R_t^{(2)},\tau_t]\in\mathbb R^8.
+    \bigl[\boldsymbol e(m_t),T_t,\widetilde R_t^{(1)},\widetilde R_t^{(2)},\tau_t\bigr]\in\mathbb R^8.
     \label{eq:dual-jammer-global-state}
 \end{equation}
-因此，全局信息只参与集中训练，最终测试中的局部Q网络和Actor均依据式\eqref{eq:dual-jammer-local-observation}独立选择动作，从而避免将另一台干扰机的私有资源状态泄漏到分散执行阶段。
+全局状态仅用于集中训练期的价值聚合或团队价值评估；最终测试时，两台干扰机的局部Q网络与分散式Actor均严格依据式\eqref{eq:dual-jammer-local-observation}独立决策，杜绝将另一台干扰机的私有资源信息泄漏至分散执行阶段。
 
-两台干扰机各自从单机的10个离散动作中进行选择，因此共有100种联合动作组合。每个试验回合首先按照单机环境的规则采样总初始资源$R_0\sim U(0.78,1.0)$，随后平均分配给两台干扰机：
+\subsection{联合动作空间、边际递减效能融合与共享奖励}
+
+两台干扰机各自从第3章定义的10个离散动作集合$\mathcal A=\{0,1,\dots,9\}$中选择动作$a_t^{(1)},a_t^{(2)}\in\mathcal A$，构成规模为$|\mathcal A|\times|\mathcal A|=100$的联合动作空间。
+
+设两台干扰机依式\eqref{eq:simplified-effect}分别产生单机即时效能$e_1,e_2\in[0,0.63]$，本文不额外引入经验协同增益系数，而采用独立互补形式融合联合干扰效能：
 \begin{equation}
-    R_0^{(1)}=R_0^{(2)}=R_0/2.
-\end{equation}
-两台干扰机的名义效能$e_1,e_2$采用具有边际递减特性的有界融合形式
-\begin{equation}
-    e_{\mathrm{joint}}=1-(1-e_1)(1-e_2),
+    e_{\mathrm{joint}}=1-(1-e_1)(1-e_2)\in[0,1].
     \label{eq:dual-jammer-effect}
 \end{equation}
-不额外设置经验性的协同增益系数。QMIX与MAPPO采用相同的单智能体资源可行性约束，在动作选择阶段直接排除剩余资源不足以执行的动作，因此最终测试中不存在资源不足导致的动作回退。
+其中，$(1-e_i)$可视为第$i$台干扰机作用后的雷达未压制残余比例，乘积项代表双机联合作用下的残余比例。式\eqref{eq:dual-jammer-effect}满足两个基本特性：一是当任一干扰机静默（如$e_2=0$）时，严格退化为$e_{\mathrm{joint}}=e_1$，与单机模型一致；二是具有边际收益递减特性——例如当两台干扰机同时以单机效能上限（$e_1=e_2=0.63$，高强度复合干扰作用于跟踪模式）发射时，联合效能仅由$0.63$升至$1-0.37^2=0.8631$，第二台干扰机的边际增量仅为$+0.2331$，但总资源消耗翻倍，从而有助于避免无谓的同步高强度叠加。
 
-上述总资源等分、100种联合离散动作及式\eqref{eq:dual-jammer-effect}所示有界效能融合构成面向算法比较的功能级协同模型；保持总初始资源预算与单干扰机实验一致，旨在排除资源规模变化的影响，使QMIX与MAPPO的比较聚焦于协同决策机制差异。
+资源更新方面，两台干扰机各自按式\eqref{eq:simplified-resource-update}独立扣减：
+\begin{equation}
+    R_{t+1}^{(i)}=\max\bigl(0,R_t^{(i)}-C_t^{(i)}\bigr),\qquad i\in\{1,2\}.
+\end{equation}
+为确保动作满足资源约束，QMIX与MAPPO均在选动作前屏蔽成本超过剩余资源（$C(a)>R_t^{(i)}$）的动作，因此最终测试中动作回退均为0。
 
-\subsection{共享团队奖励}
-
-双干扰机采用单一共享团队奖励，而不为两台干扰机分别设置局部奖励。设两台干扰机在时刻$t$的资源消耗分别为$C_t^{(1)}$和$C_t^{(2)}$，联合效能产生的威胁降低量为$\Delta T_t^{\mathrm{joint}}$，则团队奖励沿用第3章的任务目标对齐结构：
+奖励设计方面，双干扰机共享同一标量团队奖励。设联合效能产生的即时威胁降低量为$\Delta T_t^{\mathrm{joint}}=0.22e_{\mathrm{joint}}$，沿用第3章式\eqref{eq:simplified-reward}的结构定义团队奖励：
 \begin{equation}
 \begin{split}
     r_t^{\mathrm{team}}={}&\Delta T_t^{\mathrm{joint}}
@@ -64,19 +73,84 @@
 \end{split}
     \label{eq:dual-jammer-team-reward}
 \end{equation}
-该标量奖励同时用于QMIX的团队TD目标和MAPPO的团队优势估计。该设置使两台干扰机围绕联合威胁抑制、总资源消耗与任务完成效率优化共同目标，保持QMIX与MAPPO在一致激励条件下的可比性；多智能体信用分配分别由QMIX的价值分解结构与MAPPO的集中式价值网络完成。
+该奖励同时作为QMIX与MAPPO的团队优化目标，两台干扰机共同承担总能耗$C_t^{(1)}+C_t^{(2)}$并共享压制与成功收益。
 
 \section{QMIX与MAPPO协同决策方法}
 
-QMIX采用价值分解思想，为两台干扰机分别建立局部动作价值函数$Q_i$，并利用依赖全局状态的混合网络形成联合动作价值$Q_{\mathrm{tot}}$。混合网络满足对各局部动作价值的单调性约束，从而使集中训练得到的联合价值最大化能够与执行阶段各智能体依据局部价值独立选择动作保持一致。本文采用两套局部Q网络，在训练阶段利用式\eqref{eq:dual-jammer-global-state}所示全局状态完成价值混合，在测试阶段由两台干扰机分别依据式\eqref{eq:dual-jammer-local-observation}所示局部观测选择可行动作。
+\subsection{基于单调值分解的QMIX方法}
 
-MAPPO采用集中式价值评估与分散式策略执行结构\cite{yu2022mappo}。两台干扰机分别由策略网络（Actor）依据各自局部观测产生动作，集中式价值网络（Critic）在训练阶段利用式\eqref{eq:dual-jammer-global-state}所示联合状态信息估计团队价值，以缓解多智能体同时学习带来的非平稳性；测试阶段仅保留各干扰机的分散式Actor进行动作选择。两台Actor使用式\eqref{eq:dual-jammer-team-reward}所示同一团队奖励计算优势，但执行时均不能访问另一台干扰机的剩余资源。QMIX与MAPPO使用完全相同的双干扰机环境、资源预算、动作可行性约束和最终测试样本，因此二者的差异主要来自价值分解与集中式策略优化两类协同学习机制。
+QMIX通过值分解实现集中训练与分散执行\cite{rashid2018qmix}，由以下四部分组成：
+\begin{itemize}
+    \item \textbf{两个独立个体价值网络$Q_1$、$Q_2$}：两台干扰机各自依据7维局部观测对10个动作评分。网络参数不共享，以允许双机形成不同分工（如主攻与辅助）。
+    \item \textbf{混合网络（式\eqref{eq:qmix-mixer}）}：由于训练时仅有一个共享团队奖励，需借助输入为8维全局状态$s_t^{\mathrm{global}}$的混合网络，将个体价值向量$\boldsymbol q_t=[Q_1,Q_2]^\top$合成为团队总分：
+    \begin{equation}
+        Q_{\mathrm{tot}}\bigl(s_t^{\mathrm{global}},\boldsymbol a_t\bigr)
+        =\mathrm{ELU}\Bigl(\boldsymbol q_t^\top\bigl|W_1(s_t^{\mathrm{global}})\bigr|+b_1(s_t^{\mathrm{global}})\Bigr)\bigl|W_2(s_t^{\mathrm{global}})\bigr|
+        +V(s_t^{\mathrm{global}}),
+        \label{eq:qmix-mixer}
+    \end{equation}
+    其中$W_1$、$W_2$、$b_1$和偏置项$V$均由基于全局状态的小网络生成。相较于单层线性加权，两层网络结合$\mathrm{ELU}$非线性激活能够表达边际递减等非线性单调组合关系。
+    \item \textbf{非负权重与单调性（式\eqref{eq:qmix-igm}--\eqref{eq:qmix-argmax}）}：混合权重取绝对值（始终$\ge 0$），且$\mathrm{ELU}$单调递增，从而保证联合价值关于个体动作价值单调不减：
+    \begin{equation}
+        \frac{\partial Q_{\mathrm{tot}}}{\partial Q_i}\ge 0,\qquad i\in\{1,2\}.
+        \label{eq:qmix-igm}
+    \end{equation}
+    其关键作用在于：测试时移除混合网络，两台干扰机各自按式\eqref{eq:dual-jammer-local-observation}选择局部得分最高的可行动作，组合结果恰好等价于团队联合价值最大：
+    \begin{equation}
+        \arg\max_{\boldsymbol a_t} Q_{\mathrm{tot}}\bigl(s_t^{\mathrm{global}},\boldsymbol a_t\bigr)
+        =\Bigl(\arg\max_{a_t^{(1)}\in\mathcal A_t^{(1)}} Q_1(o_t^{(1)},a_t^{(1)}),\;
+        \arg\max_{a_t^{(2)}\in\mathcal A_t^{(2)}} Q_2(o_t^{(2)},a_t^{(2)})\Bigr),
+        \label{eq:qmix-argmax}
+    \end{equation}
+    其中$\mathcal A_t^{(i)}$为第$i$台干扰机当前资源允许的可行动作集合。
+    \item \textbf{目标值估计}：训练时采用Double-DQN方法计算TD目标：先由在线网络选取下一时刻的最优可行动作，再由定期同步的目标网络评估其联合价值，以缓解Q值过估计。
+\end{itemize}
 
-QMIX训练50000个环境交互步，每5000步在200个固定验证回合上评价一次，最终50000步模型在验证阶段入选，验证平均回报为0.453460，成功率为0.770。MAPPO同样训练50000步，并在25000步取得最高验证平均回报0.471997，验证成功率为0.845。
+\subsection{基于集中式价值评价的MAPPO方法}
 
-\section{训练与验证过程}
+MAPPO基于策略优化实现集中训练与分散执行\cite{yu2022mappo}，由以下四部分组成：
+\begin{itemize}
+    \item \textbf{两个独立策略网络（Actor）}：两台干扰机各自依据7维局部观测$o_t^{(i)}$（式\eqref{eq:dual-jammer-local-observation}）输出10个动作的选择概率，并将超出剩余资源的不可行动作概率压至0。网络参数不共享，以允许双机形成不同分工。
+    \item \textbf{一个共享集中式价值网络（Critic）}：仅在训练阶段启用，依据8维全局状态$s_t^{\mathrm{global}}$（式\eqref{eq:dual-jammer-global-state}）估计当前状态的期望收益基准$V_\phi(s_t^{\mathrm{global}})$。在此基础上，结合团队奖励$r_t^{\mathrm{team}}$与该基准值，采用GAE计算并标准化得到一个团队共享优势$\hat A_t$，用于衡量当前联合动作相对于平均水平的表现：$\hat A_t>0$时提高对应动作概率，$\hat A_t<0$时降低对应概率。
+    \item \textbf{联合截断策略更新（式\eqref{eq:mappo-ratio}--\eqref{eq:mappo-clip}）}：将单机PPO的截断目标分别应用于两台干扰机并取平均。先计算第$i$台干扰机新旧策略对同一动作的概率比
+    \begin{equation}
+        \rho_t^{(i)}(\theta_i)=\frac{\pi_{\theta_i}\bigl(a_t^{(i)}\mid o_t^{(i)}\bigr)}{\pi_{\theta_i^{\mathrm{old}}}\bigl(a_t^{(i)}\mid o_t^{(i)}\bigr)},
+        \label{eq:mappo-ratio}
+    \end{equation}
+    再构建联合策略损失：
+    \begin{equation}
+        \mathcal L_{\mathrm{clip}}(\theta_1,\theta_2)
+        =-\frac{1}{2}\sum_{i=1}^{2}\mathbb E_t\Bigl[\min\Bigl(\rho_t^{(i)}\hat A_t,\;\operatorname{clip}\bigl(\rho_t^{(i)},1-\epsilon,1+\epsilon\bigr)\hat A_t\Bigr)\Bigr],
+        \label{eq:mappo-clip}
+    \end{equation}
+    其中$\epsilon=0.20$，将概率比限制在$[0.8,1.2]$内，防止单步策略更新幅度过大。
+    \item \textbf{训练与执行流程}：训练时同步更新双机Actor与Critic；测试时移除Critic，两台干扰机仅保留各自Actor独立决策。
+\end{itemize}
 
-图\ref{fig:windows-cuda-qmix-training}采用100回合移动平均展示QMIX的训练回报变化，图\ref{fig:windows-cuda-mappo-optimization}展示MAPPO策略损失（policy loss）与价值损失（value loss）随环境交互步数的变化趋势，最终模型选择统一依据图\ref{fig:windows-cuda-dual-validation}所示的独立验证结果完成。
+\section{训练配置与验证过程}
+
+表\ref{tab:dual_algo_comparison}汇总了两类方法的主要结构与参数配置。二者在环境动力学、资源预算、可行动作掩码与训练预算上完全一致，性能差异主要反映了两类协同学习机制在当前基准下的表现差异。
+
+\begin{table}[htbp]
+\centering
+\caption{双干扰机QMIX与MAPPO的核心结构与关键训练配置对比}
+\label{tab:dual_algo_comparison}
+\small
+\begin{tabular}{p{3.0cm}p{4.8cm}p{4.8cm}}
+\toprule
+配置项 & QMIX（单调值分解） & MAPPO（集中式评价策略优化） \\
+\midrule
+学习范式 & 离策略值函数分解（Double-DQN 目标） & 同策略近端策略优化（PPO-Clip + GAE） \\
+分散执行网络 & 双独立个体 Q 网络（$7\to128\to128\to10$，ReLU） & 双独立 Actor（$7\to128\to128\to10$，Tanh） \\
+集中训练模块 & 全局状态单调混合超网络（隐层维度 32） & 集中式 Critic（$8\to128\to128\to1$，Tanh） \\
+可行动作约束 & 掩码过滤不可行动作 & 不可行动作 logit 置$-10^9$ \\
+主要优化参数 & $\gamma=0.99$，$\mathrm{lr}=3\times10^{-4}$，梯度裁剪 10.0 & $\gamma=0.99$，$\lambda=0.95$，$\epsilon=0.20$，$\mathrm{lr}=3\times10^{-4}$，梯度裁剪 0.50 \\
+训练与验证预算 & 50000 交互步；每 5000 步 200 回合验证 & 50000 交互步；每 5000 步 200 回合验证 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+图\ref{fig:windows-cuda-qmix-training}采用100回合移动平均展示QMIX的训练回报变化，图\ref{fig:windows-cuda-mappo-optimization}展示MAPPO策略损失与价值损失随环境交互步数的变化趋势，最终模型选择统一依据图\ref{fig:windows-cuda-dual-validation}所示的独立验证结果完成。
 
 \begin{figure}[htbp]
     \centering
@@ -88,11 +162,11 @@ QMIX训练50000个环境交互步，每5000步在200个固定验证回合上评�
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.88\textwidth]{figures/windows_cuda_mappo_training_optimization.pdf}
-    \caption{双干扰机MAPPO的训练优化诊断}
+    \caption{双干扰机MAPPO的训练损失曲线}
     \label{fig:windows-cuda-mappo-optimization}
 \end{figure}
 
-图\ref{fig:windows-cuda-dual-validation}给出QMIX与MAPPO的验证回报曲线。可以看到，两种方法均在独立验证集上进行模型选择，而不是直接使用训练末端模型。图\ref{fig:windows-cuda-dual-return}和图\ref{fig:windows-cuda-dual-success}分别给出最终平均回报和成功率。
+图\ref{fig:windows-cuda-dual-validation}给出QMIX与MAPPO的验证回报曲线。可以看到，两种方法均在独立验证集上进行模型选择，而不是直接使用训练末端模型；其中，MAPPO在25000步即达到最高验证平均回报0.471997（成功率0.845）并入选；QMIX随探索推进爬升较缓且存在较大验证波动，最终在50000步检查点入选（验证平均回报0.453460，成功率0.770）。
 
 \begin{figure}[htbp]
     \centering
@@ -100,6 +174,25 @@ QMIX训练50000个环境交互步，每5000步在200个固定验证回合上评�
     \caption{QMIX与MAPPO的验证回报曲线}
     \label{fig:windows-cuda-dual-validation}
 \end{figure}
+
+\section{最终测试结果与协同机制分析}
+
+\begin{table}[htbp]
+\centering
+\caption{双干扰机QMIX与MAPPO的最终测试结果}
+\label{tab:dual_jammer_results}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+策略 & 平均回报 & 成功率 & 最大步数比例 & 平均任务长度 & 平均资源消耗 & 动作回退 \\
+\midrule
+QMIX  & 0.347612 & 0.712 & 0.288 & 33.713 & 0.566477 & 0.000 \\
+MAPPO & \textbf{0.460767} & \textbf{0.849} & \textbf{0.151} & \textbf{18.660} & \textbf{0.399193} & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+由于两类方法均施加了资源可行性掩码，测试阶段的动作回退均为0。图\ref{fig:windows-cuda-dual-return}和图\ref{fig:windows-cuda-dual-success}分别给出1000回合独立测试集的最终平均回报和成功率。
 
 \begin{figure}[htbp]
     \centering
@@ -115,29 +208,10 @@ QMIX训练50000个环境交互步，每5000步在200个固定验证回合上评�
     \label{fig:windows-cuda-dual-success}
 \end{figure}
 
-\section{最终测试结果与分析}
-
-\begin{table}[htbp]
-\centering
-\caption{双干扰机QMIX与MAPPO的最终测试结果}
-\label{tab:dual_jammer_results}
-\small
-\begin{tabular}{lrrrrrr}
-\toprule
-策略 & 平均回报 & 成功率 & 最大步数比例 & 平均任务步数 & 平均资源消耗 & 动作回退 \\
-\midrule
-QMIX  & 0.347612 & 0.712 & 0.288 & 33.713 & 0.566477 & 0.000 \\
-MAPPO & \textbf{0.460767} & \textbf{0.849} & \textbf{0.151} & \textbf{18.660} & \textbf{0.399193} & 0.000 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-MAPPO相对QMIX的平均回报差为0.113155，95\%配对自助置信区间为$[0.060698,0.163229]$；成功率差为0.137，区间为$[0.107,0.166]$；最大步数比例差为$-0.137$，区间为$[-0.166,-0.107]$；平均任务长度差为$-15.053$步，区间为$[-17.502,-12.433]$；资源消耗差为$-0.167284$，区间为$[-0.185423,-0.147753]$。上述区间均不包含0，表明在当前测试条件下，MAPPO在平均回报、成功率、任务长度和资源消耗方面均显著优于QMIX。
-
-从协同机制角度看，QMIX通过局部动作价值的单调混合实现分散执行，结构较为明确，但联合价值受限于单调可分解假设；MAPPO则在训练阶段由集中式Critic利用联合状态评估两台干扰机的协同行为，再由分散式Actor完成执行，因此在本文双干扰机功能级环境中取得了更高的验证与测试性能。
+在1000个独立配对测试回合上，MAPPO相对QMIX的平均回报差为$+0.113155$，2000次配对自助法95\%置信区间为$[0.060698,0.163229]$；任务成功率差为$+0.137$（即提升13.7个百分点），95\%置信区间为$[0.107,0.166]$；最大步数超时比例差为$-0.137$，区间为$[-0.166,-0.107]$；平均任务长度差为$-15.053$步（缩短44.7\%），区间为$[-17.502,-12.433]$；平均总资源消耗差为$-0.167284$（节省29.5\%），区间为$[-0.185423,-0.147753]$。上述5项指标的95\%置信区间均不包含0，表明在当前独立测试条件下，MAPPO在平均回报、任务成功率、平均任务长度与资源消耗上均显著优于QMIX。
 
 \section{本章小结}
 
-本章将前述单干扰机决策问题扩展为双干扰机协同决策问题。在沿用单雷达状态演化模型与相同总初始资源预算的条件下，两台干扰机分别维护独立资源并联合影响雷达状态，形成100种联合离散动作组合。本文比较了QMIX与MAPPO两种CTDE方法：两台干扰机分散执行时均使用7维局部观测，集中训练阶段则使用包含双方资源的8维全局状态，并共享同一团队奖励；前者通过局部动作价值分解和单调混合形成联合价值，后者采用分散式Actor与集中式Critic进行策略优化。
+本章将单干扰机决策问题扩展为双干扰机协同场景。两台干扰机平分总初始资源并各自管理剩余预算，各自从10个离散动作中独立决策（联合动作共100种组合）。在共享团队奖励与一致动作掩码下，本文对比了QMIX与MAPPO两种CTDE方法，二者均在训练阶段利用8维全局状态，而在执行阶段仅依赖各自的7维局部观测。
 
-独立测试结果表明，MAPPO取得0.460767的平均回报和0.849的成功率，高于QMIX的0.347612和0.712，同时具有更短的任务过程和更低的资源消耗。下一章进一步将雷达由固定环境的一部分提升为具有独立抗干扰动作的决策主体，研究单干扰机与自适应雷达之间的零和对抗学习问题。
+独立配对测试及95\%配对自助置信区间检验表明，MAPPO以0.460767的平均回报、84.9\%的任务成功率、18.660步的平均任务长度和0.399193的平均资源消耗，在上述各项指标上均显著优于QMIX（0.347612、71.2\%、33.713步、0.566477）。下一章将进一步把雷达由固定环境的一部分提升为具有独立抗干扰动作的决策主体，研究单干扰机与自适应雷达之间的零和对抗学习问题。

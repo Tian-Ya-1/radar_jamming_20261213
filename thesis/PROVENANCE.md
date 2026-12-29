@@ -11,7 +11,7 @@ This branch is a working-tree cleanup only. It does not alter any experiment, nu
 
 ## Active thesis content
 
-`main.tex` compiles only the following active chapters:
+`main.tex` compiles the following 13 chapters:
 
 1. `chapter1.tex`
 2. `chapter2.tex`
@@ -20,21 +20,25 @@ This branch is a working-tree cleanup only. It does not alter any experiment, nu
 5. `chapter5_reward_aligned.tex`
 6. `chapter6_reward_aligned.tex`
 7. `chapter7_single_radar_game.tex`
-8. `chapter8_reward_aligned.tex`
+8. `chapter8_dual_radar_game.tex`
+9. `chapter9_team_radar_game.tex`
+10. `chapter10_general_sum_game.tex`
+11. `chapter11_posg_game.tex`
+12. `chapter12_stackelberg_game.tex`
+13. `chapter13_conclusion.tex`
 
-The active front matter uses only the reward-aligned Chinese/English abstracts, declaration, and symbols file.
+The active front matter includes the declaration, reward-aligned Chinese and English abstracts, and symbols file. The back matter includes the achievements and acknowledgements files.
 
-## Active formal figures
+## Windows/CUDA formal figures for Chapters 4--7
 
 All experiment figures below are copied byte-for-byte from `research/windows-cuda-psro-v0.2/local_runs/figures/` and are stored as PDF for LaTeX inclusion:
 
-- `windows_cuda_time_q_training_return.pdf`
-- `windows_cuda_time_q_validation.pdf`
 - `windows_cuda_mdp_deep_training_return.pdf`
 - `windows_cuda_mdp_validation.pdf`
-- `windows_cuda_mdp_final_return.pdf`
+- `windows_cuda_mdp_hybrid_validation_return.png`
 - `windows_cuda_pomdp_deep_training_return.pdf`
 - `windows_cuda_pomdp_validation.pdf`
+- `windows_cuda_pomdp_hybrid_validation_return.png`
 - `windows_cuda_pomdp_final_return.pdf`
 - `windows_cuda_mdp_hybrid_training_return.pdf`
 - `windows_cuda_pomdp_hybrid_training_return.pdf`
@@ -47,10 +51,11 @@ All experiment figures below are copied byte-for-byte from `research/windows-cud
 - `windows_cuda_selfplay_crossplay.pdf`
 - `windows_cuda_psro_br_checkpoint_selection.pdf`
 - `windows_cuda_psro_restricted_game_value.pdf`
+- `windows_cuda_psro_robustness_and_actions.pdf`
 - `windows_cuda_psro_final_crossplay.pdf`
 - `windows_cuda_psro_final_closure.pdf`
 
-The Self-Play and PSRO checkpoint-selection figures are selection summaries, not reconstructed full training curves. The frozen formal delivery contains selected checkpoint metadata but not every intermediate validation checkpoint sequence.
+Additional figures for Chapters 8--12 are maintained alongside their chapter sources under `thesis/figures/` and `thesis/markdown/figures/`. The Self-Play and PSRO checkpoint-selection figures are selection summaries, not reconstructed full training curves. The frozen formal delivery contains selected checkpoint metadata but not every intermediate validation checkpoint sequence.
 
 ## Removed from the clean working tree
 

@@ -28,7 +28,8 @@
 \RequirePackage{enumitem}
 \RequirePackage{algorithm}
 \RequirePackage{algpseudocode}
-\RequirePackage[strings]{underscore}
+% Do not load `underscore`: active `_` can collide with hyperref/biblatex in
+% `\label`/`\ref` and `.aux` `\newlabel` keys on TeX Live 2023.
 \RequirePackage{xcolor}
 \RequirePackage{caption}
 \RequirePackage{subcaption}

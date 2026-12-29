@@ -3,9 +3,9 @@
 
 \section{引言}
 
-雷达干扰决策是一类典型的序贯决策问题：智能体在每个决策时刻根据当前环境信息选择干扰动作，动作不仅产生即时干扰效果和资源消耗，还会影响雷达后续工作状态、剩余资源以及未来可获得的累积收益。为了避免直接从部分可观测模型切入而造成概念混淆，本章按照“完全可观测马尔可夫决策过程（Markov decision process，MDP）--部分可观测马尔可夫决策过程（partially observable Markov decision process，POMDP）--强化学习求解方法”的顺序展开。首先说明状态、动作、转移与奖励如何构成MDP；随后分析非合作雷达对抗中完全可观测假设的局限，并由MDP自然扩展到POMDP；最后介绍Q-learning、DQN、PPO、LSTM-PPO以及双干扰机研究所采用的QMIX与MAPPO理论基础。
+雷达干扰决策是一类典型的序贯决策问题：智能体在每个决策时刻根据当前环境信息选择干扰动作，动作不仅产生即时干扰效果和资源消耗，还会影响雷达后续工作状态、剩余资源以及未来可获得的累积收益。本章依次介绍完全可观测马尔可夫决策过程（Markov decision process，MDP）、部分可观测马尔可夫决策过程（partially observable Markov decision process，POMDP）以及常用的强化学习求解方法。首先说明状态、动作、转移与奖励如何构成MDP；随后分析非合作雷达对抗中完全可观测假设的局限，并由MDP自然扩展到POMDP；最后介绍DQN、PPO、LSTM-PPO以及双干扰机研究所采用的QMIX与MAPPO理论基础。
 
-\section{雷达干扰序贯决策要素}
+\section{雷达干扰决策的基本要素}
 
 本文首先面向单部多功能雷达研究单智能体干扰决策问题，并在第6章沿用相同的雷达状态演化规律与初始资源预算，将决策主体扩展为两台协同干扰机。雷达在不同工作模式之间随机演化，干扰智能体从有限动作集合中选择干扰样式和资源等级，环境据此更新雷达模式、威胁程度和剩余资源，并推进归一化时间，随后返回奖励。
 
@@ -14,14 +14,14 @@
     s_t = \bigl(m_t,T_t,R_t,\tau_t\bigr),
     \label{eq:internal-state}
 \end{equation}
-其中，$m_t$为雷达工作模式；$T_t\in[0,1]$为归一化威胁程度；$R_t\in[0,1]$为剩余干扰资源；$\tau_t$为归一化时间。网络输入中将$m_t$展开为4维独热（one-hot）编码向量，因此完全可观测MDP的策略输入总维数为7。
+其中，$m_t$为雷达工作模式；$T_t\in[0,1]$为归一化威胁程度；$R_t\in[0,1]$为剩余干扰资源；$\tau_t$为归一化时间。网络输入中将4类雷达模式$m_t$编码为4维独热（one-hot）向量，因此完全可观测MDP的策略输入总维数为7。
 
-动作集合记为$\mathcal{A}$。本文把动作抽象为“干扰样式--强度等级”的有限组合，并额外设置不实施干扰动作。环境在执行动作$a_t$后产生下一状态和即时奖励：
+动作集合记为$\mathcal{A}$。本文把动作抽象为干扰样式与强度等级的有限组合，并额外设置不实施干扰动作。环境在执行动作$a_t$后产生下一状态和即时奖励：
 \begin{equation}
     s_{t+1}\sim P(\cdot\mid s_t,a_t),\qquad
     r_t=R(s_t,a_t,s_{t+1}).
 \end{equation}
-奖励综合反映威胁下降、资源消耗、高威胁状态风险、成功终止和时间成本等因素，其中成功奖励与逐步时间成本使累计回报同时体现任务成功率与完成效率，从而在有限资源与动态状态转移约束下优化长期累积收益。
+奖励综合反映威胁下降、资源消耗、高威胁状态风险、成功终止和时间成本等因素，其中成功奖励与逐步时间成本使平均回报同时体现任务成功率与完成效率，从而在有限资源与动态状态转移约束下优化长期累积收益。
 
 \section{马尔可夫决策过程}
 
@@ -46,6 +46,7 @@
 \begin{equation}
     s_t\xrightarrow{\pi(a_t\mid s_t)}a_t
     \xrightarrow{P,R}(r_t,s_{t+1}).
+    \label{eq:mdp-interaction}
 \end{equation}
 对于雷达干扰问题，这意味着智能体能够直接获得当前雷达真实工作模式、威胁程度、剩余资源和归一化时间，而不需要先进行状态识别或信念估计。
 
@@ -53,14 +54,14 @@
 
 从时刻$t$开始的折扣回报定义为
 \begin{equation}
-    G_t=\sum_{k=0}^{\infty}\gamma^k r_{t+k}.
+    G_t=\sum_{k=0}^{\infty}\gamma^k r_{t+k},
 \end{equation}
-策略$\pi$的状态价值函数和动作价值函数分别为
+其中折扣因子$\gamma\in[0,1)$权衡即时收益与远期收益：$\gamma\to 0$时智能体仅关注当前步回报，趋近短视贪心；$\gamma\to 1$时远期收益权重增大，更利于跨多步统筹资源与压制节奏（本文所有实验均取$\gamma=0.99$）。策略$\pi$的状态价值函数和动作价值函数分别为
 \begin{align}
     V^{\pi}(s)&=\mathbb{E}_{\pi}[G_t\mid S_t=s],\\
-    Q^{\pi}(s,a)&=\mathbb{E}_{\pi}[G_t\mid S_t=s,A_t=a].
+    Q^{\pi}(s,a)&=\mathbb{E}_{\pi}[G_t\mid S_t=s,A_t=a],
 \end{align}
-它们满足Bellman期望方程：
+分别度量在状态$s$下遵循策略$\pi$、或在状态$s$执行动作$a$后再遵循策略$\pi$所能获得的期望累积折扣回报。它们满足Bellman期望方程：
 \begin{align}
     V^{\pi}(s)
     &=\sum_a\pi(a\mid s)\sum_{s'}P(s'\mid s,a)
@@ -69,57 +70,58 @@
     &=\sum_{s'}P(s'\mid s,a)
       \left[R(s,a,s')+\gamma\sum_{a'}\pi(a'\mid s')Q^{\pi}(s',a')\right].
 \end{align}
+上述递归关系的直观含义是：当前状态的长期价值等于单步期望即时奖励与折现后的下一状态期望价值之和。
 
 最优价值函数定义为
 \begin{equation}
     Q^*(s,a)=\max_{\pi}Q^{\pi}(s,a),
 \end{equation}
-并满足Bellman最优方程
+将Bellman期望方程中对下一动作的策略加权替换为贪心最大化，即得Bellman最优方程：
 \begin{equation}
     Q^*(s,a)=\sum_{s'}P(s'\mid s,a)
     \left[R(s,a,s')+\gamma\max_{a'}Q^*(s',a')\right].
     \label{eq:bellman-optimal}
 \end{equation}
-表格型Q-learning和DQN均可视为对式\eqref{eq:bellman-optimal}的采样近似，只是前者显式存储Q表，后者使用神经网络逼近动作价值函数。
+DQN可视为对式\eqref{eq:bellman-optimal}的采样近似，使用神经网络逼近动作价值函数。
 
 \subsection{雷达干扰问题的MDP映射}
 
-将雷达干扰决策映射为MDP时，需要保证状态表示覆盖环境推进、资源约束、有限时域和终止判定所需的信息。本文简化模型中，真实模式决定主要任务语义并参与动作条件模式转移，剩余资源决定动作可执行性，归一化时间刻画有限时域；归一化威胁$T_t$则作为当前功能状态在干扰作用与过程扰动下形成的连续风险表征，并用于策略输入和成功判定。因此，本文的完全可观测状态由真实模式、威胁程度、剩余资源和归一化时间组成，展开为4维模式独热编码向量后形成7维策略输入。
+将雷达干扰决策映射为MDP时，需要保证状态表示覆盖状态演化、资源约束、有限时域和终止判定所需的全部信息。在本文构建的功能级模型中，真实模式表征雷达当前工作阶段并主导动作条件下的模式转移，剩余资源决定动作可执行性，归一化时间刻画有限时域，归一化威胁$T_t$则反映当前模式在干扰作用与过程噪声下的连续风险水平并用于成功判定。上述四项构成完全可观测状态，将4类模式编码为4维独热向量后，与其余3个标量共同形成7维策略输入。
 
-多功能雷达状态转移和任务调度具有随机性，已有研究常使用马尔可夫链、半马尔可夫模型或随机状态图描述雷达工作行为\cite{visnevski2003,visnevski2007,zhubakun2022markov}。在本文模型中，模式转移概率构成环境动力学的一部分，干扰动作通过抽象干扰效果影响威胁和后续模式演化，并同时消耗有限资源。只要当前状态包含这些动力学所需的变量，随机环境仍然属于MDP。
+多功能雷达的状态转移和任务调度具有随机性，已有研究常使用马尔可夫链、半马尔可夫模型或随机状态图描述雷达工作行为\cite{visnevski2003,visnevski2007,zhubakun2022markov}。在本文模型中，模式转移概率构成环境动力学的一部分，干扰动作通过即时干扰效能影响威胁水平与后续模式演化，并同步消耗有限资源。只要当前状态完整包含上述动力学所需变量，随机环境仍满足MDP定义。
 
-完全可观测MDP具有清晰的理论边界：若状态表示充分，则历史状态在给定当前状态后不再是预测未来所必需的信息。因此，前馈策略$\pi(a_t\mid s_t)$理论上已经能够表达最优马尔可夫策略，循环神经网络提供的历史记忆主要用于函数逼近或训练过程中的表示学习，而不是弥补状态缺失。这一点也是本文设置MDP与LSTM-PPO对照实验的重要原因。
+在完全可观测MDP中，只要当前状态已满足马尔可夫充分性，历史轨迹便不再提供额外预测信息。因此，前馈策略$\pi(a_t\mid s_t)$理论上已足以表达最优策略，引入循环神经网络并不具备弥补状态缺失的理论动机；这也是本文在第4章将LSTM-PPO与前馈PPO并列对照的重要原因。
 
 \section{从MDP扩展到POMDP}
 
 \subsection{完全可观测假设的局限}
 
-在真实非合作雷达对抗中，干扰方通常无法直接读取雷达内部任务、调度队列和真实工作模式，只能依据截获信号、识别结果和态势信息进行推断。观测还可能受到噪声、漏检、误分类、参数测量误差和侦察时延影响。因此，即使环境内部状态$s_t$满足马尔可夫性质，智能体实际获得的$o_t$也不等于$s_t$。
+在真实非合作雷达对抗中，干扰方通常无法直接获取雷达内部任务队列和真实工作模式，只能依据截获信号、模式识别结果与态势信息进行推断；同时，侦察观测还会受到噪声、漏检、误分类、参数测量误差及侦察时延等因素影响。因此，即使环境内部状态$s_t$满足马尔可夫性质，智能体实际获得的观测$o_t$也往往不等于真实状态$s_t$。
 
-若直接把带噪观测当作真实状态，可能出现观测混叠：不同真实状态产生相似观测，而相同观测对应的最优动作不同。此时策略仅依据当前$o_t$决策会丢失历史信息，过程对智能体而言不再满足简单的马尔可夫性。为描述这一问题，需要在MDP基础上增加观测空间和观测模型。
+若直接将带噪观测视为真实状态，容易出现\textbf{观测混叠}现象，即不同真实状态映射到相同或相近的观测，而其对应的最优动作却并不相同。此时仅依据单步观测$o_t$难以准确区分真实状态，需要借助历史信息辅助推断，决策过程对智能体而言不再满足马尔可夫性。为刻画这一不完备信息条件，需在MDP基础上引入观测空间与观测模型。
 
 \subsection{POMDP形式化描述}
 
-POMDP可表示为
+POMDP可形式化为七元组
 \begin{equation}
     \mathcal{P}=\langle
     \mathcal{S},\mathcal{A},P,R,\mathcal{O},Z,\gamma
     \rangle,
     \label{eq:pomdp-tuple}
 \end{equation}
-其中前四项与MDP相同，$\mathcal{O}$为观测空间，$Z(o\mid s)$为观测概率。交互过程变为
+其中$\mathcal{S}$、$\mathcal{A}$、$P$、$R$和$\gamma$的含义与式\eqref{eq:mdp-tuple}中的MDP五元组相同；新增的$\mathcal{O}$为观测空间，$Z(o\mid s)$为观测概率分布（即真实状态为$s$时产生观测$o$的条件似然）。由此，环境交互过程由式\eqref{eq:mdp-interaction}扩展为
 \begin{equation}
     s_t\xrightarrow{Z}o_t
     \xrightarrow{\pi}a_t
     \xrightarrow{P,R}(r_t,s_{t+1}).
 \end{equation}
-智能体不能直接访问$s_t$，只能利用观测历史
+由于智能体无法直接访问真实状态$s_t$，决策通常依赖截至时刻$t$的交互历史
 \begin{equation}
     h_t=(o_0,a_0,r_0,o_1,\ldots,a_{t-1},r_{t-1},o_t)
 \end{equation}
-或其压缩表示进行决策。
+或其压缩表示（如信念状态或循环网络隐状态）。
 
-本文部分可观测环境向策略提供4维模式置信观测向量、带噪威胁估计、剩余资源和归一化时间，共7维观测。环境内部真实模式和真实威胁仅用于状态演化和离线分析，不进入策略输入。这种真实状态与策略观测的区分，是部分可观测实验成立的基本条件。
+在本文构建的部分可观测环境中，策略输入仍保持7维，由4维模式置信观测向量、带噪威胁估计以及精确已知的自身剩余资源和归一化时间组成；环境内部的真实模式与真实威胁仅用于状态演化和离线分析，不进入策略输入。这种对真实状态与策略观测的严格隔离，保证了部分可观测实验符合非合作信息约束。
 
 \subsection{信念状态与贝叶斯更新}
 
@@ -127,34 +129,35 @@ POMDP的一个标准充分统计量是信念状态
 \begin{equation}
     b_t(s)=P(s_t=s\mid h_t),
 \end{equation}
-它表示在已有历史条件下真实状态的后验概率分布。若已知转移模型和观测模型，信念可通过贝叶斯滤波更新：
+它表示在已有完整历史$h_t$条件下真实状态为$s$的后验概率分布，从而把不断增长的历史序列压缩为固定维度的概率向量。若已知转移模型$P$和观测模型$Z$，信念分布按先预测、再修正两步执行贝叶斯滤波更新：
 \begin{equation}
     \tilde b_{t+1}(s')=\sum_s P(s'\mid s,a_t)b_t(s),
+    \label{eq:belief-predict}
 \end{equation}
 \begin{equation}
     b_{t+1}(s')=\eta Z(o_{t+1}\mid s')\tilde b_{t+1}(s'),
     \label{eq:belief-update}
 \end{equation}
-其中$\eta$为归一化系数。信念空间通常是连续的，即使真实状态集合有限，精确求解也可能具有较高计算复杂度。
+其中，式\eqref{eq:belief-predict}为\textbf{预测步}，依据上一刻信念$b_t(s)$与当前动作$a_t$对所有可能前序状态转移加权求和，得到未见新观测前的先验分布$\tilde b_{t+1}(s')$；式\eqref{eq:belief-update}为\textbf{更新步}，利用新观测$o_{t+1}$的似然$Z(o_{t+1}\mid s')$对先验分布加权（与新观测吻合的状态权重上升、矛盾者下降），并乘以归一化系数$\eta=\bigl[\sum_{s'}Z(o_{t+1}\mid s')\tilde b_{t+1}(s')\bigr]^{-1}$确保$\sum_{s'}b_{t+1}(s')=1$。由于信念空间是连续的概率分布集合，即便真实状态集有限，精确求解仍面临较高计算复杂度。
 
 冯路为等将未知雷达状态建模为POMDP，并使用样本信念分布与贝叶斯更新进行干扰决策\cite{feng2023pomdp}；Jiang等也从认知雷达抗干扰角度研究了POMDP策略\cite{jiang2017pomdp}。这些工作说明，信念表示能够把状态识别不确定性显式带入决策，而不是在决策前强制输出单一确定类别。
 
-需要说明的是，本文实际输入策略的4维模式向量是由当前模式识别结果及其误识别概率构造的模式置信观测编码，并未按式\eqref{eq:belief-update}结合完整历史进行贝叶斯后验递推，因此不属于严格意义上的POMDP信念状态；该软观测表示直接向策略提供当前识别结果的不确定性信息。
+需要说明的是，本文输入策略的4维模式置信观测向量由当前单步识别结果与误识别概率直接构造，并未按式\eqref{eq:belief-predict}--\eqref{eq:belief-update}结合完整历史执行贝叶斯后验递推，因此不属于严格意义上的信念状态，而是用于保留单步识别不确定性的软观测表示。
 
 \subsection{历史信息与时序策略}
 
-当精确转移模型或观测模型未知时，可以利用神经网络从历史序列中学习隐状态。设循环编码器为
+当精确转移模型或观测模型未知时，可利用循环神经网络从历史序列中学习压缩隐状态。设循环编码器参数为$\psi$、时刻$t$的隐状态为$h_t^{\mathrm{RNN}}$，其递推更新为
 \begin{equation}
     h_t^{\mathrm{RNN}}=f_{\psi}(o_t,h_{t-1}^{\mathrm{RNN}}),
 \end{equation}
-策略和价值函数写为
+对应的策略网络（参数$\theta$）与价值网络（参数$\phi$）分别写为
 \begin{equation}
     \pi_{\theta}(a_t\mid h_t^{\mathrm{RNN}}),\qquad
     V_{\phi}(h_t^{\mathrm{RNN}}).
 \end{equation}
-LSTM或GRU可通过门控机制保留较长时间尺度的信息；注意力与Transformer则能够对历史观测进行选择性聚合。国内已有研究将LSTM与PPO、先验知识结合用于智能干扰决策\cite{zhang2024pklstmppo}，也有工作使用Mask-TIT等结构处理连续观测和动作先验\cite{lou2024masktit}。这些方法的共同动机是：当前观测不足时，历史能够帮助推断潜在雷达状态。
+LSTM或GRU可通过门控机制保留较长时间尺度的信息；注意力与Transformer则能够对历史观测进行选择性聚合。国内已有研究将LSTM与PPO、先验知识结合用于智能干扰决策\cite{zhang2024pklstmppo}，也有工作使用Mask-TIT等结构处理连续观测和动作先验\cite{lou2024masktit}。这些方法的共同动机是：当单步观测不足以确定真实状态时，历史序列有助于推断潜在雷达模式。
 
-然而，部分可观测环境并不必然使循环网络优于前馈策略：当当前观测接近充分统计量、观测噪声较大或循环网络优化受限时，时序记忆未必带来性能增益。因此，本文将LSTM-PPO作为时序记忆对照基线，以实证比较其在MDP与POMDP条件下的表现差异。
+然而，部分可观测环境并不必然使循环网络优于前馈策略：当单步观测已接近充分统计量、观测噪声较大或循环网络优化受限时，时序记忆未必带来性能增益。因此，本文将LSTM-PPO作为时序记忆对照基线，以实证比较其在MDP与POMDP条件下的表现差异。
 
 \subsection{本文MDP与POMDP实验的关系}
 
@@ -164,51 +167,38 @@ LSTM或GRU可通过门控机制保留较长时间尺度的信息；注意力与T
 \end{equation}
 \begin{equation}
     \text{POMDP: }a_t\sim\pi(\cdot\mid o_t)\quad
-    \text{或}\quad a_t\sim\pi(\cdot\mid h_t).
+    \text{或}\quad a_t\sim\pi(\cdot\mid h_t),
 \end{equation}
-当前MDP与POMDP的策略输入均为7维。MDP使用真实模式独热编码、真实威胁、剩余资源和归一化时间；POMDP使用模式置信观测向量、带噪威胁估计、剩余资源和归一化时间。两类场景共享相同的底层状态转移、干扰效能、资源、奖励与终止机制，模型定义层面的结构差别主要体现在观测算子。
-
-需要说明的是，即使采用相同编号的随机试验，两类场景也可能因观测模型额外产生随机采样而形成不同的逐步轨迹。因此，跨MDP与POMDP场景的数值变化主要用于描述性比较，算法间的统计检验则在各自相同场景与测试条件下进行。
-
-\section{Q-learning算法}
-
-Q-learning是典型的无模型、离策略时序差分方法，其更新公式为
-\begin{equation}
-Q(s_t,a_t)\leftarrow Q(s_t,a_t)
-+\alpha\left[r_t+\gamma\max_a Q(s_{t+1},a)-Q(s_t,a_t)\right],
-\label{eq:qlearning-update}
-\end{equation}
-其中$\alpha$为学习率。训练时通常使用$\epsilon$-greedy策略，在概率$\epsilon$下随机探索，在概率$1-\epsilon$下选择当前价值最大的动作。Q-learning结构简单、可解释性强，是国内早期认知雷达和智能干扰决策研究的主要方法之一\cite{liyunjie2015,xing2018,zhangzhu2020q}。
-
-本文将Q-learning作为完全可观测MDP下的有限状态表格基线。MDP条件下使用真实模式，并将威胁、剩余资源和归一化时间分别离散到有限区间，构造$s_t^Q=(m_t,\mathrm{threat\ bin},\mathrm{resource\ bin},\mathrm{time\ bin})$四元Q表键。POMDP条件下不再设置表格Q-learning，原因在于将连续模式置信向量压缩为单一类别会丢失观测不确定性，而对连续置信向量直接离散化则会造成状态空间维数膨胀。上述离散化方式在控制Q表规模的同时保留了有限时域决策所需的时间信息，使Q-learning作为经典的离散对照基线。
+其中前馈策略（如DQN、PPO）依据单步观测$o_t$决策，循环策略（LSTM-PPO）则通过循环隐状态利用历史观测序列进行决策。两类场景的策略输入均为7维：MDP使用真实模式独热编码、真实威胁、剩余资源和归一化时间；POMDP使用模式置信观测向量、带噪威胁估计、剩余资源和归一化时间。两类场景共享相同的底层状态转移、干扰效能、资源、奖励与终止机制，唯一结构差异在于观测生成方式。
 
 \section{DQN算法}
 
-DQN使用参数为$\theta$的神经网络$Q_{\theta}(o,a)$逼近动作价值函数，通过经验回放降低连续样本相关性，并使用目标网络提高训练稳定性\cite{mnih2015}。其时序差分目标为
+DQN使用参数为$\theta$的神经网络$Q_{\theta}(o,a)$逼近动作价值函数，通过经验回放降低连续样本相关性，并使用周期同步的目标网络提高训练稳定性\cite{mnih2015}。其时序差分目标为
 \begin{equation}
     y_t=r_t+\gamma(1-d_t)\max_{a'}Q_{\theta^-}(o_{t+1},a'),
 \end{equation}
-其中$d_t$表示当前试验回合是否终止，$\theta^-$为目标网络参数。损失可写为
+其中$d_t\in\{0,1\}$为回合终止标志（当$d_t=1$时系数$1-d_t=0$，不再引入下一状态引导项，避免价值估计跨越回合边界），$\theta^-$为慢更新的目标网络参数。损失函数可写为
 \begin{equation}
     L(\theta)=\mathbb{E}\left[
     \ell\bigl(y_t-Q_{\theta}(o_t,a_t)\bigr)
     \right],
 \end{equation}
-本文采用Huber损失、经验回放和周期性目标网络同步。
+本文采用Huber损失$\ell(\cdot)$（小误差处呈二次型保证平滑收敛，大误差处呈线性以抑制离群TD误差引发的梯度爆炸）。
 
-DQN已被用于多功能雷达认知干扰决策\cite{zhangzhu2020dqn}。相对于Q表，DQN能够处理连续和高维输入，但仍可能受到价值高估、样本效率、训练振荡和动作空间结构的影响。Double DQN、Dueling网络、优先经验回放、Rainbow和迁移学习等方法均是后续扩展方向\cite{huang2024transfer,tang2026bayesianrainbow}。
+DQN已被用于多功能雷达认知干扰决策\cite{zhangzhu2020dqn}。相对于传统表格型查表方法，DQN能够处理连续和高维输入，但仍可能受到价值高估、样本效率、训练振荡和动作空间结构的影响。Double DQN、Dueling网络、优先经验回放、Rainbow和迁移学习等方法均是后续扩展方向\cite{huang2024transfer,tang2026bayesianrainbow}。
 
 \section{Actor--Critic与PPO算法}
 
-Actor--Critic同时学习策略和价值函数。Actor以参数$\theta$表示策略$\pi_{\theta}(a\mid o)$，Critic以参数$\phi$估计$V_{\phi}(o)$。策略梯度基本形式为
+Actor--Critic同时学习策略和价值函数。Actor以参数$\theta$表示策略$\pi_{\theta}(a\mid o)$，Critic以参数$\phi$估计状态价值$V_{\phi}(o)$。策略梯度基本形式为
 \begin{equation}
     \nabla_{\theta}J(\theta)=
     \mathbb{E}\left[
     \nabla_{\theta}\log\pi_{\theta}(a_t\mid o_t)\hat A_t
-    \right].
+    \right],
 \end{equation}
+其中优势估计$\hat A_t$度量动作$a_t$相对当前状态平均水平$V_{\phi}(o_t)$的额外收益：$\hat A_t>0$时提高该动作概率，$\hat A_t<0$时降低该动作概率。
 
-PPO通过截断新旧策略概率比限制单次更新幅度\cite{schulman2017ppo}。定义
+为防止策略梯度单步更新过大导致性能崩溃，PPO通过截断新旧策略概率比限制更新幅度\cite{schulman2017ppo}。定义概率比
 \begin{equation}
     \rho_t(\theta)=
     \frac{\pi_{\theta}(a_t\mid o_t)}
@@ -222,29 +212,30 @@ L^{\mathrm{CLIP}}(\theta)=
 \rho_t(\theta)\hat A_t,
 \operatorname{clip}(\rho_t(\theta),1-\epsilon,1+\epsilon)\hat A_t
 \right)
-\right].
+\right],
 \end{equation}
+其中截断阈值$\epsilon=0.20$。其约束机理在于：当$\hat A_t>0$时，一旦$\rho_t(\theta)>1+\epsilon$即截断收益不再提供额外梯度，防止过度放大单一动作概率；当$\hat A_t<0$时，一旦$\rho_t(\theta)<1-\epsilon$同样停止继续压低，从而将单次策略更新约束在旧策略的信赖域邻域内。
 
 本文使用广义优势估计（generalized advantage estimation，GAE）：
 \begin{align}
-    \delta_t &= r_t+\gamma(1-d_t)V(o_{t+1})-V(o_t),\\
+    \delta_t &= r_t+\gamma(1-d_t)V_{\phi}(o_{t+1})-V_{\phi}(o_t),\\
     \hat A_t &= \sum_{l=0}^{\infty}(\gamma\lambda)^l\delta_{t+l}.
 \end{align}
-总损失由策略损失、价值损失和熵正则项组成。PPO更新稳定、易于扩展到参数化或混合动作，已用于雷达主动对抗、样式与功率联合优化、时序干扰决策和协同频域决策\cite{likang2021active,pan2023joint,lou2024masktit,zhang2026dualppo}。
+其中$\delta_t$为单步TD残差，$\lambda\in[0,1]$控制偏差--方差权衡：$\lambda=0$时退化为单步TD优势$\hat A_t=\delta_t$（低方差但依赖价值网络精度），$\lambda=1$时趋近蒙特卡洛累积回报减基线（低偏差但方差较高）；本文统一取$\lambda=0.95$。总损失由策略损失、价值损失和熵正则项组成。PPO更新稳定、易于扩展到参数化或混合动作，已用于雷达主动对抗、样式与功率联合优化、时序干扰决策和协同频域决策\cite{likang2021active,pan2023joint,lou2024masktit,zhang2026dualppo}。
 
 \section{LSTM-PPO时序策略}
 
 LSTM-PPO在PPO的Actor--Critic前加入循环编码器。对输入观测$o_t$，先进行特征映射
 \begin{equation}
-    e_t=f_{\mathrm{enc}}(o_t),
+    z_t=f_{\mathrm{enc}}(o_t),
 \end{equation}
 再通过LSTM更新隐状态和细胞状态：
 \begin{equation}
-    (h_t,c_t)=\operatorname{LSTM}(e_t,h_{t-1},c_{t-1}).
+    (h_t^{\mathrm{LSTM}},c_t)=\operatorname{LSTM}(z_t,h_{t-1}^{\mathrm{LSTM}},c_{t-1}).
 \end{equation}
-策略头和价值头分别由$h_t$产生动作分布和价值估计。训练时需要保留连续序列、正确处理序列填充，并在试验回合边界清零隐状态；若PPO参数更新发生在序列中间，还需要避免继续使用旧参数网络产生的隐状态。
+策略头和价值头分别由$h_t^{\mathrm{LSTM}}$产生动作分布和价值估计。训练时需要保留连续序列、正确处理序列填充，并在试验回合边界清零隐状态；在PPO多轮小批量更新中，还需基于当前网络参数重新前向计算序列隐状态，避免沿用旧策略采样时的陈旧隐状态。
 
-循环策略理论上适合利用观测历史补偿部分可观测性，但也增加了参数数量、反向传播长度和优化难度。在完全可观测MDP下，当前状态已具备马尔可夫充分性，历史信息不再是必要输入，因此前馈PPO应当成为重要对照。第4章与第5章将在统一训练预算下对比PPO与LSTM-PPO的决策表现。
+循环策略能够借助历史观测补偿部分可观测性，但也增加了网络参数量、截断反向传播长度与优化难度。第4章与第5章将在统一训练预算下，分别在完全可观测与部分可观测条件下对比前馈PPO与LSTM-PPO的决策表现。
 
 \section{多智能体CTDE、QMIX与MAPPO}
 
@@ -263,7 +254,7 @@ QMIX将各智能体局部动作价值$Q_i(o_i,a_i)$通过依赖全局状态的�
 \end{equation}
 该单调性使集中式团队价值的联合贪心动作能够由各智能体分别最大化自身局部$Q_i$得到。对本文双干扰机而言，每个局部网络仅输出10个动作价值，全局状态仅在训练阶段进入混合网络，因此执行阶段不需要直接搜索100个笛卡尔积联合动作。
 
-受单调性假设限制，QMIX无法表征所有非单调联合价值关系，本文将其作为多智能体值分解方法的代表基线，并与集中式训练分散式执行框架MAPPO进行对比。
+受单调性假设限制，QMIX无法表征所有非单调联合价值关系，本文将其作为多智能体值分解方法的代表基线，并与同属CTDE框架的MAPPO进行对比。
 
 \subsection{MAPPO集中式Critic}
 
@@ -291,14 +282,13 @@ L_i^{\mathrm{CLIP}}=
 \right)
 \right].
 \end{equation}
-本文两台干扰机使用独立Actor参数，以允许在对称初始资源条件下形成不同角色；两者共享同一团队奖励与集中式Critic，但执行时Actor不读取另一台干扰机的剩余资源。MAPPO与QMIX因而形成两条不同的CTDE求解路线：前者属于on-policy策略优化，后者属于off-policy多智能体值分解。
+本文两台干扰机使用独立Actor参数，以允许在对称初始资源条件下形成不同角色；两者共享同一团队奖励与集中式Critic，但执行时Actor不读取另一台干扰机的剩余资源。MAPPO与QMIX由此构成两条不同的CTDE求解路线：前者为同策略Actor--Critic方法，后者为离策略值分解方法。
 
 \section{算法关系与比较原则}
 
-本文单智能体部分保留Q-learning、DQN、PPO和LSTM-PPO四类代表方法；双干扰机扩展比较QMIX与MAPPO两种CTDE方法：
+本文单智能体部分保留DQN、PPO和LSTM-PPO三类代表方法；双干扰机扩展比较QMIX与MAPPO两种CTDE方法：
 
 \begin{enumerate}
-    \item Q-learning表示有限离散状态下的表格型价值学习；
     \item DQN表示利用深度网络逼近动作价值函数的离策略方法；
     \item PPO表示基于Actor--Critic的前馈策略优化方法；
     \item LSTM-PPO表示显式利用历史序列的循环策略优化方法；
@@ -306,8 +296,8 @@ L_i^{\mathrm{CLIP}}=
     \item MAPPO表示以分散Actor和集中式Critic进行合作策略优化的CTDE方法。
 \end{enumerate}
 
-为了使算法差异具有可解释性，同一研究问题内的比较应尽量保持环境语义、奖励函数、资源预算、训练预算以及验证和测试条件一致。模型选择应仅使用训练与验证阶段的信息，独立测试数据不参与超参数选择、训练步数确定或模型结构修改。对于在同一测试样本集上评估的算法，本文采用配对自助法分析性能指标差值及其统计置信区间。
+为保证算法比较的公平性，后续同一场景内的对比将保持环境动力学、奖励函数、资源与训练预算一致，并基于独立测试集开展评价（具体数据划分与统计检验规范见第3章）。
 
 \section{本章小结}
 
-本章首先以完全可观测MDP形式化雷达干扰序贯决策，随后通过观测空间和严格信念状态的理论定义引出POMDP，并说明本文采用的模式置信观测向量与严格贝叶斯信念之间的区别。在此基础上，介绍Q-learning、DQN、PPO和LSTM-PPO的基本原理，并针对双干扰机扩展给出CTDE信息边界以及QMIX值分解和MAPPO集中式Critic的理论基础。后续章节将在统一的功能级环境中分别研究完全可观测、部分可观测、混合动作和多智能体协同条件下的强化学习决策性能。
+本章首先将雷达干扰决策形式化为完全可观测MDP，随后通过观测空间和严格信念状态的理论定义引出POMDP，并说明本文采用的模式置信观测向量与严格贝叶斯信念之间的区别。在此基础上，介绍DQN、PPO和LSTM-PPO的基本原理，并针对双干扰机扩展给出CTDE信息边界以及QMIX值分解和MAPPO集中式Critic的理论基础。后续章节将在统一的功能级环境中分别研究完全可观测、部分可观测、混合动作、多智能体协同以及自适应雷达零和博弈条件下的强化学习决策性能。
