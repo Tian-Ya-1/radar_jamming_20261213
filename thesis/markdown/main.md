@@ -2500,7 +2500,7 @@ $$
 
 <a id="tab-8-1"></a>
 
-<p align="center"><strong>表 8.1　2v1交替自博弈各阶段的模型选择结果</strong></p>
+**表 8.1　2v1交替自博弈各阶段的模型选择结果**
 
 | 训练阶段 | 学习方（算法） | 固定对手 | 入选检查点步数 | 验证集自身视角平均回报 |
 | :---: | :---: | :---: | :---: | :---: |
@@ -2517,7 +2517,7 @@ $$
 
 ![2v1交替自博弈各阶段入选模型检查点及验证回报](figures/dual_selfplay_checkpoint_selection.png)
 
-<p align="center"><strong>图 8.1　2v1交替自博弈各阶段入选模型检查点及验证回报</strong></p>
+**图 8.1　2v1交替自博弈各阶段入选模型检查点及验证回报**
 
 <a id="subsec-8-3-2"></a>
 
@@ -2537,7 +2537,7 @@ $$
 
 ![2v1交替自博弈历史策略交叉对局的干扰机团队平均回报](figures/dual_selfplay_crossplay_heatmap.png)
 
-<p align="center"><strong>图 8.2　2v1交替自博弈历史策略交叉对局的干扰机团队平均回报</strong></p>
+**图 8.2　2v1交替自博弈历史策略交叉对局的干扰机团队平均回报**
 
 <a id="sec-8-4"></a>
 
@@ -2555,7 +2555,7 @@ $$
 
 ![十二轮MAPPO-PSRO双侧近似最佳响应的模型选择结果](figures/dual_psro_br_checkpoint_selection.png)
 
-<p align="center"><strong>图 8.3　十二轮MAPPO-PSRO双侧近似最佳响应的模型选择结果</strong></p>
+**图 8.3　十二轮MAPPO-PSRO双侧近似最佳响应的模型选择结果**
 
 <a id="subsec-8-4-2"></a>
 
@@ -2567,7 +2567,7 @@ $$
 
 ![十二轮MAPPO-PSRO受限博弈价值与支撑集规模演化趋势](figures/dual_psro_restricted_game_value.png)
 
-<p align="center"><strong>图 8.4　十二轮MAPPO-PSRO受限博弈价值与支撑集规模演化趋势</strong></p>
+**图 8.4　十二轮MAPPO-PSRO受限博弈价值与支撑集规模演化趋势**
 
 经过12轮扩充后，策略种群规模增长至$15 \times 16$，最终受限纳什均衡价值收敛至0.255548，且在$15 \times 16$交叉矩阵中形成规模为$8 \times 8$的广泛混合支撑集（图8.5）：
 
@@ -2578,7 +2578,7 @@ $$
 
 ![十二轮MAPPO-PSRO最终15×16策略种群交叉收益矩阵](figures/dual_psro_final_crossplay_heatmap.png)
 
-<p align="center"><strong>图 8.5　十二轮MAPPO-PSRO最终 $15 \times 16$ 策略种群交叉收益矩阵</strong></p>
+**图 8.5　十二轮MAPPO-PSRO最终 $15 \times 16$ 策略种群交叉收益矩阵**
 
 为实时监控策略种群的外部闭合趋势，每轮均在开发阶段（`Dev Probe`）采用75000步独立训练的双侧近似最佳响应评估近似外部可利用度：
 
@@ -2603,7 +2603,7 @@ $$
 
 <a id="tab-8-2"></a>
 
-<p align="center"><strong>表 8.2　十二轮MAPPO-PSRO的近似外部可利用度估计结果</strong></p>
+**表 8.2　十二轮MAPPO-PSRO的近似外部可利用度估计结果**
 
 | 评估阶段 | 探针步数预算 | 测试回合数 | 干扰机侧 $\epsilon_J$ | 雷达侧 $\epsilon_R$ | 总可利用度 $\epsilon_{\text{total}}$ | 闭环判定（单侧 $\le 0.15$，总和 $\le 0.20$） |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -2616,7 +2616,7 @@ $$
 
 ![十二轮MAPPO-PSRO可利用度演化与最终独立闭环审计结果](figures/dual_psro_closure_progression.png)
 
-<p align="center"><strong>图 8.6　十二轮MAPPO-PSRO可利用度演化与最终独立闭环审计结果</strong></p>
+**图 8.6　十二轮MAPPO-PSRO可利用度演化与最终独立闭环审计结果**
 
 <a id="subsec-8-5-2"></a>
 
@@ -2628,7 +2628,7 @@ $$
 
 ![2v1纳什均衡下的双机联合干扰样式热力图与协同分工统计](figures/dual_cooperation_pattern_analysis.png)
 
-<p align="center"><strong>图 8.7　2v1纳什均衡下的双机联合干扰样式热力图与协同分工统计</strong></p>
+**图 8.7　2v1纳什均衡下的双机联合干扰样式热力图与协同分工统计**
 
 统计结果揭示了三项显著的协同分工特征（且与开发阶段1000回合统计结果——异质8.86%、同质4.51%、单机12.34%、双休眠74.30%高度一致）：
 
@@ -2644,7 +2644,7 @@ $$
 
 <a id="tab-8-3"></a>
 
-<p align="center"><strong>表 8.3　等总初始资源下2v1 MAPPO-PSRO与1v1 PPO-PSRO最终审计对比</strong></p>
+**表 8.3　等总初始资源下2v1 MAPPO-PSRO与1v1 PPO-PSRO最终审计对比**
 
 | 对抗场景 | 混合策略均衡回报 | 任务成功率 | 平均回合步长 | 平均总资源消耗 | 最终审计总可利用度 $\epsilon_{\text{total}}$ |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -2656,7 +2656,7 @@ $$
 
 ![等总初始资源下1v1 PPO-PSRO与2v1 MAPPO-PSRO性能对比](figures/dual_vs_single_game_comparison.png)
 
-<p align="center"><strong>图 8.8　等总初始资源下1v1 PPO-PSRO与2v1 MAPPO-PSRO性能对比</strong></p>
+**图 8.8　等总初始资源下1v1 PPO-PSRO与2v1 MAPPO-PSRO性能对比**
 
 由表8.3与图8.8可见，在总初始能量预算完全相等（$[0.78, 1.0]$）的严格约束下，双干扰机协同零和博弈在所有核心评价维度上均显著超越1v1单机基线：任务成功率由64.2%提升至75.9%（提高11.7个百分点），纳什均衡平均回报由0.225932提升至0.290321（相对提高28.50%）；依托单机轮替与异质干扰组合对雷达单步ECCM造成的牵制效应，平均对抗时长由39.087步缩短至27.426步（缩短29.83%），平均总资源消耗反而由0.543513降至0.481749（节省11.36%），最终独立审计总近似外部可利用度亦由0.035386进一步压低至0.014664（降幅58.56%）。
 
@@ -2748,7 +2748,7 @@ $$
 
 <a id="tab-9-1"></a>
 
-<p align="center"><strong>表 9.1　2v2交替自博弈各阶段的模型选择结果</strong></p>
+**表 9.1　2v2交替自博弈各阶段的模型选择结果**
 
 | 训练阶段 | 学习方（CTDE MAPPO） | 固定对手团队 | 入选检查点步数 | 验证集自身视角平均回报 | 验证集突防成功率 |
 | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -2763,7 +2763,7 @@ $$
 
 ![2v2交替自博弈各阶段入选模型检查点及验证回报](figures/team_selfplay_checkpoint_selection.png)
 
-<p align="center"><strong>图 9.1　2v2交替自博弈各阶段入选模型检查点及验证回报</strong></p>
+**图 9.1　2v2交替自博弈各阶段入选模型检查点及验证回报**
 
 <a id="subsec-9-3-2"></a>
 
@@ -2775,7 +2775,7 @@ $$
 
 ![2v2交替自博弈历史策略交叉对局的干扰机团队平均回报](figures/team_selfplay_crossplay_heatmap.png)
 
-<p align="center"><strong>图 9.2　2v2交替自博弈历史策略交叉对局的干扰机团队平均回报</strong></p>
+**图 9.2　2v2交替自博弈历史策略交叉对局的干扰机团队平均回报**
 
 1000回合交叉对局呈现出比1v1和2v1更为剧烈的双边非传递循环：
 
@@ -2799,7 +2799,7 @@ $$
 
 ![十二轮2v2 MAPPO-PSRO双侧近似最佳响应的模型选择结果](figures/team_psro_br_checkpoint_selection.png)
 
-<p align="center"><strong>图 9.3　十二轮2v2 MAPPO-PSRO双侧近似最佳响应的模型选择结果</strong></p>
+**图 9.3　十二轮2v2 MAPPO-PSRO双侧近似最佳响应的模型选择结果**
 
 <a id="subsec-9-4-2"></a>
 
@@ -2811,7 +2811,7 @@ $$
 
 ![十二轮2v2 MAPPO-PSRO受限博弈价值与支撑集规模演化趋势](figures/team_psro_restricted_game_value.png)
 
-<p align="center"><strong>图 9.4　十二轮2v2 MAPPO-PSRO受限博弈价值与支撑集规模演化趋势</strong></p>
+**图 9.4　十二轮2v2 MAPPO-PSRO受限博弈价值与支撑集规模演化趋势**
 
 最终求解得到的$6 \times 6$受限纳什均衡权重分配如下：
 
@@ -2824,7 +2824,7 @@ $$
 
 ![十二轮2v2 MAPPO-PSRO最终15×16策略种群交叉收益矩阵](figures/team_psro_final_crossplay_heatmap.png)
 
-<p align="center"><strong>图 9.5　十二轮2v2 MAPPO-PSRO最终 $15 \times 16$ 策略种群交叉收益矩阵</strong></p>
+**图 9.5　十二轮2v2 MAPPO-PSRO最终 $15 \times 16$ 策略种群交叉收益矩阵**
 
 <a id="sec-9-5"></a>
 
@@ -2838,7 +2838,7 @@ $$
 
 <a id="tab-9-2"></a>
 
-<p align="center"><strong>表 9.2　十二轮2v2 MAPPO-PSRO的近似外部可利用度估计结果</strong></p>
+**表 9.2　十二轮2v2 MAPPO-PSRO的近似外部可利用度估计结果**
 
 | 评估阶段 | 探针步数预算 | 测试回合数 | 干扰机团队侧 $\epsilon_J$ | 组网雷达团队侧 $\epsilon_R$ | 总可利用度 $\epsilon_{\text{total}}$ | 闭环判定（单侧 $\le 0.15$，总和 $\le 0.20$） |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -2849,7 +2849,7 @@ $$
 
 ![十二轮2v2 MAPPO-PSRO可利用度演化与最终独立闭环审计结果](figures/team_psro_closure_progression.png)
 
-<p align="center"><strong>图 9.6　十二轮2v2 MAPPO-PSRO可利用度演化与最终独立闭环审计结果</strong></p>
+**图 9.6　十二轮2v2 MAPPO-PSRO可利用度演化与最终独立闭环审计结果**
 
 最终独立审计中，`J_PROBE_FINAL`在第65536步入选，对抗冻结红方元策略`radar_meta`取得回报-0.678580（成功率0.002），未能超越受限博弈价值-0.603798，故$\epsilon_J^{\text{final}} = 0.000000$；`R_PROBE_FINAL`在第50176步入选，使冻结蓝方元策略`jammer_meta`的回报压低至-0.717509（成功率0.002），对应$\epsilon_R^{\text{final}} = 0.113711$；总近似外部可利用度$\epsilon_{\text{total}}^{\text{final}} = 0.113711$，单侧与总和均一次通过预设闭环接受阈值（`closure_passed = true`）。值得注意的是，由于红方在2v2场景下同样拥有双智能体16维协同ECCM动作空间，100k步红方新鲜探针仍保留0.1137的微弱突破裕度，但已在有限预算经验博弈意义下完成有效闭合。
 
@@ -2863,7 +2863,7 @@ $$
 
 ![2v2纳什均衡下蓝方战术分工、红方组网ECCM协同与联合干扰样式统计](figures/team_cooperation_tactics_analysis.png)
 
-<p align="center"><strong>图 9.7　2v2纳什均衡下蓝方战术分工、红方组网ECCM协同与联合干扰样式统计</strong></p>
+**图 9.7　2v2纳什均衡下蓝方战术分工、红方组网ECCM协同与联合干扰样式统计**
 
 1. **蓝方从“异构集火”全面转向“分兵双压制”**：与第8章2v1场景中只能集火唯一雷达不同，在2v2组网并集威胁约束下，蓝方除按需静默省电（`both_no_jam`占73.31%）外，有效干扰激活步（26.69%）以**分兵双压制（`split_target`，14.00%）**和**单机轮替牵制（`single_active`，11.36%）**为主导，而双机集火同一雷达的比例被压缩至极低水平（同构集火`focus_homo`仅0.70%、异构集火`focus_hetero`仅0.63%，合计1.33%）。这在机理上完全合理：若双机集火同一雷达，另一部未受压制的雷达不仅将维持高威胁使公式(9.3)的并集威胁无法降破阈值，还会通过公式(9.2)持续向被集火雷达发送组网引导。
 2. **红方组网双雷达涌现显著的异构ECCM角色分化**：在所有决策步中，红方两部雷达同时启用**差异化ECCM（`radar_hetero_eccm`）占比高达58.53%**，是同构ECCM（`radar_homo_eccm`，26.88%）的2.18倍；单机常规（`radar_partial_normal`）占14.41%，双机常规（`radar_both_normal`）仅占0.18%，且全过程保持了平均0.0785的持续数据链引导强度（`mean_cue_strength = 0.078494`）。逐平台统计更进一步揭示了两部雷达自发形成互补防空分工：`R1`偏重`ANTI_COMPOSITE`（37.99%）与`ANTI_SUPPRESSION`（32.82%），而`R2`偏重`ANTI_DECEPTION`（38.26%）；在全部联合ECCM组合中，异构配对`ANTI_COMPOSITE|ANTI_DECEPTION`（21.64%）与`ANTI_SUPPRESSION|ANTI_COMPOSITE`（14.38%）稳居前两位，有效封堵了蓝方高频使用的欺骗/复合干扰样式组合（`GENERIC_DECEPTION|GENERIC_DECEPTION` 4.47%、`GENERIC_DECEPTION|GENERIC_COMPOSITE` 4.26%）。
@@ -2876,7 +2876,7 @@ $$
 
 <a id="tab-9-3"></a>
 
-<p align="center"><strong>表 9.3　1v1、2v1与2v2三代零和博弈架构1000回合最终独立闭环审计对比</strong></p>
+**表 9.3　1v1、2v1与2v2三代零和博弈架构1000回合最终独立闭环审计对比**
 
 | 对抗架构与算法 | 蓝方初始总资源 | 纳什混合平均回报 | 任务成功率 | 平均回合步长 | 平均总资源消耗 | 100k探针总可利用度 $\epsilon_{\text{total}}$ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -2888,7 +2888,7 @@ $$
 
 ![1v1、2v1与2v2三代零和博弈架构最终独立审计性能对比](figures/team_vs_dual_single_comparison.png)
 
-<p align="center"><strong>图 9.8　1v1、2v1与2v2三代零和博弈架构最终独立审计性能对比</strong></p>
+**图 9.8　1v1、2v1与2v2三代零和博弈架构最终独立审计性能对比**
 
 对比表9.3与图9.8呈现出一个极为鲜明且具有物理洞见的现象：从1v1演进到2v1时，干扰方多平台协同使任务成功率由64.2%跃升至75.9%；但当红方由单雷达升级为**双雷达协同组网**（2v2）后，即便蓝方总资源按目标数等比翻倍至$[1.56,2.0]$，纳什均衡回报仍由正转负（-0.665276），蓝方平均耗尽绝大部分资源（1.754111）并持续缠斗至95.662步，终审突防成功率仅0.4%。
 
@@ -2988,25 +2988,25 @@ $$w_t = r_J + r_R = r_{\text{res}}(\le 0) - c_{\text{LPI}}(a_R)(\le 0) \le 0$$
 
 ![图 10.1　一般和博弈最终9×10策略种群双支付矩阵与社会福利热力图](figures/general_sum_bimatrix_heatmaps.png)
 
-*图 10.1　一般和博弈最终9×10策略种群双支付矩阵（$M_J, M_R$）与社会总福利（$W=M_J+M_R$）热力图*
+**图 10.1　一般和博弈最终9×10策略种群双支付矩阵（$M_J, M_R$）与社会总福利（$W=M_J+M_R$）热力图**
 
 <a id="fig-10-2"></a>
 
 ![图 10.2　同一双矩阵下三大一般和元求解器边际策略权重分布对比](figures/general_sum_solver_weights_comparison.png)
 
-*图 10.2　同一双矩阵下 $\alpha$-Rank、CCE-LP 与 Regret Matching 边际策略权重分布对比*
+**图 10.2　同一双矩阵下 $\alpha$-Rank、CCE-LP 与 Regret Matching 边际策略权重分布对比**
 
 <a id="fig-10-3"></a>
 
 ![图 10.3　八轮一般和PPO-PSRO期望收益、社会总福利与雷达NORMAL隐蔽节能占比演化轨迹](figures/general_sum_psro_trajectory.png)
 
-*图 10.3　八轮一般和PPO-PSRO期望收益、社会总福利与雷达`NORMAL`隐蔽节能占比演化轨迹*
+**图 10.3　八轮一般和PPO-PSRO期望收益、社会总福利与雷达`NORMAL`隐蔽节能占比演化轨迹**
 
 <a id="fig-10-4"></a>
 
 ![图 10.4　一般和博弈独立外部探针遗憾审计结果](figures/general_sum_regret_audit.png)
 
-*图 10.4　一般和博弈最终策略种群1000回合独立外部探针遗憾审计结果*
+**图 10.4　一般和博弈最终策略种群1000回合独立外部探针遗憾审计结果**
 
 <a id="sec-10-5"></a>
 
@@ -3100,19 +3100,19 @@ $$w_t = r_J + r_R = r_{\text{res}}(\le 0) - c_{\text{LPI}}(a_R)(\le 0) \le 0$$
 
 ![图 11.1　POSG环境下Asymmetric-LSTM最终9×10双支付矩阵与社会福利热力图](figures/posg_bimatrix_heatmaps.png)
 
-*图 11.1　POSG环境下 `Asymmetric-LSTM` 最终9×10双支付矩阵（$M_J, M_R$）与社会总福利热力图*
+**图 11.1　POSG环境下 `Asymmetric-LSTM` 最终9×10双支付矩阵（$M_J, M_R$）与社会总福利热力图**
 
 <a id="fig-11-2"></a>
 
 ![图 11.2　POSG环境下Asymmetric-LSTM与MLP的CCE-LP PSRO演化轨迹对比](figures/posg_psro_trajectory.png)
 
-*图 11.2　POSG环境下 `Asymmetric-LSTM` 与无记忆 `MLP` 的CCE-LP PSRO收益与社会福利演化对比*
+**图 11.2　POSG环境下 `Asymmetric-LSTM` 与无记忆 `MLP` 的CCE-LP PSRO收益与社会福利演化对比**
 
 <a id="fig-11-3"></a>
 
 ![图 11.3　POSG环境下Asymmetric-LSTM与MLP独立审计、外部遗憾与跨家族正面互打对比](figures/posg_mlp_vs_lstm_comparison.png)
 
-*图 11.3　POSG环境下 `Asymmetric-LSTM` 与无记忆 `MLP` 独立审计、外部探针遗憾与1000回合跨家族互打对比*
+**图 11.3　POSG环境下 `Asymmetric-LSTM` 与无记忆 `MLP` 独立审计、外部探针遗憾与1000回合跨家族互打对比**
 
 <a id="sec-11-4"></a>
 
@@ -3192,19 +3192,19 @@ $$\begin{aligned}
 
 ![图 12.1　红方先手主从博弈最终9×10双支付矩阵与SSE承诺分布](figures/stackelberg_bimatrix_and_commitment.png)
 
-*图 12.1　红方先手主从博弈最终9×10双支付矩阵（$M_J, M_R$）与雷达Leader最优SSE承诺分布*
+**图 12.1　红方先手主从博弈最终9×10双支付矩阵（$M_J, M_R$）与雷达Leader最优SSE承诺分布**
 
 <a id="fig-12-2"></a>
 
 ![图 12.2　同一双矩阵下同时博弈与主从博弈横向对比及先手承诺红利](figures/stackelberg_vs_simultaneous.png)
 
-*图 12.2　同一双矩阵下五类博弈求解器横向对比与一般和博弈先手承诺红利（First-Mover Advantage）*
+**图 12.2　同一双矩阵下五类博弈求解器横向对比与一般和博弈先手承诺红利（First-Mover Advantage）**
 
 <a id="fig-12-3"></a>
 
 ![图 12.3　双边先手Stackelberg PPO-PSRO演化轨迹与1000回合承诺稳健性审计](figures/stackelberg_psro_and_audit.png)
 
-*图 12.3　红/蓝双边先手Stackelberg PPO-PSRO演化轨迹与1000回合外部Follower承诺稳健性审计*
+**图 12.3　红/蓝双边先手Stackelberg PPO-PSRO演化轨迹与1000回合外部Follower承诺稳健性审计**
 
 <a id="sec-12-4"></a>
 
